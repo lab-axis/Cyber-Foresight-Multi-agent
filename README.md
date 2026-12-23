@@ -46,6 +46,12 @@ For agent contracts, artifact schemas, runtime details, validation rules, and ex
 
 ## Installation
 
+Clone the repository. On Windows, the option below is required because some archived artifacts have paths of more than 260 characters.
+
+```bash
+git clone -c core.longpaths=true https://github.com/lab-axis/Cyber-Foresight-Multi-agent.git
+```
+
 The unified environment, B-MTGNN, and the active Multi-Agent pipeline are tested with **Python 3.11**.
 
 For a single Python 3.11 environment covering the repository:

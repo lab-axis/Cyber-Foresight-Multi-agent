@@ -21,6 +21,7 @@ seeds are fixed; the dropout samples are the stored ones when the script runs on
 
 import argparse
 import ast
+import json
 import random
 
 import numpy as np
@@ -43,10 +44,21 @@ def network(settings, device):
                  layer_norm_affline=False).to(device)
 
 
+def read_checkpoint(path):
+    """Read a safetensors file of float32 tensors: length of the header, JSON header, values."""
+    raw = path.read_bytes()
+    start = 8 + int.from_bytes(raw[:8], "little")
+    tensors = {}
+    for name, entry in json.loads(raw[8:start]).items():
+        if name != "__metadata__":
+            first, last = entry["data_offsets"]
+            tensors[name] = torch.tensor(np.frombuffer(raw[start + first:start + last], "<f4").reshape(entry["shape"]))
+    return tensors
+
+
 def released_model(settings, device):
-    from safetensors.torch import load_file
     model = network(settings, device)
-    model.load_state_dict(load_file(str(MODEL / "o_model.safetensors")))
+    model.load_state_dict(read_checkpoint(MODEL / "o_model.safetensors"))
     return model.train()                         # dropout stays active
 
 
