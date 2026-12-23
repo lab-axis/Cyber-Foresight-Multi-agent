@@ -45,3 +45,21 @@ The completed A prompt-robustness artifacts retain their frozen `stage7-decision
 ## Reproducibility
 
 Variant artifacts are content-addressed and bound to exact source Stage 3/Stage 6 hashes, prompt hashes, structured-output schemas, runtime configuration, and runner identity. Completed LLM assessments are preserved byte-for-byte at the assessment level whenever only axis/path/statistical-reporting metadata is re-frozen; assessment hashes remain the integrity anchor.
+
+## Analyses of the stored results
+
+Three modules evaluate stored results without inference. They read the frozen Stage 3 and Stage 6 artifacts and the Stage 7 variant files, check their hashes or contents, and write one directory each under `Results/Stage7/`. None of them changes an upstream artifact.
+
+| Module | Contents | Output |
+|---|---|---|
+| `Stage7.case_cluster_statistics` | Agreement at seed 42 with one case omitted at a time and with the exactly enumerated case bootstrap; exact within-case permutation tests of the conditions that were run with seeds 42, 43 and 44 | `case_cluster_statistics/summary.json` |
+| `Stage7.policy_gate_analysis` | Recommendations that change when one critical gate is bypassed; adoption-only and equal-weight alternatives; recurrence of stances between seeds; the loss ratios for which the two-gate rule is optimal | `policy_gate_analysis/summary.json` |
+| `Stage7.report_passage_check` | Source support of all 369 cited passages in the 21 strategic reports, with the corrected wording of 68 passages | `report_passage_check/` |
+
+```powershell
+py -3 -m Stage7.case_cluster_statistics
+py -3 -m Stage7.policy_gate_analysis
+py -3 -m Stage7.report_passage_check
+```
+
+`Results/Stage7/report_passage_check/` contains the rubric (`rubric.md`), one row per cited passage with its cited records, verdict, quotation and, where applicable, corrected wording (`passages.csv`), the corrected edition of the reports (`corrected_reports.md`) and a summary. The module verifies that no cited passage is missing, that every citation resolves, that every quotation occurs in a cited record and that the corrected edition differs from the archived reports only at the listed places. The verdicts state whether a passage says what its records say; they do not assess the records or the recommendations.

@@ -116,6 +116,15 @@ cd Comparative_Evaluation/Baselines/ARIMA
 python ARIMA.py
 ```
 
+Rolling-origin evaluation, interval calibration and gap intervals of the released forecasts (NumPy only; see `B-MTGNN/README.md`):
+
+```bash
+cd B-MTGNN
+python rolling_origin_evaluation.py
+python single_origin_calibration.py
+python gap_intervals.py
+```
+
 Pre-trained B-MTGNN checkpoints are included under `Comparative_Evaluation/BMTGNN/`, and the MTGNN checkpoint is under `Comparative_Evaluation/MTGNN/`.
 
 ## Multi-Agent Execution
@@ -168,7 +177,10 @@ Key locations:
 
 - `Dataset/CT-0711-0125.csv` — integrated forecasting dataset.
 - `B-MTGNN/data/` — model inputs and graph data.
+- `B-MTGNN/model/Bayesian/rolling_origin/` — forecasts of the released model at 95 historical origins, with the evaluation results.
+- `Data_Preparation/Operational_Indicators/` — external indicators of security practice and their comparison with publication counts.
 - `Multi-Agent/Results/` — frozen Stage 0–7 artifacts and validation outputs.
+- `Multi-Agent/Results/Stage7/report_passage_check/` — source support of every cited report passage and the corrected edition of the 21 reports.
 
 The active pipeline uses immutable or content-addressed artifacts where applicable so downstream stages remain tied to exact upstream inputs rather than silently regenerating them.
 
