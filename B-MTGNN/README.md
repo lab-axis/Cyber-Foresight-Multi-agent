@@ -66,3 +66,21 @@ For instance, technologies showing larger gaps (e.g., *Game Theory* for Malware)
 <img src="../figure/figure_Malware.png" width="49%" height="auto" style="object-fit: cover;">
 <img src="../figure/figure_DDoS.png" width="49%" height="auto" style="object-fit: cover;">
 </p>
+
+## Forecast Evaluation
+The scripts below evaluate the released forecasts. Run them in this directory. The first three need only NumPy and finish within about a minute.
+
+| Script | Purpose | Output in **model/Bayesian** |
+|---|---|---|
+| **rolling_origin_evaluation.py** | Coverage, width and interval score of the released bands and of calibrated predictive intervals at 95 monthly forecast origins; error against the last observed value; coverage of the monthly counts before smoothing; agreement of direction and of gaps; intervals of the forecasts supplied to the agents | `rolling_origin/evaluation.json` |
+| **single_origin_calibration.py** | Calibration of the December 2022 forecasts of the original B-MTGNN study on the 25 months observed afterwards | `december_2022_origin/calibration.json` |
+| **gap_intervals.py** | Mean gaps and slopes of the reported Threat-PMT relations, with 95% intervals from 500 dropout passes | `rolling_origin/gap_intervals.json` |
+| **rolling_origin_forecasts.py** (PyTorch) | Regenerates the stored forecasts and dropout passes from the released checkpoint, reports errors in the test window and re-estimates the network at 16 origins | `rolling_origin/*.npz`, `test_errors.json`, `refit_errors_*.json` |
+
+At every origin, the input is scaled with data available at that origin, and the multiplier of a calibrated interval is chosen only from outcomes observed by then. All origins follow the last training target of the released checkpoint.
+
+Inputs:
+- The model input (162 months from July 2011 to December 2024, 142 series) is read from the released forecast files in **model/Bayesian/forecast/data**, which store the history of each series. It equals the first 162 months of **Data_Preparation/Smoothed_CyberTrend_Forecasting_All.csv**.
+- **o_model.safetensors** is the checkpoint that generated these forecasts. The file **o_model.pt** and the 138-month table **data/sm_data.txt** belong to the original B-MTGNN study.
+- **december_2022_origin/forecasts** holds 16 forecast files of that study, copied from its [repository](https://github.com/zaidalmahmoud/Cyber-trend-forecasting/tree/9055ddd8ef9dfc23592e3daa22ddfa8d1c62f231/B-MTGNN/model/Bayesian/forecast/data) (MIT license).
+- The 500 passes in **rolling_origin/december_2024_joint_passes.npz** are a new draw from the checkpoint. The intervals computed from them differ from the reported ones by at most 0.003 (mean gap) and 0.002 (slope).
