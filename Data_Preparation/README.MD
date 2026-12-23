@@ -68,6 +68,37 @@ with the monthly number of public holidays in 36 countries in the period
 between July 2011 until March 2025. Holidays package version: 0.34.
 
 
+## Operational Indicators
+This directory contains five extracts of external statistics and the script 
+**indicator_analysis.py**, which compares them with the monthly publication 
+counts in **Elsevier_PTs/PT_NoPs.csv** and with the incident counts of the 
+dataset. The extracts are not model features. The output is saved to the file 
+**indicator_analysis.json**. The script uses only the Python standard library 
+(version 3.10 or later).
+
+- **chrome_https_weekly_2016_2024.csv**: weekly share of Chrome page loads 
+served over HTTPS on five platforms, as mirrored on the 
+[Let's Encrypt statistics page](https://letsencrypt.org/stats/).
+- **http_archive_https_mobile.csv**: HTTPS home pages and all home pages in the 
+HTTP Archive mobile crawls of June 2022 and June 2024, from the Web Almanac 
+[2022](https://almanac.httparchive.org/en/2022/security#fig-2) and 
+[2024](https://almanac.httparchive.org/en/2024/security#fig-2).
+- **uk_business_controls.csv**: percentage of businesses reporting a control in 
+the UK Cyber Security Breaches Survey, with edition, figure, base and address. 
+Access control is matched to restrictions on administrator rights, multi-factor 
+authentication to two-factor requirements, patch management to a 14-day update 
+policy, password policy to strong passwords, and VPN to remote staff access.
+- **eurostat_security_measures.csv**: percentage of enterprises using ten 
+security measures in 2019, 2022 and 2024 (Eurostat dataset 
+[isoc_cisce_ra](https://doi.org/10.2908/ISOC_CISCE_RA), EU-27, at least ten 
+persons employed, all surveyed activities without the financial sector, updated 
+15 June 2026).
+- **github_repository_counts.csv**: public GitHub repositories created in 2019 
+and 2024 that match the first phrase of each PT query, collected on 22 December 
+2026 with the script **github_repository_counts.py**. Later runs can return 
+other counts.
+
+
 ## Notes / Requirements
 - For running **A_NoM.py** and **PT_NoM.py**, you should obtain Elsevier key and 
 place it in the file **config.json** within the script directory.
