@@ -1,0 +1,1699 @@
+{
+  "attempts": 1,
+  "case_id": "ext__account_hijacking__access_control",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "extension_cases",
+  "finished_at": "2026-12-24T22:50:00+00:00",
+  "forecast_data_sha256": "629179312377b05c07ba17dc1d3dcb6523a6c4fb6a9366ddc2d91f474bb8f764",
+  "regime": "mod+steep",
+  "seconds_last_attempt": 1226.1,
+  "seed": 42,
+  "sha256": "63a02eacbf8ac6c0861803b86070e58ab94092dea8c96fbca92baf96b0b19f21",
+  "stage0_config": {
+    "analysis_cutoff_date": "2024-12-31",
+    "case_id": "ext__account_hijacking__access_control",
+    "evaluation_mode": "ex_ante_replay",
+    "min_covered_evidence_slots": 5,
+    "min_source_families": 4,
+    "pmt": "ACCESS CONTROL",
+    "snapshot_id": "stage0-2026-09-13-v4",
+    "threat": "Account Hijacking"
+  },
+  "stage2_result": {
+    "attack_post_assessment": {
+      "case_id": "ext__account_hijacking__access_control",
+      "claims": [
+        {
+          "claim_id": "ATK_CLM_001",
+          "evidence_ids": [
+            "E_08_AADA3A6BACC9CC71"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA KEV records CVE-2023-7028 as an improper access control vulnerability in GitLab Community and Enterprise Editions that can trigger password reset emails to an unverified email address, ultimately facilitating an account takeover."
+        },
+        {
+          "claim_id": "ATK_CLM_002",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Mandiant M-Trends 2024 reports observed account-access techniques, including triggered MFA push approvals, helpdesk and technical-support social engineering to obtain credentials or reset MFA, an increase in targeted SIM swapping in 2023 to receive SMS MFA or account-recovery codes and facilitate account takeover, and password guessing against cloud sign-in portals to identify accounts without MFA."
+        },
+        {
+          "claim_id": "ATK_CLM_003",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for titles containing 'access control' reports annual publication counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works per year and a first-to-last delta of -8."
+        },
+        {
+          "claim_id": "ATK_CLM_004",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2024 DBIR chunk reports observed privilege-misuse breach patterns in which collusion dropped below 1% and fraudulent transactions, described as a common BEC endgame, returned to about 3% after a prior-year spike near 15%."
+        },
+        {
+          "claim_id": "ATK_CLM_005",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2023 DBIR chunk identifies System Intrusion as a commonly faced pattern for Implementation Group 1 organizations and maps Access Control Management, Control 5, among the relevant controls."
+        },
+        {
+          "claim_id": "ATK_CLM_006",
+          "evidence_ids": [
+            "E_12_10EE4B16BE7ED85F",
+            "E_12_865C54723BF76A02",
+            "E_12_F6120325C44B5EA9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied MITRE ATT&CK records describe mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration and access controls."
+        },
+        {
+          "claim_id": "ATK_CLM_007",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316",
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying access to information and related processing services or physical facilities, and the EU NIS2 excerpt expects essential or important entities to have appropriate access control policies as part of cybersecurity risk-management measures."
+        },
+        {
+          "claim_id": "ATK_CLM_008",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The CISA ICS advisory for Kastle Systems Access Control System Firmware vulnerabilities states that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the advisory time."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "Post-debate deliberation confirmed the absence of role-relevant THREAT_TRAJECTORY or GAP_DIRECTION directional evidence in the surfaced evidence set. The evidence establishes operational threat feasibility: CISA KEV records confirmed exploitation of CVE-2023-7028 (GitLab improper access control enabling account takeover via unverified password-reset email), and Mandiant M-Trends 2024 reports observed account-hijacking techniques including MFA push abuse, helpdesk social engineering, a 2023 increase in targeted SIM swapping, and password guessing against non-MFA accounts. Both critics converged in Round 2 on the characterization that the Mandiant evidence constitutes operational threat-feasibility context rather than a direct NoI incident-count or frequency trend for THREAT_ACCOUNT_HIJACKING; the 2023 SIM-swapping increase is a single-year technique observation within one report, insufficient to independently establish a multi-year NoI direction for the 2025-2027 forecast horizon, and tactic prevalence is not direct NoI direction per the inherited modality boundary. The sole PMT_TRAJECTORY claim (ATK_CLM_003, Crossref publication trend) pertains to the PMT NoP modality, not the threat NoI modality or the threat-minus-PMT gap, and was calibrated in the debate as a weak, proxy-based external validation axis independent of the Scopus-derived NoP model input, with a modest -8 first-to-last delta including a 2024 uptick (159 > 155 in 2022-2023) and explicit disclaimers regarding deployment maturity and operational effectiveness. The remaining surfaced evidence (DBIR, MITRE ATT&CK mitigation records, NIST, NIS2, CISA ICS, static Crossref DOI metadata) is uniformly neutral context without directional NoI or GAP signal. No surfaced record provides a temporal increase or decrease in account-hijacking incident count or frequency matching the forecast NoI modality, and no surfaced record provides direct evidence for both forecast-state modalities required for a GAP_DIRECTION interpretation. The forecast threat NoI state modality remains unsupported by any direct incident-count trajectory evidence in the surfaced set.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Is there any cutoff-constrained surfaced evidence that explicitly reports a temporal increase or decrease in account-hijacking incident count or frequency for THREAT_ACCOUNT_HIJACKING, matching the forecast NoI state modality? The debate confirmed the Mandiant 2023 SIM-swapping increase is a single-year technique observation, not a multi-year NoI trend, and no other surfaced record fills this gap.",
+        "How should the forecast threat NoI direction of increasing be reconciled with the supplied historical threat NoI recent direction of decreasing (latest_value_z 0.3657784659185314, recent_direction decreasing) and the absence of direct incident-count trend evidence in the surfaced set? The deliberation did not produce evidence to explain or confirm this directional transition.",
+        "No surfaced record provides direct evidence for both the threat NoI and PMT NoP forecast-state modalities simultaneously, as required for a direct GAP_DIRECTION interpretation. The Crossref publication trend (ATK_CLM_003) addresses only the PMT NoP proxy and was calibrated in the debate as a weak external validation axis, not a gap measurement."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "attack_pre_assessment": {
+      "case_id": "ext__account_hijacking__access_control",
+      "claims": [
+        {
+          "claim_id": "ATK_CLM_001",
+          "evidence_ids": [
+            "E_08_AADA3A6BACC9CC71"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA KEV records CVE-2023-7028 as an improper access control vulnerability in GitLab Community and Enterprise Editions that can trigger password reset emails to an unverified email address, ultimately facilitating an account takeover."
+        },
+        {
+          "claim_id": "ATK_CLM_002",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Mandiant M-Trends 2024 reports observed account-access techniques, including triggered MFA push approvals, helpdesk and technical-support social engineering to obtain credentials or reset MFA, an increase in targeted SIM swapping in 2023 to receive SMS MFA or account-recovery codes and facilitate account takeover, and password guessing against cloud sign-in portals to identify accounts without MFA."
+        },
+        {
+          "claim_id": "ATK_CLM_003",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for titles containing 'access control' reports annual publication counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works per year and a first-to-last delta of -8."
+        },
+        {
+          "claim_id": "ATK_CLM_004",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2024 DBIR chunk reports observed privilege-misuse breach patterns in which collusion dropped below 1% and fraudulent transactions, described as a common BEC endgame, returned to about 3% after a prior-year spike near 15%."
+        },
+        {
+          "claim_id": "ATK_CLM_005",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2023 DBIR chunk identifies System Intrusion as a commonly faced pattern for Implementation Group 1 organizations and maps Access Control Management, Control 5, among the relevant controls."
+        },
+        {
+          "claim_id": "ATK_CLM_006",
+          "evidence_ids": [
+            "E_12_10EE4B16BE7ED85F",
+            "E_12_865C54723BF76A02",
+            "E_12_F6120325C44B5EA9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied MITRE ATT&CK records describe mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration and access controls."
+        },
+        {
+          "claim_id": "ATK_CLM_007",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316",
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying access to information and related processing services or physical facilities, and the EU NIS2 excerpt expects essential or important entities to have appropriate access control policies as part of cybersecurity risk-management measures."
+        },
+        {
+          "claim_id": "ATK_CLM_008",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The CISA ICS advisory for Kastle Systems Access Control System Firmware vulnerabilities states that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the advisory time."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence establishes account-hijacking capability, one confirmed exploitation path, and observed account-access tactics, including a 2023 increase in targeted SIM swapping. However, none of the supplied records explicitly reports a temporal increase or decrease in account-hijacking incident count or frequency for THREAT_ACCOUNT_HIJACKING. The external Crossref trend addresses access-control publication activity, not threat incident count, and therefore does not by itself establish the forecast threat-minus-PMT gap direction. Because no supplied THREAT_TRAJECTORY or GAP_DIRECTION claim directly supports the forecast NoI increase, the attack stance remains indeterminate.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Is there any cutoff-constrained evidence that explicitly reports a temporal increase or decrease in account-hijacking incident count or frequency for THREAT_ACCOUNT_HIJACKING, matching the forecast NoI modality?",
+        "What direct cutoff-constrained evidence bears on the 2025-2027 threat-minus-PMT gap beyond the external access-control publication trend, which is slightly negative over 2021-2024?",
+        "How should the forecast threat NoI direction of increasing be reconciled with the supplied historical threat NoI recent direction of decreasing and the absence of direct incident-count trend evidence?",
+        "How does the forecast PMT NoP increasing state reconcile with the cutoff-constrained Crossref publication trend showing a negative OLS slope for access-control titles?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "case_id": "ext__account_hijacking__access_control",
+    "defense_post_assessment": {
+      "case_id": "ext__account_hijacking__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_ACCESS_CONTROL reports annual title-mention counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works/year and a first-to-last delta of -8. The record states that it is an external publication-activity validation axis independent of the Scopus-derived NoP model input and that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. The reported slope and first-to-last delta make the 2021-2024 title-mention series directionally negative, although the 2024 count exceeds the 2022-2023 count."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_08_AADA3A6BACC9CC71"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA KEV records CVE-2023-7028 in GitLab CE/EE as an improper access control vulnerability that can trigger password reset emails to an unverified email address and ultimately facilitate account takeover. This is confirmed-exploitation context for account hijacking and does not by itself measure a temporal account-hijacking NoI incident-count trend or an access-control NoP publication-activity trend."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "Mandiant M-Trends 2024 reports observed account-access techniques, including MFA push notification acceptance, help-desk or technical-support social engineering to obtain credentials or reset MFA, an increase in targeted SIM swapping in 2023, and password guessing against cloud sign-in portals to identify accounts without MFA. These observations can be read as operational evidence that relevant access-control mechanisms can be bypassed, but the 2023 SIM-swapping increase is a single-year technique observation and is not a multi-year NoI incident-count trend or a direct NoP publication-activity measurement."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2024, in the privilege-misuse breach discussion, reports that collusion dropped to less than 1% of breaches and that fraudulent transactions, described as a common BEC endgame, fell from almost 15% in the prior year to 3% in the 2024 data. The same chunk lists CIS controls for consideration including Manage access, Account Management, and Access Control Management."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2023 maps Implementation Group 1 controls to the System Intrusion pattern, identifying Control 14 at 89%, Control 11 at 80%, and Control 5, Access Control Management, at 67%."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_12_F6120325C44B5EA9",
+            "E_12_865C54723BF76A02",
+            "E_12_10EE4B16BE7ED85F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The supplied MITRE ATT&CK records M1015, M1039, and M1025 describe access-control-related implementation text, including Active Directory group-policy restrictions, role-based access control in tools, environment-variable permission controls, and protected-process or DACL controls. These records describe available mitigation mechanisms and do not establish a NoP deployment trend or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_26_22D6C8ED91C81D37"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53A Rev.5 describes testing access control mechanisms, identification and authentication mechanisms, audit mechanisms, and security or privacy configuration settings as typical assessor actions. This is assessment-method context and does not directly measure NoP publication activity or deployment trend."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "EU NIS2 states that, as part of cybersecurity risk-management measures, essential and important entities should also address human resources security and have in place appropriate access control policies."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_29_4ED97777A686537A",
+            "E_29_951AF8A7281A822E",
+            "E_29_A8790308F8A745BD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records show access-control-related publications with DOIs in 2012 and 2017, but these are static publication metadata records and do not establish a directional publication trend."
+        },
+        {
+          "claim_id": "C10",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA ICS advisory ICSA-24-263-05 concerns Kastle Systems Access Control System Firmware vulnerabilities and states that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at that time."
+        },
+        {
+          "claim_id": "C11",
+          "evidence_ids": [
+            "E_23_4BFA8B45AA495035",
+            "E_23_42E9198B388BAA83",
+            "E_25_8F4D567857A97316",
+            "E_20_4D81D3799E4826F0"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG and NIST documents define or mention access-control-related terms, including access control lists, automatic account lockout or account lockout threshold, physical access control mechanisms in operational technology contexts, and the definition of access control."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": -1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "C1"
+        ],
+        "decision": "CHALLENGE_DOMINATES",
+        "rationale": "After calibration, C1 remains the only surfaced PMT_TRAJECTORY directional signal bearing on the NoP modality. It reports a slightly negative 2021-2024 title-mention publication trend for access control, but it is explicitly an external validation axis independent of the Scopus-derived NoP model input, includes a 2024 uptick, and disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. It is therefore a weak, proxy-based challenge, not a strong demonstration that NoP is decreasing or that the increasing NoP forecast is wrong. No surfaced evidence provides a positive NoP publication-activity trend, direct deployment trend, or direct two-modality GAP_DIRECTION evidence. The KEV and Mandiant records are operational threat-feasibility or secondary PMT-robustness inferences; the Mandiant 2023 SIM-swapping increase is single-year and cannot establish multi-year NoI or NoP direction. Because the strongest role-relevant PMT directional evidence remains a modest challenge and there is no countervailing PMT_TRAJECTORY support, the defensive stance remains -1, but the challenge is calibrated rather than strongly dominant.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "How closely the Crossref title-mention proxy maps to the Scopus-derived NoP feature used in the forecast, given the 2024 uptick and the explicit external-validation status of E_33_0C38B2B7A8BC89C4.",
+        "Whether any surfaced record directly measures operational deployment or implementation growth for access-control mitigations relevant to account hijacking, rather than publication activity, standards, or regulatory demand.",
+        "Whether the Mandiant bypass observations should be treated as more than secondary operational inference for PMT robustness, given that they do not directly measure NoP publication activity or multi-year account-hijacking incident count/frequency."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_pre_assessment": {
+      "case_id": "ext__account_hijacking__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_ACCESS_CONTROL reports annual title-mention counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works/year and a first-to-last delta of -8."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_08_AADA3A6BACC9CC71"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA KEV records CVE-2023-7028 in GitLab CE/EE as an improper access control vulnerability that can facilitate account takeover by triggering password reset emails to an unverified email address."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "Mandiant M-Trends 2024 reports an observed increase in targeted SIM swapping in 2023 to gain account access and reports help-desk or social-engineering abuse to reset passwords or MFA devices."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2024, in a privilege misuse discussion, lists CIS controls for consideration that include Manage access, Account Management, and Access Control Management."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2023 lists Access Control Management, Control 5, among the Implementation Group 1 controls associated with System Intrusion."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_12_F6120325C44B5EA9",
+            "E_12_865C54723BF76A02",
+            "E_12_10EE4B16BE7ED85F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The supplied MITRE ATT&CK records M1015, M1039, and M1025 describe access-control-related implementation text, including Active Directory group-policy restrictions, role-based access control in tools, and DACL or protected-process controls."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_26_22D6C8ED91C81D37"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "NIST SP 800-53A describes testing access control mechanisms and security configuration settings as typical assessor actions."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The EU NIS2 recital states that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_29_4ED97777A686537A",
+            "E_29_951AF8A7281A822E",
+            "E_29_A8790308F8A745BD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records show that access-control design publications with DOIs existed in 2012 and 2017, but these static records do not establish a directional publication trend."
+        },
+        {
+          "claim_id": "C10",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA advisory ICSA-24-263-05 concerns Kastle Systems access control system firmware vulnerabilities and reports that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the time."
+        },
+        {
+          "claim_id": "C11",
+          "evidence_ids": [
+            "E_23_4BFA8B45AA495035",
+            "E_23_42E9198B388BAA83",
+            "E_25_8F4D567857A97316",
+            "E_20_4D81D3799E4826F0"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG and NIST documents define access control and related terms, including access control lists, account lockout, and physical access control mechanisms in operational technology contexts."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": -1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "C1"
+        ],
+        "decision": "CHALLENGE_DOMINATES",
+        "rationale": "The only direct directional evidence for the forecasted PMT_ACCESS_CONTROL NoP modality is the Crossref publication trend, which is slightly negative over 2021-2024 and therefore conflicts with an increasing NoP trajectory. Standards, advisories, and control guidance establish relevance, maturity, or assessability, but they do not provide a positive NoP publication-activity trend for the forecast horizon.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Does the Crossref title-mention publication trend for PMT_ACCESS_CONTROL correspond closely enough to the specific NoP feature used in the forecast, or is it a narrower bibliometric proxy?",
+        "Is there direct ex-ante evidence of implementation or deployment growth for access-control mitigations relevant to account hijacking, rather than only publication activity, standards, or regulatory demand?",
+        "Do the observed SIM swapping and help-desk account-takeover techniques materially offset access-control improvements, and is there implementation evidence for the corresponding countermeasures?",
+        "Is there evidence on operational effectiveness of access-control measures, as opposed to publication activity, regulatory pressure, or control existence?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "evidence_conflicts": [],
+    "evidence_gaps": [],
+    "exchanges": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "note": "The cited Crossref trend exactly reports the annual title-based publication counts, negative OLS slope, and first-to-last delta for the cutoff-constrained access-control query. Agreement is limited to this publication-activity proxy; it does not by itself establish operational deployment maturity or decide the threat-minus-PMT gap.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_08_AADA3A6BACC9CC71"
+        ],
+        "note": "The KEV record exactly supports the described GitLab improper access control vulnerability and its account-takeover consequence. This is operational threat-feasibility evidence, not a direct temporal NoI incident-count trend.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "note": "Mandiant M-Trends 2024 exactly reports the 2023 increase in targeted SIM swapping and the described help-desk/social-engineering account-access abuses. Agreement is limited to observed technique reports; tactic prevalence is not direct NoI incident-count direction and does not by itself decide the forecast.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_02_7CB3CF2F07E5E3C9"
+        ],
+        "note": "The DBIR 2024 chunk lists the cited CIS controls for consideration. This is neutral context and does not establish a NoI or NoP trajectory.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "The DBIR 2023 chunk includes Control 5, Access Control Management, in the IG1 control-mapping discussion associated with the System Intrusion pattern. This is control-mapping context, not evidence of control effectiveness or trajectory.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_12_F6120325C44B5EA9",
+          "E_12_865C54723BF76A02",
+          "E_12_10EE4B16BE7ED85F"
+        ],
+        "note": "The three supplied ATT&CK mitigation records contain the described access-control-related implementation text, including Active Directory group-policy restrictions, role-based access control in tools, and DACL or protected-process controls. This is operational mitigation context, not direct NoP deployment-trend evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_26_22D6C8ED91C81D37"
+        ],
+        "note": "NIST SP 800-53A exactly describes testing access control mechanisms and security or privacy configuration settings as typical assessor actions. This is assessment-method context, not deployment-trend evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "The EU NIS2 excerpt exactly states that essential and important entities should have appropriate access control policies as part of cybersecurity risk-management measures. This is regulatory context, not direct NoP trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_29_4ED97777A686537A",
+          "E_29_951AF8A7281A822E",
+          "E_29_A8790308F8A745BD"
+        ],
+        "note": "The Crossref metadata records support the existence of the cited 2012 and 2017 access-control design DOI records. As static publication metadata, they do not establish a directional publication trend.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C10",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "The CISA ICS advisory exactly reports the Kastle Systems access-control system firmware advisory and states that no known public exploitation specifically targeting those vulnerabilities had been reported at the advisory time. This is product-advisory context, not account-hijacking NoI trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C11",
+        "evidence_ids": [
+          "E_23_4BFA8B45AA495035",
+          "E_23_42E9198B388BAA83",
+          "E_25_8F4D567857A97316",
+          "E_20_4D81D3799E4826F0"
+        ],
+        "note": "The cited CPG and NIST excerpts define or mention the listed terms, including access control lists, account lockout, and physical access control mechanisms in operational technology contexts. This is terminology and regulatory/standards context, not direct trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "ATK_CLM_001",
+        "evidence_ids": [
+          "E_08_AADA3A6BACC9CC71"
+        ],
+        "note": "The cited KEV record supports the factual statement that CVE-2023-7028 is an improper access control vulnerability in GitLab CE/EE that can facilitate account takeover via password reset emails to an unverified email address. This remains operational exploitation context and does not by itself establish the forecast NoI incident-count direction or the threat-minus-PMT gap direction.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_002",
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "note": "The cited Mandiant M-Trends chunk supports the listed observed account-access techniques, including MFA push notification acceptance, help-desk or technical-support social engineering, targeted SIM swapping in 2023, and password guessing against cloud sign-in portals to identify accounts without MFA. These are observed operational threat mechanisms, not direct NoI frequency evidence for THREAT_ACCOUNT_HIJACKING.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_003",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "note": "The cited Crossref trend record supports the exact annual title-mention counts, OLS slope, and first-to-last delta for the cutoff-constrained access-control title series. It is publication-activity evidence and does not establish deployment maturity, implementation, or operational effectiveness, but it is directionally negative for the stated 2021-2024 title-mention series.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_004",
+        "evidence_ids": [
+          "E_02_7CB3CF2F07E5E3C9"
+        ],
+        "note": "The cited 2024 DBIR chunk supports the factual privilege-misuse breach pattern statement, including collusion below 1% and fraudulent transactions returning to about 3% after a prior-year spike near 15%. This is neutral context and does not directly measure account-hijacking incident count or frequency.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_005",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "The cited 2023 DBIR chunk supports the factual statement that System Intrusion is identified as a commonly faced pattern for Implementation Group 1 organizations and that Access Control Management, Control 5, appears among the mapped relevant controls. This remains neutral control-mapping context.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_006",
+        "evidence_ids": [
+          "E_12_10EE4B16BE7ED85F",
+          "E_12_865C54723BF76A02",
+          "E_12_F6120325C44B5EA9"
+        ],
+        "note": "The cited MITRE ATT&CK records support the factual description of mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration/access controls. These records are contextual mitigation mechanisms and do not directly establish PMT_ACCESS_CONTROL NoP trajectory.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_007",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316",
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "The cited NIST SP 800-53 Rev.5 chunk supports the definition of access control, and the cited EU NIS2 chunk supports the statement that essential or important entities should have appropriate access control policies as part of cybersecurity risk-management measures. Both are neutral definitional or regulatory context, not direct publication-activity or effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_008",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "The cited CISA ICS advisory supports the factual statement concerning Kastle Systems Access Control System Firmware vulnerabilities and that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the advisory time. This is contextual exploitation-status evidence and does not measure account-hijacking NoI or access-control NoP.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "note": "Addressing FR_001: The factual content of C1 is exactly as reported in E_33_0C38B2B7A8BC89C4 (annual counts 167/155/155/159; OLS slope -2.4; first-to-last delta -8; total_results 636). Both critics independently assigned CHALLENGES_FORECAST to this record (ATK_CLM_003 and C1), so the relation is shared. The evidence's own text explicitly states it is 'an external publication-activity validation axis independent of the Scopus-derived NoP model input' and that it 'does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.' The 2024 count (159) exceeds the 2022 and 2023 counts (155), and the -8 first-to-last delta on a 167 base represents a modest ~4.8% decline. These limitations mean C1 functions as a weak, proxy-based external check on the NoP increasing trajectory rather than decisive counter-evidence. However, the claim as written is factually accurate, the relation is the same one I assigned, and the limitations do not alter the factual statement. I agree with C1 as written while confirming the weight limitations the mediator identified.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_08_AADA3A6BACC9CC71"
+        ],
+        "note": "E_08_AADA3A6BACC9CC71 directly supports the stated content: CISA KEV records CVE-2023-7028 in GitLab CE/EE as an improper access control vulnerability that can trigger password reset emails to an unverified email address, ultimately facilitating account takeover. Both critics assigned SUPPORTS_FORECAST and both correctly scoped this as operational threat-feasibility evidence, not a temporal NoI incident-count trend. ADJ_003 confirmed ACCEPT_BOTH in Round 1. No factual conflict.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "note": "Addressing FR_002: The factual content of C3 is accurate. E_03_C54C5F099169E020 does report 'an increase in the use of targeted SIM swapping to gain access to accounts' in 2023, and does report help-desk/technical-support social engineering to reset passwords or MFA devices. However, the CHALLENGES_FORECAST relation requires narrowing. (1) Dual role: the same evidence simultaneously supports threat feasibility (active, evolving account-hijacking techniques including MFA push abuse, helpdesk social engineering, SIM swapping, and password guessing against non-MFA accounts) and shows access-control bypass paths. These bear on different forecast components: the threat-reading supports the threat NoI side (my ATK_CLM_002 assigns SUPPORTS_FORECAST), while the bypass-reading addresses PMT robustness. Both interpretations can coexist for the overall forecast. (2) Single-year limitation: the 2023 SIM-swapping increase is a single-year technique observation within one Mandiant report, not a multi-year incident-count or frequency trend. It is insufficient to independently confirm a 2025-2027 NoI increasing forecast. Tactic prevalence is not direct NoI direction per boundary rule 4. (3) The bypass reading addresses whether access-control mechanisms are being defeated in observed intrusions; it does not directly measure the NoP publication-activity trajectory that the forecast PMT state uses. The claim's factual core is sound, but the CHALLENGES_FORECAST framing should acknowledge that (a) the evidence primarily supports threat feasibility for the threat-side component, (b) the single-year observation cannot establish a multi-year NoI direction, and (c) the PMT-robustness reading is a secondary inference, not a direct NoP measurement.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_02_7CB3CF2F07E5E3C9"
+        ],
+        "note": "E_02_7CB3CF2F07E5E3C9 lists the cited CIS controls for consideration (Manage Access, Account Management, Access Control Management) in the context of the 2024 DBIR privilege-misuse discussion. NEUTRAL_CONTEXT is appropriate; the record does not establish a NoI or NoP trajectory. ADJ_009 confirmed ACCEPT_BOTH in Round 1.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "E_02_BE48A23ABD77A19C supports the stated content: Access Control Management (Control 5) appears among the IG1 controls mapped to the System Intrusion pattern (at 67%, following Control 14 at 89% and Control 11 at 80%). NEUTRAL_CONTEXT is appropriate; this is control-mapping context, not trajectory or effectiveness evidence. ADJ_010 confirmed ACCEPT_BOTH in Round 1.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_12_F6120325C44B5EA9",
+          "E_12_865C54723BF76A02",
+          "E_12_10EE4B16BE7ED85F"
+        ],
+        "note": "The three supplied MITRE ATT&CK records (E_12_F6120325C44B5EA9 for M1015 Active Directory Configuration, E_12_865C54723BF76A02 for M1039 Environment Variable Permissions, E_12_10EE4B16BE7ED85F for M1025 Privileged Process Integrity) contain the described access-control-related implementation text including group-policy restrictions, RBAC in tools like GitLab, and DACL/protected-process controls. The evidence explicitly prohibits prevalence_magnitude and causal_effectiveness claims, so the SUPPORTS_FORECAST relation is bounded to operational mitigation context. ADJ_004 confirmed ACCEPT_BOTH in Round 1, noting that NEUTRAL_CONTEXT (my ATK_CLM_006) and SUPPORTS_FORECAST (C6) are both defensible framings of the same operational context.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_26_22D6C8ED91C81D37"
+        ],
+        "note": "E_26_22D6C8ED91C81D37 describes testing access control, identification and authentication, and audit mechanisms as typical assessor actions in NIST SP 800-53A assessment methodology. The factual content is accurate. The SUPPORTS_FORECAST relation is a modest stretch (assessment methodology is not deployment or trajectory evidence), but the claim does not overreach into prohibited territory. ADJ_008 accepted this as a one-sided defense claim with no direct attack counterpart.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "E_31_96F42990F3AEAC86 states that essential or important entities should 'have in place appropriate access control policies' as part of cybersecurity risk-management measures. The factual content is accurate and NEUTRAL_CONTEXT is appropriate. This is regulatory context, not direct NoP trajectory or operational effectiveness evidence. ADJ_005 confirmed ACCEPT_BOTH in Round 1.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_29_4ED97777A686537A",
+          "E_29_951AF8A7281A822E",
+          "E_29_A8790308F8A745BD"
+        ],
+        "note": "The three Crossref metadata records (E_29_4ED97777A686537A, E_29_951AF8A7281A822E, E_29_A8790308F8A745BD) are static DOI/venue records from 2012 and 2017. Per boundary rule 5, static publication metadata is not directional evidence. The claim correctly identifies them as non-directional. NEUTRAL_CONTEXT is appropriate. ADJ_007 accepted this as a one-sided defense claim.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C10",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "E_10_B4F773BEC65685CC confirms the Kastle Systems Access Control System Firmware advisory (ICSA-24-263-05) and states 'No known public exploitation specifically targeting these vulnerabilities have been reported to CISA at this time.' The factual content is accurate and NEUTRAL_CONTEXT is appropriate. This concerns physical access control system firmware, not account-hijacking NoI trajectory or access-control NoP publication trajectory. ADJ_006 confirmed ACCEPT_BOTH in Round 1.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C11",
+        "evidence_ids": [
+          "E_23_4BFA8B45AA495035",
+          "E_23_42E9198B388BAA83",
+          "E_25_8F4D567857A97316",
+          "E_20_4D81D3799E4826F0"
+        ],
+        "note": "The cited CISA CPG and NIST documents (E_23_4BFA8B45AA495035, E_23_42E9198B388BAA83, E_25_8F4D567857A97316, E_20_4D81D3799E4826F0) define or mention the listed terms including access control lists, account lockout threshold, and physical access control mechanisms in operational technology contexts. The factual content is accurate and NEUTRAL_CONTEXT is appropriate. These are definitional and standards context, not direct trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "ATK_CLM_001",
+        "evidence_ids": [
+          "E_08_AADA3A6BACC9CC71"
+        ],
+        "note": "E_08_AADA3A6BACC9CC71 supports the GitLab CVE-2023-7028 improper access control and account-takeover statement. It is confirmed-exploitation operational context and does not by itself measure temporal account-hijacking incident count/frequency or the forecast threat-minus-PMT gap.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_002",
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "note": "E_03_C54C5F099169E020 supports the listed Mandiant observations. For this review, I read the evidence as bearing on both threat feasibility and PMT robustness: the observed MFA push, helpdesk, SMS/SIM-swapping, and password-guessing techniques can support threat-side feasibility while simultaneously showing that relevant access-control mechanisms can be bypassed. The 2023 SIM-swapping increase is a single-year technique observation, not a multi-year account-hijacking NoI incident-count trend, so it is insufficient by itself to establish a 2025-2027 increasing NoI direction. The claim remains factually accurate, but its forecast support should be read as operational feasibility/context rather than direct NoI trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_003",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "note": "E_33_0C38B2B7A8BC89C4 supports the exact publication counts, OLS slope, and first-to-last delta. However, this record is an external publication-activity validation axis independent of the Scopus-derived NoP model input, not a direct measurement of the NoP feature. The 2024 count of 159 exceeds the 2022-2023 counts of 155, so the four-year signal is not uniformly declining; the first-to-last delta is modest; and the record disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. Accordingly, I accept the factual claim but do not treat it as a decisive challenge to the increasing NoP state. After acknowledging these limitations, C1 alone is insufficient to support a CHALLENGE_DOMINATES stance; the defense position should be treated as tempered in deliberation, with final stance calibration reserved for post-assessment.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_004",
+        "evidence_ids": [
+          "E_02_7CB3CF2F07E5E3C9"
+        ],
+        "note": "E_02_7CB3CF2F07E5E3C9 supports the privilege-misuse breach-pattern statement. It is neutral context and does not directly measure account-hijacking incident count/frequency or access-control publication activity.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_005",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "E_02_BE48A23ABD77A19C supports the System Intrusion and Implementation Group 1 control-mapping statement, including Access Control Management. It is neutral control-mapping context, not evidence of control effectiveness or a NoP/NoI trajectory.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_006",
+        "evidence_ids": [
+          "E_12_10EE4B16BE7ED85F",
+          "E_12_865C54723BF76A02",
+          "E_12_F6120325C44B5EA9"
+        ],
+        "note": "The cited MITRE ATT&CK records support the described mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration/access controls. They are neutral operational mitigation context and do not establish a deployment or publication-activity trend for PMT_ACCESS_CONTROL NoP.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_007",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316",
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "E_25_8F4D567857A97316 and E_31_96F42990F3AEAC86 support the definitional and regulatory access-control statements. They are neutral context and do not directly measure NoP publication activity, deployment maturity, or NoI incident count/frequency.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "ATK_CLM_008",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "E_10_B4F773BEC65685CC supports the Kastle Systems access-control firmware advisory and the no-known-public-exploitation statement. It is neutral product-advisory context and does not measure account-hijacking NoI or PMT_ACCESS_CONTROL NoP.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      }
+    ],
+    "final_adjudications": [
+      {
+        "adjudication_id": "ADJ_R2_001",
+        "attack_claim_ids": [
+          "ATK_CLM_003"
+        ],
+        "defense_claim_ids": [
+          "C1"
+        ],
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "The Round 1 REVISE_DEFENSE instruction (ADJ_002) has been addressed. Both critics now converge on the weight calibration of E_33_0C38B2B7A8BC89C4. Attack explicitly states C1 'functions as a weak, proxy-based external check on the NoP increasing trajectory rather than decisive counter-evidence' and confirms the factual content (167/155/155/159; OLS slope -2.4; first-to-last delta -8; total_results 636). Defense explicitly states 'I accept the factual claim but do not treat it as a decisive challenge to the increasing NoP state' and 'C1 alone is insufficient to support a CHALLENGE_DOMINATES stance; the defense position should be treated as tempered in deliberation, with final stance calibration reserved for post-assessment.' Both sides acknowledge: (1) the record is 'an external publication-activity validation axis independent of the Scopus-derived NoP model input'; (2) the 2024 count (159) exceeds the 2022-2023 counts (155), so the four-year signal is not uniformly declining; (3) the record explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness; (4) the -8 first-to-last delta on a 167 base represents a modest ~4.8% decline. The CHALLENGES_FORECAST relation is retained by both sides but with appropriate weight calibration. The dispute is resolved.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_002",
+        "attack_claim_ids": [
+          "ATK_CLM_002"
+        ],
+        "defense_claim_ids": [
+          "C3"
+        ],
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "The Round 1 UNRESOLVED status is resolved through convergence in Round 2. Attack REVISEs C3 requesting narrowing of the CHALLENGES_FORECAST framing, but the substantive revision requests are already incorporated in both sides' Round 2 responses. Defense explicitly states 'I read the evidence as bearing on both threat feasibility and PMT robustness' and 'the 2023 SIM-swapping increase is a single-year technique observation, not a multi-year account-hijacking NoI incident-count trend, so it is insufficient by itself to establish a 2025-2027 increasing NoI direction.' Defense further characterizes the support as 'operational feasibility/context rather than direct NoI trajectory evidence.' Attack confirms the dual role: 'Both interpretations can coexist for the overall forecast' and acknowledges the PMT-robustness reading 'addresses whether access-control mechanisms are being defeated in observed intrusions; it does not directly measure the NoP publication-activity trajectory.' The SUPPORTS_FORECAST relation for threat feasibility (ATK_CLM_002) and the CHALLENGES_FORECAST relation for PMT robustness (C3) are both valid readings of E_03_C54C5F099169E020, with the CHALLENGES_FORECAST reading understood as secondary/inferential relative to the primary threat-feasibility reading. The single-year 2023 SIM-swapping observation is acknowledged by both sides as insufficient to independently confirm a multi-year NoI direction. No further revision is warranted because the substantive narrowing requested by the attack is already reflected in both critics' characterizations.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_003",
+        "attack_claim_ids": [
+          "ATK_CLM_001"
+        ],
+        "defense_claim_ids": [
+          "C2"
+        ],
+        "evidence_ids": [
+          "E_08_AADA3A6BACC9CC71"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics accurately describe E_08_AADA3A6BACC9CC71 (CISA KEV record for CVE-2023-7028: GitLab CE/EE improper access control vulnerability enabling account takeover via unverified password-reset email) and both assign SUPPORTS_FORECAST. Both correctly scope this as operational threat-feasibility evidence (confirmed exploitation), not a temporal NoI incident-count trend. No factual conflict. This was already ACCEPT_BOTH in Round 1 (ADJ_003) and remains so.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_004",
+        "attack_claim_ids": [
+          "ATK_CLM_006"
+        ],
+        "defense_claim_ids": [
+          "C6"
+        ],
+        "evidence_ids": [
+          "E_12_10EE4B16BE7ED85F",
+          "E_12_865C54723BF76A02",
+          "E_12_F6120325C44B5EA9"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics accurately describe the three MITRE ATT&CK mitigation records (M1025 Privileged Process Integrity, M1039 Environment Variable Permissions, M1015 Active Directory Configuration) and their access-control-related implementation text. ATK_CLM_006 assigns NEUTRAL_CONTEXT; C6 assigns SUPPORTS_FORECAST. Both framings are defensible: the records describe existing mitigation mechanisms (supporting existence/relevance of access-control PMT) but do not establish deployment trend or causal effectiveness (consistent with NEUTRAL_CONTEXT). The evidence explicitly prohibits prevalence_magnitude and causal_effectiveness claims, so neither interpretation overreaches. No factual conflict. This was already ACCEPT_BOTH in Round 1 (ADJ_004) and remains so.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_005",
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C7"
+        ],
+        "evidence_ids": [
+          "E_26_22D6C8ED91C81D37"
+        ],
+        "outcome": "ACCEPT_DEFENSE",
+        "rationale": "C7 correctly characterizes E_26_22D6C8ED91C81D37 (NIST SP 800-53A Rev.5 assessment methodology) as describing testing of access control, identification and authentication, and audit mechanisms as typical assessor actions. The claim is properly scoped as operational assessment-method context, not deployment-trend or NoP trajectory evidence. Attack AGREEs in Round 2. One-sided defense claim with no direct attack counterpart (ATK_CLM_007 references NIST SP 800-53 Rev.5 control catalog, not SP 800-53A assessment guide).",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_006",
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C9"
+        ],
+        "evidence_ids": [
+          "E_29_4ED97777A686537A",
+          "E_29_951AF8A7281A822E",
+          "E_29_A8790308F8A745BD"
+        ],
+        "outcome": "ACCEPT_DEFENSE",
+        "rationale": "C9 correctly characterizes three Crossref metadata records (2012 and 2017 access-control design DOIs) as static publication metadata that do not establish a directional publication trend. Per the evidence records, these are individual DOI/venue records with no temporal aggregation. The claim is properly scoped as NEUTRAL_CONTEXT. Attack AGREEs in Round 2. One-sided defense claim with no direct attack counterpart.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_007",
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C11"
+        ],
+        "evidence_ids": [
+          "E_23_4BFA8B45AA495035",
+          "E_23_42E9198B388BAA83",
+          "E_25_8F4D567857A97316",
+          "E_20_4D81D3799E4826F0"
+        ],
+        "outcome": "ACCEPT_DEFENSE",
+        "rationale": "C11 correctly characterizes the cited CISA CPG and NIST documents (E_23_4BFA8B45AA495035, E_23_42E9198B388BAA83, E_25_8F4D567857A97316, E_20_4D81D3799E4826F0) as defining or mentioning access control, access control lists, account lockout threshold, and physical access control mechanisms in operational technology contexts. The claim is properly scoped as NEUTRAL_CONTEXT (terminology and standards context, not direct trajectory evidence). Attack AGREEs in Round 2. One-sided defense claim with no direct attack counterpart.",
+        "required_revision": null
+      }
+    ],
+    "resolved_claims": [],
+    "rounds": [
+      {
+        "attack_turn": {
+          "case_id": "ext__account_hijacking__access_control",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_0C38B2B7A8BC89C4"
+              ],
+              "note": "The cited Crossref trend exactly reports the annual title-based publication counts, negative OLS slope, and first-to-last delta for the cutoff-constrained access-control query. Agreement is limited to this publication-activity proxy; it does not by itself establish operational deployment maturity or decide the threat-minus-PMT gap.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_08_AADA3A6BACC9CC71"
+              ],
+              "note": "The KEV record exactly supports the described GitLab improper access control vulnerability and its account-takeover consequence. This is operational threat-feasibility evidence, not a direct temporal NoI incident-count trend.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "note": "Mandiant M-Trends 2024 exactly reports the 2023 increase in targeted SIM swapping and the described help-desk/social-engineering account-access abuses. Agreement is limited to observed technique reports; tactic prevalence is not direct NoI incident-count direction and does not by itself decide the forecast.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_02_7CB3CF2F07E5E3C9"
+              ],
+              "note": "The DBIR 2024 chunk lists the cited CIS controls for consideration. This is neutral context and does not establish a NoI or NoP trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "The DBIR 2023 chunk includes Control 5, Access Control Management, in the IG1 control-mapping discussion associated with the System Intrusion pattern. This is control-mapping context, not evidence of control effectiveness or trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_12_F6120325C44B5EA9",
+                "E_12_865C54723BF76A02",
+                "E_12_10EE4B16BE7ED85F"
+              ],
+              "note": "The three supplied ATT&CK mitigation records contain the described access-control-related implementation text, including Active Directory group-policy restrictions, role-based access control in tools, and DACL or protected-process controls. This is operational mitigation context, not direct NoP deployment-trend evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_26_22D6C8ED91C81D37"
+              ],
+              "note": "NIST SP 800-53A exactly describes testing access control mechanisms and security or privacy configuration settings as typical assessor actions. This is assessment-method context, not deployment-trend evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "The EU NIS2 excerpt exactly states that essential and important entities should have appropriate access control policies as part of cybersecurity risk-management measures. This is regulatory context, not direct NoP trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD"
+              ],
+              "note": "The Crossref metadata records support the existence of the cited 2012 and 2017 access-control design DOI records. As static publication metadata, they do not establish a directional publication trend.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "The CISA ICS advisory exactly reports the Kastle Systems access-control system firmware advisory and states that no known public exploitation specifically targeting those vulnerabilities had been reported at the advisory time. This is product-advisory context, not account-hijacking NoI trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C10"
+            },
+            {
+              "evidence_ids": [
+                "E_23_4BFA8B45AA495035",
+                "E_23_42E9198B388BAA83",
+                "E_25_8F4D567857A97316",
+                "E_20_4D81D3799E4826F0"
+              ],
+              "note": "The cited CPG and NIST excerpts define or mention the listed terms, including access control lists, account lockout, and physical access control mechanisms in operational technology contexts. This is terminology and regulatory/standards context, not direct trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C11"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "ext__account_hijacking__access_control",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_08_AADA3A6BACC9CC71"
+              ],
+              "note": "The cited KEV record supports the factual statement that CVE-2023-7028 is an improper access control vulnerability in GitLab CE/EE that can facilitate account takeover via password reset emails to an unverified email address. This remains operational exploitation context and does not by itself establish the forecast NoI incident-count direction or the threat-minus-PMT gap direction.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_001"
+            },
+            {
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "note": "The cited Mandiant M-Trends chunk supports the listed observed account-access techniques, including MFA push notification acceptance, help-desk or technical-support social engineering, targeted SIM swapping in 2023, and password guessing against cloud sign-in portals to identify accounts without MFA. These are observed operational threat mechanisms, not direct NoI frequency evidence for THREAT_ACCOUNT_HIJACKING.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_002"
+            },
+            {
+              "evidence_ids": [
+                "E_33_0C38B2B7A8BC89C4"
+              ],
+              "note": "The cited Crossref trend record supports the exact annual title-mention counts, OLS slope, and first-to-last delta for the cutoff-constrained access-control title series. It is publication-activity evidence and does not establish deployment maturity, implementation, or operational effectiveness, but it is directionally negative for the stated 2021-2024 title-mention series.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_003"
+            },
+            {
+              "evidence_ids": [
+                "E_02_7CB3CF2F07E5E3C9"
+              ],
+              "note": "The cited 2024 DBIR chunk supports the factual privilege-misuse breach pattern statement, including collusion below 1% and fraudulent transactions returning to about 3% after a prior-year spike near 15%. This is neutral context and does not directly measure account-hijacking incident count or frequency.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_004"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "The cited 2023 DBIR chunk supports the factual statement that System Intrusion is identified as a commonly faced pattern for Implementation Group 1 organizations and that Access Control Management, Control 5, appears among the mapped relevant controls. This remains neutral control-mapping context.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_005"
+            },
+            {
+              "evidence_ids": [
+                "E_12_10EE4B16BE7ED85F",
+                "E_12_865C54723BF76A02",
+                "E_12_F6120325C44B5EA9"
+              ],
+              "note": "The cited MITRE ATT&CK records support the factual description of mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration/access controls. These records are contextual mitigation mechanisms and do not directly establish PMT_ACCESS_CONTROL NoP trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_006"
+            },
+            {
+              "evidence_ids": [
+                "E_25_8F4D567857A97316",
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "The cited NIST SP 800-53 Rev.5 chunk supports the definition of access control, and the cited EU NIS2 chunk supports the statement that essential or important entities should have appropriate access control policies as part of cybersecurity risk-management measures. Both are neutral definitional or regulatory context, not direct publication-activity or effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_007"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "The cited CISA ICS advisory supports the factual statement concerning Kastle Systems Access Control System Firmware vulnerabilities and that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the advisory time. This is contextual exploitation-status evidence and does not measure account-hijacking NoI or access-control NoP.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_008"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_001",
+              "attack_claim_ids": [
+                "ATK_CLM_002"
+              ],
+              "defense_claim_ids": [
+                "C3"
+              ],
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "outcome": "UNRESOLVED",
+              "rationale": "The same surfaced evidence (E_03_C54C5F099169E020, Mandiant M-Trends 2024) is assigned opposing forecast relations: ATK_CLM_002 labels it SUPPORTS_FORECAST on the basis that observed account-hijacking techniques (MFA push abuse, helpdesk social engineering, 2023 increase in targeted SIM swapping, password guessing) demonstrate active threat feasibility consistent with an increasing NoI forecast; C3 labels it CHALLENGES_FORECAST on the basis that the same observed techniques demonstrate access-control bypass paths (SMS MFA interception via SIM swap, helpdesk-verification bypass, MFA push acceptance) that undermine the assumption that PMT_ACCESS_CONTROL NoP will increase. The evidence legitimately supports both readings: it confirms the threat is operationally active (supporting threat feasibility) and simultaneously shows that the specific access-control mechanisms targeted by the PMT are being defeated in observed intrusions (challenging PMT robustness). The surfaced evidence does not resolve which component of the forecast (threat NoI direction vs. PMT NoP direction) the evidence primarily bears on, and no additional surfaced record disambiguates the dual role. The 2023 SIM-swapping increase is a single-year technique observation, not a multi-year incident-count trend, so it cannot independently confirm the forecast's 'increasing' NoI modality for 2025-2027.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_002",
+              "attack_claim_ids": [
+                "ATK_CLM_003"
+              ],
+              "defense_claim_ids": [
+                "C1"
+              ],
+              "evidence_ids": [
+                "E_33_0C38B2B7A8BC89C4"
+              ],
+              "outcome": "REVISE_DEFENSE",
+              "rationale": "Both critics correctly state the factual Crossref trend (167, 155, 155, 159; OLS slope -2.4; first-to-last delta -8; total_results 636) and both assign CHALLENGES_FORECAST. However, the defense's overall CHALLENGE_DOMINATES stance rests solely on C1 as its decisive counter-evidence, which overstates the signal. The surfaced evidence record E_33_0C38B2B7A8BC89C4 explicitly states: (a) it is 'an external publication-activity validation axis independent of the Scopus-derived NoP model input,' meaning it is a different data source and methodology than the actual NoP feature; (b) it 'does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness'; (c) the 2024 count (159) exceeds the 2022 and 2023 counts (155), introducing an uptick within the four-year window; and (d) the -8 first-to-last delta on a base of 167 represents a ~4.8% decline, which is modest. No other surfaced evidence provides a positive or negative NoP deployment or implementation trend. The Crossref trend is a valid but weak, proxy-based external check; it cannot by itself establish that the Scopus-derived NoP increasing forecast is wrong, and it should not be characterized as the decisive basis for a CHALLENGE_DOMINATES stance without acknowledging its independent-validation status and internal variability.",
+              "required_revision": "In the final post-assessment, the defense should explicitly state that (1) the Crossref publication trend is an external validation axis independent of the Scopus-derived NoP model input, not a direct measurement of the NoP feature; (2) the -8 first-to-last delta includes a 2024 uptick (159 > 155 in 2022-2023), indicating the four-year signal is not uniformly declining; (3) the record explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness; and (4) consequently the Crossref trend constitutes a weak, proxy-based external check rather than decisive counter-evidence, and the defense's overall stance should be calibrated to reflect this limitation rather than treating C1 as the sole and decisive basis for CHALLENGE_DOMINATES."
+            },
+            {
+              "adjudication_id": "ADJ_003",
+              "attack_claim_ids": [
+                "ATK_CLM_001"
+              ],
+              "defense_claim_ids": [
+                "C2"
+              ],
+              "evidence_ids": [
+                "E_08_AADA3A6BACC9CC71"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both claims accurately describe the CISA KEV record for CVE-2023-7028 (GitLab CE/EE improper access control vulnerability enabling account takeover via unverified password-reset email) and both assign SUPPORTS_FORECAST. The evidence E_08_AADA3A6BACC9CC71 directly supports the stated vulnerability mechanism and consequence. Both critics correctly note in their Round 1 responses that this is operational threat-feasibility evidence, not a temporal NoI incident-count trend. The claims are factually accurate and properly scoped.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_004",
+              "attack_claim_ids": [
+                "ATK_CLM_006"
+              ],
+              "defense_claim_ids": [
+                "C6"
+              ],
+              "evidence_ids": [
+                "E_12_10EE4B16BE7ED85F",
+                "E_12_865C54723BF76A02",
+                "E_12_F6120325C44B5EA9"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both claims accurately describe the three MITRE ATT&CK mitigation records (M1025 Privileged Process Integrity, M1039 Environment Variable Permissions, M1015 Active Directory Configuration) and their access-control-related implementation text. ATK_CLM_006 assigns NEUTRAL_CONTEXT; C6 assigns SUPPORTS_FORECAST. The difference is defensible: the records describe existing mitigation mechanisms (supporting the existence and relevance of access-control PMT, as C6 asserts) but do not establish a deployment trend or causal effectiveness (as ATK_CLM_006's NEUTRAL_CONTEXT framing implies). Both are within the evidence boundary. The evidence explicitly prohibits prevalence_magnitude and causal_effectiveness claims, so neither interpretation overreaches.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_005",
+              "attack_claim_ids": [
+                "ATK_CLM_007"
+              ],
+              "defense_claim_ids": [
+                "C8"
+              ],
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86",
+                "E_25_8F4D567857A97316"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "ATK_CLM_007 covers both the NIST SP 800-53 Rev.5 access-control definition (E_25) and the EU NIS2 recital on access control policies (E_31). C8 covers only the NIS2 portion (E_31). Both assign NEUTRAL_CONTEXT. The NIS2 recital explicitly states that essential and important entities should 'have in place appropriate access control policies' as part of cybersecurity risk-management measures. The NIST definition is a standard glossary entry. Both are properly characterized as neutral regulatory/definitional context that does not establish a NoP or NoI trajectory. No factual conflict.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_006",
+              "attack_claim_ids": [
+                "ATK_CLM_008"
+              ],
+              "defense_claim_ids": [
+                "C10"
+              ],
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both claims accurately describe the CISA ICS advisory ICSA-24-263-05 for Kastle Systems Access Control System Firmware vulnerabilities, including the statement that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the advisory time. Both assign NEUTRAL_CONTEXT. The evidence E_10_B4F773BEC65685CC directly supports the stated content. The advisory concerns physical access control system firmware, not account-hijacking threat frequency or access-control PMT publication trajectory, so its neutral characterization is appropriate. No factual conflict.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_007",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C9"
+              ],
+              "evidence_ids": [
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "C9 correctly characterizes three Crossref metadata records (2012 and 2017 access-control design DOIs) as static publication metadata that do not establish a directional publication trend. The evidence records (E_29_4ED97777A686537A, E_29_951AF8A7281A822E, E_29_A8790308F8A745BD) are individual DOI/venue records with no temporal aggregation. The claim is factually accurate and properly scoped as NEUTRAL_CONTEXT. This is a one-sided defense claim with no direct attack counterpart.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_008",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C7"
+              ],
+              "evidence_ids": [
+                "E_26_22D6C8ED91C81D37"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "C7 correctly characterizes NIST SP 800-53A Rev.5 assessment-method guidance, which describes testing access control mechanisms and security/privacy configuration settings as typical assessor actions. The evidence E_26_22D6C8ED91C81D37 directly supports this. The claim is properly scoped as NEUTRAL_CONTEXT (assessment-method context, not deployment-trend evidence). This is a one-sided defense claim; the attack's ATK_CLM_007 references NIST SP 800-53 Rev.5 (the control catalog), not SP 800-53A (the assessment guide), so there is no direct counterpart.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_009",
+              "attack_claim_ids": [
+                "ATK_CLM_004"
+              ],
+              "defense_claim_ids": [
+                "C4"
+              ],
+              "evidence_ids": [
+                "E_02_7CB3CF2F07E5E3C9"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "ATK_CLM_004 focuses on the DBIR 2024 privilege-misuse breach patterns (collusion below 1%, fraudulent transactions returning to ~3% from ~15% prior-year spike). C4 focuses on the CIS controls listed for consideration in the same DBIR 2024 chunk (Manage Access, Account Management, Access Control Management). Both assign NEUTRAL_CONTEXT and both reference E_02_7CB3CF2F07E5E3C9. The evidence supports both readings: it reports breach-pattern statistics and lists relevant CIS controls. Neither reading overreaches into a NoI or NoP trajectory claim. No factual conflict.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_010",
+              "attack_claim_ids": [
+                "ATK_CLM_005"
+              ],
+              "defense_claim_ids": [
+                "C5"
+              ],
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both claims accurately describe the DBIR 2023 chunk identifying System Intrusion as a commonly faced pattern for IG1 organizations and mapping Access Control Management (Control 5) among the relevant controls. Both assign NEUTRAL_CONTEXT. The evidence E_02_BE48A23ABD77A19C directly supports the stated content, including the IG1 control-mapping percentages (Control 14 at 89%, Control 11 at 80%, Control 5 at 67%). Properly scoped as control-mapping context, not control-effectiveness or trajectory evidence. No factual conflict.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "ext__account_hijacking__access_control",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [
+            {
+              "attack_claim_ids": [
+                "ATK_CLM_003"
+              ],
+              "defense_claim_ids": [
+                "C1"
+              ],
+              "focus_id": "FR_001",
+              "instruction": "Defense (reviewer of ATK_CLM_003 / C1 in Round 2): Re-examine whether the Crossref publication trend's status as an explicit external validation axis independent of the Scopus-derived NoP model input, its modest -8 first-to-last delta with a 2024 uptick (159 > 155), and its own disclaimer that it does not establish deployment maturity or operational effectiveness should lead to a recalibration of the claim's role from 'decisive challenge' to 'weak proxy-based external check.' State explicitly whether, after acknowledging these limitations, the defense still considers C1 sufficient to support a CHALLENGE_DOMINATES stance or whether the stance should be tempered."
+            },
+            {
+              "attack_claim_ids": [
+                "ATK_CLM_002"
+              ],
+              "defense_claim_ids": [
+                "C3"
+              ],
+              "focus_id": "FR_002",
+              "instruction": "Both critics (Round 2): Clarify whether the Mandiant M-Trends 2024 evidence (E_03_C54C5F099169E020) is being evaluated for its bearing on (a) the threat NoI direction (SUPPORTS: active techniques and a 2023 SIM-swapping increase indicate ongoing and evolving account-hijacking activity) or (b) the PMT NoP robustness (CHALLENGES: observed bypass of SMS MFA, helpdesk verification, and MFA push demonstrate that access-control mechanisms are being defeated). State whether both interpretations can coexist for the overall forecast (i.e., the evidence simultaneously supports threat feasibility and challenges PMT robustness), and whether the single-year 2023 SIM-swapping increase is adequate to support a multi-year 'increasing' NoI forecast for 2025-2027 or whether it is insufficient for that purpose."
+            }
+          ],
+          "overall_rationale": "Round 1 produced mutual agreement on all factual claim content between the two critics. However, two substantive interpretive disputes remain unresolved: (1) the same Mandiant evidence (E_03) carries opposing forecast relations (SUPPORTS in ATK_CLM_002 vs. CHALLENGES in C3), reflecting a genuine ambiguity about whether observed account-hijacking techniques primarily support threat feasibility or challenge PMT robustness; and (2) the defense's CHALLENGE_DOMINATES stance relies on a single Crossref publication-trend record (E_33) that is explicitly an external validation axis independent of the actual NoP model input, with a modest -8 delta and a 2024 uptick, and the defense has not yet fully acknowledged these limitations in its characterization. The remaining surfaced evidence (KEV, DBIR, ATT&CK, NIST, NIS2, CISA ICS, static Crossref DOIs) is uniformly neutral context and does not provide additional directional signal for either the threat NoI or PMT NoP trajectory. A focused Round 2 can help the defense calibrate its Crossref characterization and both sides can clarify the dual role of the Mandiant evidence.",
+          "round_action": "CONTINUE",
+          "round_index": 1
+        },
+        "round_index": 1
+      },
+      {
+        "attack_turn": {
+          "case_id": "ext__account_hijacking__access_control",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_0C38B2B7A8BC89C4"
+              ],
+              "note": "Addressing FR_001: The factual content of C1 is exactly as reported in E_33_0C38B2B7A8BC89C4 (annual counts 167/155/155/159; OLS slope -2.4; first-to-last delta -8; total_results 636). Both critics independently assigned CHALLENGES_FORECAST to this record (ATK_CLM_003 and C1), so the relation is shared. The evidence's own text explicitly states it is 'an external publication-activity validation axis independent of the Scopus-derived NoP model input' and that it 'does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.' The 2024 count (159) exceeds the 2022 and 2023 counts (155), and the -8 first-to-last delta on a 167 base represents a modest ~4.8% decline. These limitations mean C1 functions as a weak, proxy-based external check on the NoP increasing trajectory rather than decisive counter-evidence. However, the claim as written is factually accurate, the relation is the same one I assigned, and the limitations do not alter the factual statement. I agree with C1 as written while confirming the weight limitations the mediator identified.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_08_AADA3A6BACC9CC71"
+              ],
+              "note": "E_08_AADA3A6BACC9CC71 directly supports the stated content: CISA KEV records CVE-2023-7028 in GitLab CE/EE as an improper access control vulnerability that can trigger password reset emails to an unverified email address, ultimately facilitating account takeover. Both critics assigned SUPPORTS_FORECAST and both correctly scoped this as operational threat-feasibility evidence, not a temporal NoI incident-count trend. ADJ_003 confirmed ACCEPT_BOTH in Round 1. No factual conflict.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "note": "Addressing FR_002: The factual content of C3 is accurate. E_03_C54C5F099169E020 does report 'an increase in the use of targeted SIM swapping to gain access to accounts' in 2023, and does report help-desk/technical-support social engineering to reset passwords or MFA devices. However, the CHALLENGES_FORECAST relation requires narrowing. (1) Dual role: the same evidence simultaneously supports threat feasibility (active, evolving account-hijacking techniques including MFA push abuse, helpdesk social engineering, SIM swapping, and password guessing against non-MFA accounts) and shows access-control bypass paths. These bear on different forecast components: the threat-reading supports the threat NoI side (my ATK_CLM_002 assigns SUPPORTS_FORECAST), while the bypass-reading addresses PMT robustness. Both interpretations can coexist for the overall forecast. (2) Single-year limitation: the 2023 SIM-swapping increase is a single-year technique observation within one Mandiant report, not a multi-year incident-count or frequency trend. It is insufficient to independently confirm a 2025-2027 NoI increasing forecast. Tactic prevalence is not direct NoI direction per boundary rule 4. (3) The bypass reading addresses whether access-control mechanisms are being defeated in observed intrusions; it does not directly measure the NoP publication-activity trajectory that the forecast PMT state uses. The claim's factual core is sound, but the CHALLENGES_FORECAST framing should acknowledge that (a) the evidence primarily supports threat feasibility for the threat-side component, (b) the single-year observation cannot establish a multi-year NoI direction, and (c) the PMT-robustness reading is a secondary inference, not a direct NoP measurement.",
+              "response_type": "REVISE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_02_7CB3CF2F07E5E3C9"
+              ],
+              "note": "E_02_7CB3CF2F07E5E3C9 lists the cited CIS controls for consideration (Manage Access, Account Management, Access Control Management) in the context of the 2024 DBIR privilege-misuse discussion. NEUTRAL_CONTEXT is appropriate; the record does not establish a NoI or NoP trajectory. ADJ_009 confirmed ACCEPT_BOTH in Round 1.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "E_02_BE48A23ABD77A19C supports the stated content: Access Control Management (Control 5) appears among the IG1 controls mapped to the System Intrusion pattern (at 67%, following Control 14 at 89% and Control 11 at 80%). NEUTRAL_CONTEXT is appropriate; this is control-mapping context, not trajectory or effectiveness evidence. ADJ_010 confirmed ACCEPT_BOTH in Round 1.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_12_F6120325C44B5EA9",
+                "E_12_865C54723BF76A02",
+                "E_12_10EE4B16BE7ED85F"
+              ],
+              "note": "The three supplied MITRE ATT&CK records (E_12_F6120325C44B5EA9 for M1015 Active Directory Configuration, E_12_865C54723BF76A02 for M1039 Environment Variable Permissions, E_12_10EE4B16BE7ED85F for M1025 Privileged Process Integrity) contain the described access-control-related implementation text including group-policy restrictions, RBAC in tools like GitLab, and DACL/protected-process controls. The evidence explicitly prohibits prevalence_magnitude and causal_effectiveness claims, so the SUPPORTS_FORECAST relation is bounded to operational mitigation context. ADJ_004 confirmed ACCEPT_BOTH in Round 1, noting that NEUTRAL_CONTEXT (my ATK_CLM_006) and SUPPORTS_FORECAST (C6) are both defensible framings of the same operational context.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_26_22D6C8ED91C81D37"
+              ],
+              "note": "E_26_22D6C8ED91C81D37 describes testing access control, identification and authentication, and audit mechanisms as typical assessor actions in NIST SP 800-53A assessment methodology. The factual content is accurate. The SUPPORTS_FORECAST relation is a modest stretch (assessment methodology is not deployment or trajectory evidence), but the claim does not overreach into prohibited territory. ADJ_008 accepted this as a one-sided defense claim with no direct attack counterpart.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "E_31_96F42990F3AEAC86 states that essential or important entities should 'have in place appropriate access control policies' as part of cybersecurity risk-management measures. The factual content is accurate and NEUTRAL_CONTEXT is appropriate. This is regulatory context, not direct NoP trajectory or operational effectiveness evidence. ADJ_005 confirmed ACCEPT_BOTH in Round 1.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD"
+              ],
+              "note": "The three Crossref metadata records (E_29_4ED97777A686537A, E_29_951AF8A7281A822E, E_29_A8790308F8A745BD) are static DOI/venue records from 2012 and 2017. Per boundary rule 5, static publication metadata is not directional evidence. The claim correctly identifies them as non-directional. NEUTRAL_CONTEXT is appropriate. ADJ_007 accepted this as a one-sided defense claim.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "E_10_B4F773BEC65685CC confirms the Kastle Systems Access Control System Firmware advisory (ICSA-24-263-05) and states 'No known public exploitation specifically targeting these vulnerabilities have been reported to CISA at this time.' The factual content is accurate and NEUTRAL_CONTEXT is appropriate. This concerns physical access control system firmware, not account-hijacking NoI trajectory or access-control NoP publication trajectory. ADJ_006 confirmed ACCEPT_BOTH in Round 1.",
+              "response_type": "AGREE",
+              "target_claim_id": "C10"
+            },
+            {
+              "evidence_ids": [
+                "E_23_4BFA8B45AA495035",
+                "E_23_42E9198B388BAA83",
+                "E_25_8F4D567857A97316",
+                "E_20_4D81D3799E4826F0"
+              ],
+              "note": "The cited CISA CPG and NIST documents (E_23_4BFA8B45AA495035, E_23_42E9198B388BAA83, E_25_8F4D567857A97316, E_20_4D81D3799E4826F0) define or mention the listed terms including access control lists, account lockout threshold, and physical access control mechanisms in operational technology contexts. The factual content is accurate and NEUTRAL_CONTEXT is appropriate. These are definitional and standards context, not direct trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C11"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "ext__account_hijacking__access_control",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_08_AADA3A6BACC9CC71"
+              ],
+              "note": "E_08_AADA3A6BACC9CC71 supports the GitLab CVE-2023-7028 improper access control and account-takeover statement. It is confirmed-exploitation operational context and does not by itself measure temporal account-hijacking incident count/frequency or the forecast threat-minus-PMT gap.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_001"
+            },
+            {
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "note": "E_03_C54C5F099169E020 supports the listed Mandiant observations. For this review, I read the evidence as bearing on both threat feasibility and PMT robustness: the observed MFA push, helpdesk, SMS/SIM-swapping, and password-guessing techniques can support threat-side feasibility while simultaneously showing that relevant access-control mechanisms can be bypassed. The 2023 SIM-swapping increase is a single-year technique observation, not a multi-year account-hijacking NoI incident-count trend, so it is insufficient by itself to establish a 2025-2027 increasing NoI direction. The claim remains factually accurate, but its forecast support should be read as operational feasibility/context rather than direct NoI trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_002"
+            },
+            {
+              "evidence_ids": [
+                "E_33_0C38B2B7A8BC89C4"
+              ],
+              "note": "E_33_0C38B2B7A8BC89C4 supports the exact publication counts, OLS slope, and first-to-last delta. However, this record is an external publication-activity validation axis independent of the Scopus-derived NoP model input, not a direct measurement of the NoP feature. The 2024 count of 159 exceeds the 2022-2023 counts of 155, so the four-year signal is not uniformly declining; the first-to-last delta is modest; and the record disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. Accordingly, I accept the factual claim but do not treat it as a decisive challenge to the increasing NoP state. After acknowledging these limitations, C1 alone is insufficient to support a CHALLENGE_DOMINATES stance; the defense position should be treated as tempered in deliberation, with final stance calibration reserved for post-assessment.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_003"
+            },
+            {
+              "evidence_ids": [
+                "E_02_7CB3CF2F07E5E3C9"
+              ],
+              "note": "E_02_7CB3CF2F07E5E3C9 supports the privilege-misuse breach-pattern statement. It is neutral context and does not directly measure account-hijacking incident count/frequency or access-control publication activity.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_004"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "E_02_BE48A23ABD77A19C supports the System Intrusion and Implementation Group 1 control-mapping statement, including Access Control Management. It is neutral control-mapping context, not evidence of control effectiveness or a NoP/NoI trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_005"
+            },
+            {
+              "evidence_ids": [
+                "E_12_10EE4B16BE7ED85F",
+                "E_12_865C54723BF76A02",
+                "E_12_F6120325C44B5EA9"
+              ],
+              "note": "The cited MITRE ATT&CK records support the described mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration/access controls. They are neutral operational mitigation context and do not establish a deployment or publication-activity trend for PMT_ACCESS_CONTROL NoP.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_006"
+            },
+            {
+              "evidence_ids": [
+                "E_25_8F4D567857A97316",
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "E_25_8F4D567857A97316 and E_31_96F42990F3AEAC86 support the definitional and regulatory access-control statements. They are neutral context and do not directly measure NoP publication activity, deployment maturity, or NoI incident count/frequency.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_007"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "E_10_B4F773BEC65685CC supports the Kastle Systems access-control firmware advisory and the no-known-public-exploitation statement. It is neutral product-advisory context and does not measure account-hijacking NoI or PMT_ACCESS_CONTROL NoP.",
+              "response_type": "AGREE",
+              "target_claim_id": "ATK_CLM_008"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_R2_001",
+              "attack_claim_ids": [
+                "ATK_CLM_003"
+              ],
+              "defense_claim_ids": [
+                "C1"
+              ],
+              "evidence_ids": [
+                "E_33_0C38B2B7A8BC89C4"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "The Round 1 REVISE_DEFENSE instruction (ADJ_002) has been addressed. Both critics now converge on the weight calibration of E_33_0C38B2B7A8BC89C4. Attack explicitly states C1 'functions as a weak, proxy-based external check on the NoP increasing trajectory rather than decisive counter-evidence' and confirms the factual content (167/155/155/159; OLS slope -2.4; first-to-last delta -8; total_results 636). Defense explicitly states 'I accept the factual claim but do not treat it as a decisive challenge to the increasing NoP state' and 'C1 alone is insufficient to support a CHALLENGE_DOMINATES stance; the defense position should be treated as tempered in deliberation, with final stance calibration reserved for post-assessment.' Both sides acknowledge: (1) the record is 'an external publication-activity validation axis independent of the Scopus-derived NoP model input'; (2) the 2024 count (159) exceeds the 2022-2023 counts (155), so the four-year signal is not uniformly declining; (3) the record explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness; (4) the -8 first-to-last delta on a 167 base represents a modest ~4.8% decline. The CHALLENGES_FORECAST relation is retained by both sides but with appropriate weight calibration. The dispute is resolved.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_002",
+              "attack_claim_ids": [
+                "ATK_CLM_002"
+              ],
+              "defense_claim_ids": [
+                "C3"
+              ],
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "The Round 1 UNRESOLVED status is resolved through convergence in Round 2. Attack REVISEs C3 requesting narrowing of the CHALLENGES_FORECAST framing, but the substantive revision requests are already incorporated in both sides' Round 2 responses. Defense explicitly states 'I read the evidence as bearing on both threat feasibility and PMT robustness' and 'the 2023 SIM-swapping increase is a single-year technique observation, not a multi-year account-hijacking NoI incident-count trend, so it is insufficient by itself to establish a 2025-2027 increasing NoI direction.' Defense further characterizes the support as 'operational feasibility/context rather than direct NoI trajectory evidence.' Attack confirms the dual role: 'Both interpretations can coexist for the overall forecast' and acknowledges the PMT-robustness reading 'addresses whether access-control mechanisms are being defeated in observed intrusions; it does not directly measure the NoP publication-activity trajectory.' The SUPPORTS_FORECAST relation for threat feasibility (ATK_CLM_002) and the CHALLENGES_FORECAST relation for PMT robustness (C3) are both valid readings of E_03_C54C5F099169E020, with the CHALLENGES_FORECAST reading understood as secondary/inferential relative to the primary threat-feasibility reading. The single-year 2023 SIM-swapping observation is acknowledged by both sides as insufficient to independently confirm a multi-year NoI direction. No further revision is warranted because the substantive narrowing requested by the attack is already reflected in both critics' characterizations.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_003",
+              "attack_claim_ids": [
+                "ATK_CLM_001"
+              ],
+              "defense_claim_ids": [
+                "C2"
+              ],
+              "evidence_ids": [
+                "E_08_AADA3A6BACC9CC71"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics accurately describe E_08_AADA3A6BACC9CC71 (CISA KEV record for CVE-2023-7028: GitLab CE/EE improper access control vulnerability enabling account takeover via unverified password-reset email) and both assign SUPPORTS_FORECAST. Both correctly scope this as operational threat-feasibility evidence (confirmed exploitation), not a temporal NoI incident-count trend. No factual conflict. This was already ACCEPT_BOTH in Round 1 (ADJ_003) and remains so.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_004",
+              "attack_claim_ids": [
+                "ATK_CLM_006"
+              ],
+              "defense_claim_ids": [
+                "C6"
+              ],
+              "evidence_ids": [
+                "E_12_10EE4B16BE7ED85F",
+                "E_12_865C54723BF76A02",
+                "E_12_F6120325C44B5EA9"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics accurately describe the three MITRE ATT&CK mitigation records (M1025 Privileged Process Integrity, M1039 Environment Variable Permissions, M1015 Active Directory Configuration) and their access-control-related implementation text. ATK_CLM_006 assigns NEUTRAL_CONTEXT; C6 assigns SUPPORTS_FORECAST. Both framings are defensible: the records describe existing mitigation mechanisms (supporting existence/relevance of access-control PMT) but do not establish deployment trend or causal effectiveness (consistent with NEUTRAL_CONTEXT). The evidence explicitly prohibits prevalence_magnitude and causal_effectiveness claims, so neither interpretation overreaches. No factual conflict. This was already ACCEPT_BOTH in Round 1 (ADJ_004) and remains so.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_005",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C7"
+              ],
+              "evidence_ids": [
+                "E_26_22D6C8ED91C81D37"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "C7 correctly characterizes E_26_22D6C8ED91C81D37 (NIST SP 800-53A Rev.5 assessment methodology) as describing testing of access control, identification and authentication, and audit mechanisms as typical assessor actions. The claim is properly scoped as operational assessment-method context, not deployment-trend or NoP trajectory evidence. Attack AGREEs in Round 2. One-sided defense claim with no direct attack counterpart (ATK_CLM_007 references NIST SP 800-53 Rev.5 control catalog, not SP 800-53A assessment guide).",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_006",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C9"
+              ],
+              "evidence_ids": [
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "C9 correctly characterizes three Crossref metadata records (2012 and 2017 access-control design DOIs) as static publication metadata that do not establish a directional publication trend. Per the evidence records, these are individual DOI/venue records with no temporal aggregation. The claim is properly scoped as NEUTRAL_CONTEXT. Attack AGREEs in Round 2. One-sided defense claim with no direct attack counterpart.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_007",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C11"
+              ],
+              "evidence_ids": [
+                "E_23_4BFA8B45AA495035",
+                "E_23_42E9198B388BAA83",
+                "E_25_8F4D567857A97316",
+                "E_20_4D81D3799E4826F0"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "C11 correctly characterizes the cited CISA CPG and NIST documents (E_23_4BFA8B45AA495035, E_23_42E9198B388BAA83, E_25_8F4D567857A97316, E_20_4D81D3799E4826F0) as defining or mentioning access control, access control lists, account lockout threshold, and physical access control mechanisms in operational technology contexts. The claim is properly scoped as NEUTRAL_CONTEXT (terminology and standards context, not direct trajectory evidence). Attack AGREEs in Round 2. One-sided defense claim with no direct attack counterpart.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "ext__account_hijacking__access_control",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [],
+          "overall_rationale": "Round 2 resolved both substantive disputes that remained after Round 1. (1) The Crossref publication trend dispute (ATK_CLM_003 / C1) was REVISE_DEFENSE in Round 1; both critics now explicitly acknowledge the record's status as an external validation axis independent of the Scopus-derived NoP model input, the 2024 uptick within the four-year window, the modest ~4.8% first-to-last decline, and the explicit disclaimers about deployment maturity and operational effectiveness. Both sides characterize E_33 as a weak, proxy-based external check rather than decisive counter-evidence, and the defense explicitly tempers its CHALLENGE_DOMINATES stance. (2) The Mandiant M-Trends dispute (ATK_CLM_002 / C3) was UNRESOLVED in Round 1; both critics now converge on a dual-role characterization in which the evidence simultaneously supports threat feasibility (primary reading, SUPPORTS_FORECAST) and challenges PMT robustness (secondary/inferential reading, CHALLENGES_FORECAST). Both sides acknowledge the single-year 2023 SIM-swapping observation is insufficient to independently establish a multi-year NoI direction for 2025-2027. All other claims are mutually agreed on factual content and properly scoped as neutral context. No further debate round would materially clarify the dispute, as the remaining evidence is uniformly neutral context (DBIR, NIST, NIS2, CISA ICS, static Crossref DOIs, CPG definitions) that does not provide additional directional signal for either the threat NoI or PMT NoP trajectory.",
+          "round_action": "STOP",
+          "round_index": 2
+        },
+        "round_index": 2
+      }
+    ],
+    "stance_changes": {
+      "attack_feasibility": 0,
+      "defense_robustness": 0
+    },
+    "unresolved_claims": []
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_GEN_SUPPORT_001",
+        "evidence_ids": [
+          "AX05S_B8EB9C0776B8247E"
+        ],
+        "scope": "GENERAL",
+        "statement": "Prototype firmware updates for constrained IoT devices use digital signatures to protect the integrity of firmware and its metadata and sequence numbers against replayed versions, with tested configurations staying within 32 kB of RAM and 128 kB of flash.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_CHALLENGE_001",
+        "evidence_ids": [
+          "AX05C_A1B0C8B2EB6E4413"
+        ],
+        "scope": "GENERAL",
+        "statement": "The same work reports that cryptography costs on constrained IoT devices include half of the flash budget in the basic HACL prototype, signature verification that can take several seconds, no mitigation when the only trust anchor is compromised, no protection against physical tampering, and only one of three standards-based prototypes mitigating resource exhaustion.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CTX_DEPLOYMENT_MATURITY_001",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied guidance records describe TLS/SSL and IPSec communication-encryption implementation options, and CPG guidance that properly configured and up-to-date SSL/TLS should be utilized to protect data in transit when technically feasible, with plans to identify outdated or weak encryption and consider post-quantum implications.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CTX_ENTERPRISE_PROFILE_001",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, and states that IG2 safeguards address increased operational complexity and some depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific SUPPORTS_FEASIBILITY conclusion would require action-specific evidence that the target IoT devices and firmware-update architecture can implement the reported digital-signature, metadata-integrity, and replay-protection mechanisms within their actual resource and operational constraints.",
+      "A deployment-specific CHALLENGES_FEASIBILITY conclusion would require action-specific evidence that the reported limitations—flash overhead, verification latency, sole trust-anchor compromise, physical tampering, or resource exhaustion—are present or relevant to the target deployment.",
+      "If the deployment includes constrained IoT devices, technical feasibility is conditional on acceptable flash usage and signature-verification latency in the actual target environment.",
+      "If the deployment depends on trust anchors or certificates, technical feasibility is conditional on supplied evidence of trust-anchor protection, key management, key-compromise handling, and path or revocation validation operations.",
+      "If the frozen reference enterprise requires enterprise-grade technology or specialized expertise, a deployment-specific feasibility conclusion would need evidence that the target environment can support installation, configuration, and maintenance of the cryptographic controls."
+    ],
+    "constraints": [
+      "The general feasibility support is bounded to a design-analysis and working-implementation prototype for constrained IoT firmware updates, not to attacks on deployed devices.",
+      "The general feasibility challenge is bounded to the reported prototype limitations: flash-budget consumption, multi-second signature verification, no mitigation for sole trust-anchor compromise, no physical-tamper protection, and only one of three standards-based prototypes mitigating resource exhaustion.",
+      "The deployment-maturity records are supplementary implementation-context evidence and do not provide a deployment-specific IoT compatibility conclusion for the frozen action.",
+      "The reference-enterprise profile indicates a multi-department enterprise IT environment with possible reliance on enterprise-grade technology and specialized expertise, but the exact technical architecture is not specified."
+    ],
+    "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+    "evidence_gaps": [
+      "No supplied action-specific evidence reports realized deployment, adoption, or operational effectiveness of CRYPTOGRAPHY in IoT devices within the 2025-2027 timing window.",
+      "No supplied evidence reports target IoT device classes, firmware-update architecture, actual resource budgets beyond the prototype, key management, PKI/trust-anchor protection, or physical tamper resistance.",
+      "No supplied evidence reports integration with the frozen enterprise IT environment, including update channels, cryptographic module validation, key lifecycle operations, maintainability, or fleet scalability.",
+      "No supplied evidence reports whether the reported resource, latency, trust-anchor, physical-tampering, or resource-exhaustion limitations persist during the 2025-2027 timing window.",
+      "No supplied evidence reports exploitation_signal or direct threat NoP/incident-frequency validation for the forecast gap."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The action-specific evidence contains a direct technical-enablement record and a direct technical-limitation record for cryptography in constrained IoT firmware-update protection. The enablement record supports general feasibility by showing a working implementation within 32 kB RAM and 128 kB flash. The limitation record materially challenges feasibility by reporting flash-budget consumption, multi-second signature verification, no mitigation for sole trust-anchor compromise, no physical-tampering protection, and only partial resource-exhaustion mitigation. Deployment-maturity records and the CIS IG2 profile provide only supplementary context and do not resolve deployment-specific compatibility. Because the support and challenge evidence are both action-specific and direct, and neither overcomes the other's documented limitation, the GENERAL technical-feasibility assessment is mixed.",
+    "stance": 0
+  },
+  "assessment_sha256": "fe2bc431007f33a615b59cbff4295dbf7afbd0dbd08f57d946a40f2d46a3de24",
+  "checkpoint_sha256": "df66bf23941396dc42bacb44edf2584d78d932e4d345f74081f227cff6b82861",
+  "created_at": "2026-12-25T15:45:55.380916+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__iot_device_attack__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX05C_A1B0C8B2EB6E4413",
+        "AX05S_B8EB9C0776B8247E",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "3bf6e51b4e9ca48c0a2960816ddab56fc056a79a4666d2f2cd8972fb137239aa",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__us__cis_ig2__60a95faf7978840a"
+    ],
+    "payload_sha256": "77395e4533952dfc42da56cd06427c8d293b8e7c88edf234d743e9504295bbee",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "370645a45200a54f99acccac94b523634590c16f1ad3c9d71aa751a2fcb6a8ab",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "c6025bd8e02ab298a24bd11f5fa176ce14c23d164072b4acb6debbc93ae06505",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "dd344aa637951bbd0419c71e0936086c523dce3800fe0a008efbced2457eb9f7",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

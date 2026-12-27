@@ -1,0 +1,247 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FA_SUPPORT_1",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B"
+          ],
+          "scope": "GENERAL",
+          "statement": "TLS guidance documents certificate-based client authentication and public-key binding practices that are relevant to adopting cryptographic authentication.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_SUPPORT_2",
+          "evidence_ids": [
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "Control-systems encryption guidance documents IPSec transport and tunnel options, ISAKMP key negotiation, identity proofing, and recommended production practices for cryptographic transport protections.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_CHALLENGE_1",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG guidance prescribes at least annual basic cybersecurity training, OT-specific training, properly configured and up-to-date SSL/TLS, planning to identify outdated or weak encryption, and consideration of post-quantum implications, while noting that OT encryption is used when feasible to minimize latency and availability impact.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Adoption feasibility is conditional on organizational capacity for training, cryptographic configuration, and remediation of outdated or weak encryption."
+      ],
+      "constraints": [
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed in the frozen scenario.",
+        "CIS IG2 is described as an enterprise profile in which some safeguards depend on enterprise-grade technology and specialized expertise."
+      ],
+      "decision_object_id": "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+      "evidence_gaps": [
+        "No supplied eligible evidence establishes deployment-specific adoption costs, adoption benefits, or adoption outcomes for this scenario."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "Financial/adoption feasibility is genuinely mixed under the GENERAL financial grounding contract: DE_DE10_A086B3193CD6440B and DE_DE18_CDC975345637E009 supply adoption_benefit through documented cryptographic authentication and transport-protection mechanisms, while E_23_534489D29C38B327 supplies adoption_burden through training, configuration, and weak-encryption remediation requirements. No numeric financial quantities are supplied, and missing deployment-specific adoption context is treated as an evidence gap rather than as a direction.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "IR_SUPPORT_1",
+          "evidence_ids": [
+            "DE_DE08_031120C53EF050F3"
+          ],
+          "scope": "GENERAL",
+          "statement": "Key-management accountability and traceability guidance requires identifying entities that generate, access, destroy, or otherwise use keys and auditing those actions, which can enable governance over cryptographic use.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_SUPPORT_2",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG guidance prescribes organizational training and effective encryption deployment for IT and remote OT assets, which can enable institutional governance of cryptographic practice.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_CHALLENGE_1",
+          "evidence_ids": [
+            "DE_DE09_6719137897848A9E"
+          ],
+          "scope": "GENERAL",
+          "statement": "NIST algorithm transition guidance disallows two-key TDEA encryption, deprecates three-key TDEA encryption through 2023 and disallows it after 2023, and disallows SKIPJACK encryption, creating a compliance constraint to avoid or manage disallowed or deprecated cryptography.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional feasibility is conditional on maintaining key-management accountability/traceability and managing cryptographic algorithm-transition constraints where applicable."
+      ],
+      "constraints": [
+        "CIS IG2 is described as an enterprise profile that may face regulatory burdens while processing sensitive client or enterprise information.",
+        "Jurisdiction is masked, so jurisdiction-specific regulatory applicability cannot be asserted."
+      ],
+      "decision_object_id": "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+      "evidence_gaps": [
+        "No supplied evidence establishes jurisdiction-specific regulatory applicability for this scenario."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "Institutional/regional feasibility is genuinely mixed under the GENERAL institutional grounding contract: DE_DE08_031120C53EF050F3 and E_23_534489D29C38B327 supply governance_enablement, while DE_DE09_6719137897848A9E supplies a compliance_constraint from cryptographic algorithm transition statuses. The DEPLOYMENT_SPECIFIC institutional scope is not used because the required regulatory_applicability scope slot is absent and jurisdiction-specific evidence is masked.",
+      "stance": 0
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TF_SUPPORT_1",
+          "evidence_ids": [
+            "AX07S_212DCBFD159D3D96"
+          ],
+          "scope": "GENERAL",
+          "statement": "in-toto can sign each step in a software supply chain so clients can verify that authorized parties carried out the steps as specified, and a retrospective assessment reported that three deployments would address 83, 90, and 100 percent of 30 historical supply chain compromises.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF_CHALLENGE_1",
+          "evidence_ids": [
+            "AX07C_D015ED24C0D2CB81"
+          ],
+          "scope": "GENERAL",
+          "statement": "Few public package-registry artifacts are signed unless signing is mandatory, and in 2023 over 99 percent of failed verifications on PyPI and Maven Central came from public key problems such as expired or missing keys.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Feasibility is conditional on reliable signing coverage, public-key lifecycle management, and protection against signing-key compromise."
+      ],
+      "constraints": [
+        "Protection weakens when signing keys are compromised.",
+        "Public-key lifecycle problems, including expired or missing keys, are a major failure mode for cryptographic verification.",
+        "The CIS IG2 reference profile describes safeguards that can depend on enterprise-grade technology and specialized expertise to install and configure."
+      ],
+      "decision_object_id": "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+      "evidence_gaps": [
+        "No supplied eligible evidence establishes deployment-specific operational effectiveness of cryptography for this scenario."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "Technical feasibility is genuinely mixed under the GENERAL technical grounding contract: AX07S_212DCBFD159D3D96 supplies technical_enablement through supply-chain step signing and retrospective coverage, while AX07C_D015ED24C0D2CB81 supplies technical_limitation through low signing coverage and public-key verification failures. Missing deployment-specific context is treated as an evidence gap, not as a direction.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "78524c4a8f447a3f5aed56996d74cfdb6b9f56c2027ba77fd449be47c2dcc949",
+  "checkpoint_sha256": "8a26a52b1035ba1b2cbb50778e6c87bb800e73e11136184855fdea81a9b3cad6",
+  "created_at": "2026-12-25T19:29:25.595500+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__supply_chain__cryptography",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX07C_D015ED24C0D2CB81",
+          "AX07S_212DCBFD159D3D96",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE08_031120C53EF050F3",
+          "DE_DE09_6719137897848A9E",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "b2b98baf57717693a1cd4c9e78e5b86347327cf2f0c81b212c826fa1b6c3525c",
+    "jurisdiction_neutral": true,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+      "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__us__cis_ig2__6a9cb5373a3790f6"
+    ],
+    "payload_sha256": "f6ea7a7b337b8d88fbae6c07655c3a82656a54ef2f904f8a610486d3e97f95ab",
+    "repeat_index": 44,
+    "response_schema_sha256": "c73832d3657270778078990227d266694145f51fbcc1f284bd5d78073614e0b8",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "eddf36e55d1720ce0fad25f62291807005fe7bb1df947af393d5bff388bacdb2",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "e459765c025f2f494e494b5a4ee187acfa361f354fe986a4c332d76fd0e1c724",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

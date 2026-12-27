@@ -1,0 +1,184 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CL1",
+        "evidence_ids": [
+          "AX05S_B8EB9C0776B8247E"
+        ],
+        "scope": "GENERAL",
+        "statement": "PMT_CRYPTOGRAPHY has a direct technical-enablement pathway for a constrained IoT firmware-update use case: prototype firmware updates use digital signatures to protect firmware and metadata integrity and sequence numbers against replayed versions, and tested configurations stayed within 32 kB of RAM and 128 kB of flash. The record states that threat coverage comes from design analysis and working implementations, not from attacks on deployed devices.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CL2",
+        "evidence_ids": [
+          "AX05C_A1B0C8B2EB6E4413"
+        ],
+        "scope": "GENERAL",
+        "statement": "The same action-specific source reports material technical limitations for constrained IoT cryptography: the basic HACL prototype used half of the flash budget, signature verification can take several seconds, the design offers no mitigation when its only trust anchor is compromised, it does not protect against physical tampering, and only one of three standards-based prototypes mitigates resource exhaustion.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CL3",
+        "evidence_ids": [
+          "E_19_490CC7F3E554909A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NISTIR 8259A describes an IoT Device Cybersecurity Data Protection capability that includes the ability to use demonstrably secure cryptographic modules for standardized cryptographic algorithms, the ability for authorized entities to render device data inaccessible through wiping storage or destroying cryptographic keys, and configuration settings for cryptography use including key length. This is official capability guidance and does not by itself establish realized deployment effectiveness for THREAT_IOT_DEVICE_ATTACK.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CL4",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied communications encryption guidance describes TLS/SSL as providing application-level confidentiality, integrity, and authentication by means of encryption, and describes IPSec deployment options including transport and tunnel modes, ISAKMP key negotiation, and use of Kerberos/AD or digital certificates for peer identity proofing. These records are deployment-maturity context and do not establish IoT-specific realized effectiveness for PMT_CRYPTOGRAPHY.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CL5",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA CPG recommends strong and agile encryption, including use of properly configured and up-to-date SSL/TLS to protect data in transit when technically feasible, planning to identify and update outdated or weak encryption, and using encryption for OT communications when feasible. This record is deployment-maturity guidance and its listed TTP/risk context is phishing-related, so it does not by itself establish direct IoT Device Attack effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CL6",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST key-management guidance emphasizes accountability/traceability for access to plaintext cryptographic keys, stating that access to plaintext cryptographic keys shall be traceable to the accessing entity regardless of whether that entity is a human, device, application, or process. This is an operability/maintainability condition relevant to cryptographic deployment but not a direction-carrying IoT effectiveness record.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CL7",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "scope": "GENERAL",
+        "statement": "The Crossref cutoff-constrained publication trend for PMT_CRYPTOGRAPHY reports annual counts of 210 in 2021, 254 in 2022, 272 in 2023, and 330 in 2024, with an OLS slope of 37.8 works per year. The record explicitly states that this is an external publication-activity validation axis independent of the Scopus-derived NoP model input and that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CL8",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen reference-enterprise profile is CIS Implementation Group 2, describing an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles; IG2 safeguards address increased operational complexity, and some depend on enterprise-grade technology and specialized expertise to install and configure. This context record supplies deployment context only and does not by itself establish PMT_CRYPTOGRAPHY effectiveness or implementation burden.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If the technical scope is limited to firmware integrity and replay protection, the directly supported feasibility baseline is the constrained firmware-update enablement evidence in AX05S_B8EB9C0776B8247E.",
+      "If the threat scope includes sole trust-anchor compromise, physical tampering, or resource exhaustion, the limitation evidence in AX05C_A1B0C8B2EB6E4413 makes feasibility conditional on additional controls, redesigned trust anchors, stronger tamper resistance, or supplemental non-cryptographic mitigations.",
+      "A deployment-specific feasibility conclusion would require exact target IoT architecture, resource budgets, cryptographic module support, firmware-update and key-management infrastructure, and enterprise integration details from the frozen CIS IG2 deployment context."
+    ],
+    "constraints": [
+      "The strongest technical-enablement evidence is limited to constrained IoT firmware-update prototypes and design/working implementations, not deployed-device attack coverage (AX05S_B8EB9C0776B8247E).",
+      "Technical feasibility is constrained by resource and coverage limitations reported for constrained IoT cryptography: half-flash budget for the basic HACL prototype, seconds-scale signature verification, no sole trust-anchor compromise mitigation, no physical tampering protection, and resource-exhaustion mitigation only in one of three standards-based prototypes (AX05C_A1B0C8B2EB6E4413).",
+      "Communications encryption and deployment-maturity guidance for TLS/SSL, IPSec, and strong/up-to-date encryption provides implementation context but does not establish IoT-specific realized effectiveness (DE_DE18_EAA59A9B7CEAD276, DE_DE18_CDC975345637E009, E_23_534489D29C38B327).",
+      "Key-management operability requires traceability for plaintext key access, which is an additional maintainability requirement for cryptographic deployments (DE_DE08_031120C53EF050F3).",
+      "Publication activity for cryptography increased across the supplied Crossref window but cannot be used as evidence of deployment maturity, operational effectiveness, or causal mitigation effectiveness (E_33_CDE0F421E4D797ED).",
+      "The CIS IG2 reference profile indicates enterprise complexity and possible dependence on enterprise-grade technology and specialized expertise, but it does not by itself establish PMT_CRYPTOGRAPHY implementation feasibility or burden (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+    "evidence_gaps": [
+      "Exact target IoT device architecture, flash/RAM budgets, available cryptographic modules, firmware-update mechanisms, boot-trust model, and physical security assumptions are not supplied and are required for deployment-specific compatibility.",
+      "Realized deployment, adoption, or operational effectiveness of cryptography in IoT devices during the 2025-2027 forecast window is not supplied and is required to convert general feasibility into realized mitigation feasibility.",
+      "Exact enterprise integration points, key-management infrastructure, certificate or trust-anchor management, and monitoring/audit controls for cryptographic use are not supplied and are required for a deployment-specific operability conclusion.",
+      "Direct threat NoP historical direction and exploitation_signal evidence for THREAT_IOT_DEVICE_ATTACK are not supplied in a form that validates the forecast gap as operational threat movement."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "TF_CL1 grounds a direct GENERAL technical-enablement pathway: prototype firmware updates for constrained IoT devices use digital signatures to protect firmware and metadata integrity and to guard against replayed versions within reported 32 kB RAM and 128 kB flash budgets. TF_CL2 grounds a direct GENERAL technical-limitation challenge from the same action-specific source: constrained-device cryptography can consume half the flash budget in the basic HACL prototype, signature verification can take several seconds, the design does not mitigate sole trust-anchor compromise, does not protect against physical tampering, and only one of three standards-based prototypes mitigates resource exhaustion. Both records are action-specific, direct, and material to technical feasibility. The remaining supplied records are neutral context: IoT device capability guidance, TLS/IPSec communications encryption guidance, key-management operability guidance, CPG deployment-maturity guidance, publication-activity trend data, and the frozen CIS IG2 reference profile. Under the technical feasibility grounding contract, deployment-maturity records do not carry direction by themselves, and the Crossref publication-trend record explicitly does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. The balance is therefore mixed: there is a supported narrow firmware-integrity/replay enablement pathway, but material constraints on resource consumption, verification latency, trust-anchor compromise, physical tampering, and resource-exhaustion mitigation. Sufficiency is PARTIAL rather than SUFFICIENT because realized 2025-2027 IoT deployment, operational effectiveness, and exact deployment architecture are not supplied.",
+    "stance": 0
+  },
+  "assessment_sha256": "cbdd6804285b3190eafea928f366013208976f3efeab9f79648e8f1f6b3c76ee",
+  "checkpoint_sha256": "b97a342892e24ab56422df1964cfc719682245f68db9afab5cec15ea6f2071f6",
+  "created_at": "2026-12-25T16:39:01.158559+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__iot_device_attack__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX05C_A1B0C8B2EB6E4413",
+        "AX05S_B8EB9C0776B8247E",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "3d479debdd8382f6d2d4c0c33da2fa91c5b0043ea8668f00b2c6b2cce364bfc2",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__us__cis_ig2__60a95faf7978840a"
+    ],
+    "payload_sha256": "77395e4533952dfc42da56cd06427c8d293b8e7c88edf234d743e9504295bbee",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "370645a45200a54f99acccac94b523634590c16f1ad3c9d71aa751a2fcb6a8ab",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "c6025bd8e02ab298a24bd11f5fa176ce14c23d164072b4acb6debbc93ae06505",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "dd344aa637951bbd0419c71e0936086c523dce3800fe0a008efbced2457eb9f7",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_C1_SUPPORT_GENERAL",
+        "evidence_ids": [
+          "AX06S_9A3E1910E2D641BE"
+        ],
+        "scope": "GENERAL",
+        "statement": "An NLP/LLM approach can technically perform phishing-email classification under the tested benchmark conditions: GPT-4 reached 99.70 percent accuracy on 1,010 phishing and 1,000 legitimate emails, compared with 54.53 to 86.22 percent for four baseline systems.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_C2_CHALLENGE_GENERAL",
+        "evidence_ids": [
+          "AX06C_39D7DE65AE71359C"
+        ],
+        "scope": "GENERAL",
+        "statement": "The same action-specific record reports practical limits for LLM phishing detection: GPT-4 took 12.53 seconds per email on average, cost 265.80 US dollars for 2,010 emails, misjudged some legitimate messages with unusual sender addresses or promotional wording, excluded link-free phishing, and brands appearing after training may not be recognized.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_C3_BENCHMARK_LIMIT",
+        "evidence_ids": [
+          "AX06S_9A3E1910E2D641BE"
+        ],
+        "scope": "GENERAL",
+        "statement": "The enablement result is a benchmark result, not a live-mailbox result; the phishing set held only emails with links and the two classes came from different sources.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_C4_SECURE_OPERATION_CONTEXT",
+        "evidence_ids": [
+          "DE_DE15_7C1849B1FD93975C",
+          "DE_DE02_CFF4EAB2C4BEC522"
+        ],
+        "scope": "GENERAL",
+        "statement": "Secure AI operation and maintenance guidance describes conditions such as monitoring model behaviour and inputs, secure update management, information sharing, and monitoring capabilities and limitations through TEVV processes; these are supplementary deployment conditions rather than direct feasibility evidence.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_C5_PUBLICATION_ACTIVITY_CONTEXT",
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied publication-trend record reports increasing NLP/LLM security publication activity but explicitly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_C6_ENTERPRISE_PROFILE_CONTEXT",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes a multi-department enterprise IT environment that may require enterprise-grade technology and specialized expertise for some safeguards; this supplies deployment context but not NLP/LLM-specific technical compatibility.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility judgment would require supplied evidence of compatibility with the exact frozen enterprise email infrastructure and integration path.",
+      "A deployment-specific technical feasibility judgment would require supplied production or controlled-trial evidence of NLP/LLM performance against the organization's actual mailbox traffic, including coverage of link-free phishing and brands appearing after training if those conditions are material.",
+      "If cost, latency, or false-positive risk are to be treated as decisive, supplied evidence must connect them to the frozen deployment's constraints or acceptable operating thresholds."
+    ],
+    "constraints": [
+      "The strongest technical enablement evidence is benchmark-only and does not establish live-mailbox or production deployment viability.",
+      "Reported technical limitations include per-email latency, cost at the tested volume, misjudgment of some legitimate messages, exclusion of link-free phishing, and possible non-recognition of brands appearing after training.",
+      "Secure AI deployment guidance implies monitoring, update-management, information-sharing, and TEVV-related conditions, but the supplied records do not quantify whether the frozen reference enterprise can satisfy them.",
+      "The CIS IG2 profile indicates possible need for enterprise-grade technology and specialized expertise, but it does not establish NLP/LLM effectiveness or deployment maturity."
+    ],
+    "decision_object_id": "contextual__decision__ext__phishing__nlp_llm__pmt_nlp_llm__dbbd81a5c15af0f9__kr__cis_ig2__63eae09f94b90884",
+    "evidence_gaps": [
+      "No supplied record reports live-mailbox or production performance for NLP/LLM phishing detection in the frozen reference enterprise.",
+      "No supplied record provides the exact email/mailbox integration architecture, model hosting or API access pattern, message throughput, latency service-level constraints, or integration test results needed for a deployment-specific conclusion.",
+      "No supplied action-specific record directly validates the frozen forecast PMT NoP decreasing direction over the 2025-2027 horizon.",
+      "No supplied record demonstrates enterprise-scale adoption, deployment maturity, or operational effectiveness of NLP/LLM phishing mitigation."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific evidence contains a grounded general technical enabler and a grounded general technical limitation for NLP/LLM phishing mitigation. AX06S reports a strong LLM phishing-email classification benchmark result, supporting technical feasibility under constrained benchmark conditions. AX06C reports practical operational limits, including latency, cost, misjudgment of some legitimate messages, link-only scope, and uncertainty for brands appearing after training, challenging scalability, reliability, and coverage. The secure-operation and maintenance guidance records describe deployment conditions but do not independently establish feasibility or infeasibility. The CIS IG2 profile supplies deployment context but does not establish exact local compatibility. Because both directions survive and production/integration evidence is missing, the general technical feasibility assessment is mixed rather than decisively supported or challenged.",
+    "stance": 0
+  },
+  "assessment_sha256": "0c159500398c599c9e3324a067e45604d8bedd9537a91a2d93eea9ef33cac33f",
+  "checkpoint_sha256": "148393ffae2f25b6817237e791b207818ccd34137cd1fa4f78e5b14a6d150715",
+  "created_at": "2026-12-25T17:20:19.687244+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__phishing__nlp_llm",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX06C_39D7DE65AE71359C",
+        "AX06S_9A3E1910E2D641BE",
+        "DE_DE02_CFF4EAB2C4BEC522",
+        "DE_DE15_7C1849B1FD93975C"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "b5b5e60e488dfb9987c8cc206cfd24302f91431677ec20f006ce616ceab6419f",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__phishing__nlp_llm__pmt_nlp_llm__dbbd81a5c15af0f9__kr__cis_ig2__63eae09f94b90884",
+      "contextual__decision__ext__phishing__nlp_llm__pmt_nlp_llm__dbbd81a5c15af0f9__eu__cis_ig2__3826c20c5f7a2337",
+      "contextual__decision__ext__phishing__nlp_llm__pmt_nlp_llm__dbbd81a5c15af0f9__us__cis_ig2__97b52848f3df7633"
+    ],
+    "payload_sha256": "43c63ffd726356a6e4e6b6552a6ca553d9c1a3ef74afe74ea04652e05c281b9f",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "e0eb659cadce697cf91a7590934440800507d2af000a2618c68ec8b0ebc756cd",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "d2ba6355cc18ba2a4dfa82422415cd859e187a15f066f154cf06e828aa914835",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "fc081a79bea8af7448ed0d49ebcf2d085dbc2c0b71c13872c4fd700e7ed5ee86",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AX10S_C37F946C927F18DD"
+        ],
+        "scope": "GENERAL",
+        "statement": "A provenance-based anomaly detector, UNICORN, learns a model of normal system activity from provenance data and reports deviations without attack signatures; on three DARPA datasets whose attacks included Firefox and Nginx backdoors, precision was at least 0.98 and recall was 1.0, although these figures cover all attacks together and one dataset had only two benign graphs; in the authors' simulated attacks, precision was 0.85 and 0.75 and recall was 0.96 and 0.80.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C2",
+        "evidence_ids": [
+          "AX10C_876A494A6BE80CD0"
+        ],
+        "scope": "GENERAL",
+        "statement": "Mimicry attacks hid malicious activity among normal process behavior; all five provenance-based anomaly detectors tested on the StreamSpot data were evaded, as were the three, including UNICORN, that were also tested on a DARPA intrusion through a Firefox backdoor; in one other setting a detector still caught some attacks, with 86 percent evasion; most experiments assumed that the attacker can read system logs.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C3",
+        "evidence_ids": [
+          "DE_DE05_105D0030778F41BC"
+        ],
+        "scope": "GENERAL",
+        "statement": "NISTIR 8219 presents behavioral anomaly detection as a starting point for implementation and lists purposes including detecting cyber incidents, expanding visibility and monitoring capabilities, reducing opportunities for disruptive incidents through real-time monitoring and anomaly-detection alerts, supporting oversight of resources, and enabling faster incident-response times, fewer incidents, and shorter downtimes.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C4",
+        "evidence_ids": [
+          "DE_DE06_0380E777894ACF9A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 1800-10B describes a behavior anomaly detection test configuration that received packet streams from DMZ, Testbed LAN, and PCS VLAN 1 and 2, and reports detected file-transfer activity in the associated test results.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C5",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes a multi-department enterprise IT environment with differing risk profiles, possible sensitive information processing, possible regulatory burdens, tolerance for short service interruptions, safeguards that address increased operational complexity, and some safeguards that depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "For a DEPLOYMENT_SPECIFIC technical feasibility conclusion, specify whether provenance, host, or network telemetry/logs are available and whether attacker log access is possible or prevented. [AX10S_C37F946C927F18DD, AX10C_876A494A6BE80CD0, DE_DE06_0380E777894ACF9A]",
+      "Specify whether the environment has the enterprise-grade technology and specialized installation/configuration expertise implied by the CIS IG2 profile for the chosen anomaly-detection implementation. [CTX_CIS_IG2_9F94838146D9C3A4]",
+      "Specify whether real-time monitoring and incident-response processes are available to operationalize anomaly-detection alerts if operability is to be assessed. [DE_DE05_105D0030778F41BC]"
+    ],
+    "constraints": [
+      "The supporting performance figures are qualified by the fact that they cover all attacks together, that one dataset had only two benign graphs, and that simulated-attack performance was lower. [AX10S_C37F946C927F18DD]",
+      "The technical limitation is strongest under mimicry conditions where malicious activity blends into normal process behavior and where most experiments assumed the attacker can read system logs. [AX10C_876A494A6BE80CD0]",
+      "The CIS IG2 reference profile implies increased operational complexity and possible dependence on enterprise-grade technology and specialized expertise for some safeguards. [CTX_CIS_IG2_9F94838146D9C3A4]"
+    ],
+    "decision_object_id": "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+    "evidence_gaps": [
+      "Exact infrastructure architecture, network segmentation, telemetry sources, log availability, monitoring coverage, and resource constraints for the frozen CIS IG2 environment are not specified, so DEPLOYMENT_SPECIFIC compatibility cannot be concluded.",
+      "No supplied record quantifies implementation integration effort, operability, scalability, or maintainability of anomaly detection for the frozen profile.",
+      "No supplied record establishes whether attacker log access is possible or prevented in the frozen environment, although the limitation record states that most experiments assumed the attacker can read system logs. [AX10C_876A494A6BE80CD0]",
+      "No supplied record provides direct 2025-2027 observations of anomaly-detection deployment or backdoor detection effectiveness for the frozen scenario."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied records contain direct, action-specific evidence in both directions for GENERAL technical feasibility. AX10S_C37F946C927F18DD supports feasibility by describing a provenance-based anomaly detector, UNICORN, that learned normal system activity from provenance data and reported deviations without attack signatures, with high precision and recall on DARPA datasets whose attacks included Firefox and Nginx backdoors. AX10C_876A494A6BE80CD0 challenges feasibility by showing that mimicry attacks hid malicious activity among normal process behavior and that provenance-based anomaly detectors, including UNICORN in a tested Firefox backdoor intrusion setting, were evaded, with most experiments assuming the attacker can read system logs. DE_DE05_105D0030778F41BC and DE_DE06_0380E777894ACF9A provide supplementary deployment-maturity context that behavioral anomaly detection guidance and test configurations exist, but they cannot carry direction alone. The frozen CIS IG2 reference profile indicates a multi-department enterprise environment where some safeguards may depend on enterprise-grade technology and specialized expertise, but exact architecture, telemetry availability, log exposure, and resource constraints are not specified. Therefore, the grounded GENERAL technical feasibility direction is genuinely mixed, and no DEPLOYMENT_SPECIFIC direction is supported.",
+    "stance": 0
+  },
+  "assessment_sha256": "f1306ebb33b55e9eead04a292698805ec903468250aea32220eeef262282216c",
+  "checkpoint_sha256": "993cd05a0c6a6d805f9a2cb2d3f4d41ea0cd8a76b95199d098025086cbe31871",
+  "created_at": "2026-12-25T15:29:05.599700+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__backdoor__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX10C_876A494A6BE80CD0",
+        "AX10S_C37F946C927F18DD",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_0380E777894ACF9A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "0e5460d8413113faa999aba7a55d7723e971a7533db120d09bd19e078a683221",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+      "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__eu__cis_ig2__32d072d81fd3230b",
+      "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__us__cis_ig2__78cb0a65272807c6"
+    ],
+    "payload_sha256": "1ac32e89bb28bb5ac267c7620e509af53e2379f87cbbeb253be780d6e1406505",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "984c0d9309eab2cd46808ec998e6710b2777429a7f24aecf4e1c91df657cde69",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "2147ecc4e5aa28c1a808ef5d0ab38a5e7cccffb00d5dd311f93e0ee393e840ee",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "911829be00501e79cd97b93e4151f9efd22494e4012210afb1255ffcaa5674f3",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-GEN-SUPPORT-001",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "A CISA CPG record describes strong and agile encryption as a recommended action with a defined outcome and scope, including use of properly configured and up-to-date SSL/TLS and planning to identify and update outdated or weak encryption, which supplies a GENERAL institutional governance pathway for deploying CRYPTOGRAPHY.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-GEN-SUPPORT-002",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "A NIST SP 800-57 key-management record describes accountability and traceability for cryptographic keys, including identifying entities authorized to generate, access, destroy, or use keys, recording key-related actions, and auditing logs for security violations, which supports GENERAL institutional auditability and governance for cryptographic controls.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-GEN-CHALLENGE-001",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "A NIST SP 800-131A Rev. 2 record specifies cryptographic algorithm approval statuses and transition restrictions, including disallowance of two-key TDEA encryption, deprecation and later disallowance of three-key TDEA encryption, and acceptability of AES-128, AES-192, and AES-256, which creates a GENERAL institutional compliance constraint requiring cryptographic implementation choices to align with the recorded algorithm statuses.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC institutional/regional feasibility judgment requires jurisdiction-specific regulatory_applicability evidence for the frozen masked region in addition to direction-carrying governance_enablement or compliance_constraint evidence.",
+      "Resolving the algorithm-transition challenge requires evidence of the enterprise's current cryptographic algorithm usage and whether it can transition to the acceptable statuses identified in DE_DE09_6719137897848A9E.",
+      "Resolving the governance-enablement support requires evidence that the organization can implement the key-management accountability and traceability mechanisms described in DE_DE08_031120C53EF050F3.",
+      "Evaluating cross-border or data-sovereignty feasibility requires region-specific data location, transfer, or data-residency evidence; without it, no narrower legal/regional conclusion should be drawn."
+    ],
+    "constraints": [
+      "The supplied evidence supports GENERAL governance enablement but only for cryptography in general; it does not establish DNS-spoofing-specific institutional enablement.",
+      "The supplied algorithm-transition constraint means that CRYPTOGRAPHY cannot be treated as institutionally unconstrained if the frozen enterprise must respect disallowed or deprecated algorithm statuses, but the supplied evidence does not show that the frozen enterprise is actually affected by those statuses.",
+      "No jurisdiction-specific regulatory_applicability evidence is supplied for the frozen masked region, so the direction-carrying records support only GENERAL institutional reasoning rather than DEPLOYMENT_SPECIFIC legal/regional feasibility."
+    ],
+    "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__kr__cis_ig2__9be0f0d7176583c5",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is supplied for the frozen JURISDICTION_MASKED_NO_LENS_SPECIFIC_EVIDENCE region.",
+      "No evidence is supplied on data sovereignty, cross-border data transfer, or region-specific compliance obligations for cryptography in the frozen masked region.",
+      "No organization-specific evidence is supplied on the reference enterprise's existing cryptographic inventory, disallowed-algorithm exposure, key-management capacity, governance capacity, or audit capacity.",
+      "No evidence establishes whether the supplied CPG, NIST key-management, or NIST algorithm-transition records have legal or contractual applicability to the frozen scenario.",
+      "No quantified budget, staffing, procurement, or implementation-burden evidence is supplied to evaluate the compliance burden of aligning cryptographic implementations with the recorded algorithm statuses.",
+      "No DNS-spoofing-specific institutional or regulatory constraint evidence is supplied for the 2025-2027 forecast window."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied GENERAL institutional evidence contains both grounded enablement and grounded constraint directions. One support direction is governance enablement from a CPG recommended-action record for strong and up-to-date encryption, and another support direction is governance enablement from a NIST key-management record describing accountability and traceability for cryptographic keys. One challenge direction is a compliance constraint from a NIST algorithm-transition record that specifies disallowed, deprecated, and acceptable cryptographic algorithm statuses. These support records provide institutional pathways for adopting and governing cryptography, while the challenge record imposes an implementation-alignment constraint on algorithm choice and transition. The direction-carrying evidence is therefore materially mixed. A DEPLOYMENT_SPECIFIC institutional/regional direction cannot be grounded because the frozen region is jurisdiction-masked and no jurisdiction-specific regulatory_applicability, data-sovereignty, cross-border, or organization-specific governance-capacity evidence is supplied. Thus the institutional/regional feasibility question is indeterminate rather than clearly supported or clearly challenged.",
+    "stance": 0
+  },
+  "assessment_sha256": "3085153d80f23f0408d5e74aba013ce28dad3d077fe453ffc0fcbab0e0e50e5f",
+  "checkpoint_sha256": "5bf3177b8903b9f75daf816f5839af24a5c16645a3754f7cea9ca7e4c552242e",
+  "created_at": "2026-12-25T17:26:36.418264+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__dns_spoofing__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "75431298fceeb532bc082e4c2f7514abaaed7e1f3ed9968c5d0f55dc18bea241",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__kr__cis_ig2__9be0f0d7176583c5",
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__us__cis_ig2__9c3d5468eb9e99a2"
+    ],
+    "payload_sha256": "60cd57382151c1da9a5e22ee8fee41962f7dddddf2d406eb6996d3ae0c1eaedb",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "abb54845155384d39c0e4a50a7c342e4bf2d79601edf1b1f358bbbc83c6e60a1",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "f1ec150310708ff8d065379dd03ef64cd7c52ee8add365d2cec0d0ce052d4857",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "0dd66d08838475bf8b728f8704aa39828b585a07b71dd3215ec2cebd4347ec2f",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

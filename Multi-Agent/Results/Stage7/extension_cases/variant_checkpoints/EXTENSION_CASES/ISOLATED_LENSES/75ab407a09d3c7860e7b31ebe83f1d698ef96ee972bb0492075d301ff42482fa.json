@@ -1,0 +1,126 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-GENERAL-SUPPORT-001",
+        "evidence_ids": [
+          "E_23_534489D29C38B327",
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied governance-enablement records provide institutional pathways for implementing and governing the CRYPTOGRAPHY action. One record recommends effective encryption practices, including using properly configured current SSL/TLS when technically feasible, identifying and updating outdated or weak encryption, and considering post-quantum implications. Another record describes key-management accountability and traceability expectations, including that access to plaintext cryptographic keys shall be traceable and that access to ciphertext keys and key shares should also be traceable.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-GENERAL-CHALLENGE-001",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied compliance-constraint record documents algorithm-transition approval statuses, including that two-key TDEA encryption is disallowed, three-key TDEA encryption is disallowed after 2023-12-31 unless specifically allowed by other guidance, Skipjack encryption is disallowed, and AES-128, AES-192, and AES-256 encryption and decryption are acceptable. These approval statuses can create implementation constraints or migration requirements for cryptographic deployments in the 2025-2027 window if the organization must align with them.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "To support a DEPLOYMENT_SPECIFIC institutional/regional conclusion, exact jurisdiction-specific regulatory_applicability evidence for the frozen jurisdiction and matching governance_enablement or compliance_constraint evidence would be required.",
+      "If the organization must align with the algorithm-transition record, cryptographic deployments in the 2025-2027 window should avoid disallowed or deprecated algorithms for encryption and use algorithms with acceptable status where that alignment applies, as documented in DE_DE09_6719137897848A9E.",
+      "If cryptographic key-management controls are used, key-access accountability and traceability should be implemented or assessed in line with DE_DE08_031120C53EF050F3.",
+      "If SSL/TLS is used for encryption in transit, deployment should follow the recommended practices to use properly configured current protocols, identify and update outdated or weak encryption, and consider post-quantum implications, as in E_23_534489D29C38B327."
+    ],
+    "constraints": [
+      "Cryptographic algorithm selection may be constrained by algorithm approval and deprecation statuses, including disallowed or deprecated symmetric algorithms and acceptable alternatives, as documented in DE_DE09_6719137897848A9E.",
+      "Key-management governance may require accountability and traceability for entities that generate, access, use, or destroy cryptographic keys, as described in DE_DE08_031120C53EF050F3.",
+      "Encryption deployment may require use of properly configured current SSL/TLS where technically feasible, identification and update of outdated or weak encryption, and consideration of post-quantum implications, as recommended in E_23_534489D29C38B327."
+    ],
+    "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__kr__cis_ig2__9be0f0d7176583c5",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is supplied for the masked region, so DEPLOYMENT_SPECIFIC regional/legal feasibility cannot be established.",
+      "No organization-specific evidence is supplied about the current cryptographic inventory, use of disallowed or deprecated algorithms, or migration status.",
+      "No organization-specific evidence is supplied about governance roles, audit capacity, or specific compliance obligations beyond the frozen reference-enterprise profile.",
+      "No evidence is supplied linking the CRYPTOGRAPHY action to DNS-spoofing-specific mitigation effectiveness or DNS-spoofing-specific regulatory requirements.",
+      "No cross-border data-sovereignty constraints are established because the region is masked and no jurisdiction-specific evidence is supplied."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "For GENERAL institutional/regional feasibility, the eligible Stage-4 decision-evidence records provide both governance enablement and a compliance constraint. The governance-enablement records support feasibility by describing institutional pathways for cryptographic deployment and auditability: one record recommends effective encryption practices, including use of properly configured current SSL/TLS when technically feasible, identifying and updating outdated or weak encryption, and considering post-quantum implications; another describes accountability/traceability expectations for cryptographic key access and use. The compliance-constraint record documents algorithm-transition approval statuses, including disallowed or deprecated use of certain symmetric algorithms and acceptable status for AES, which can impose implementation or migration constraints if the organization must align with those algorithm approvals. On balance, the enablement evidence is more direct to institutional implementation of the CRYPTOGRAPHY action, while the compliance constraint is conditional and is not shown to block deployment. No jurisdiction-specific regulatory_applicability evidence is supplied, so no DEPLOYMENT_SPECIFIC regional/legal direction is asserted.",
+    "stance": 1
+  },
+  "assessment_sha256": "3944c180bfc13d0f38a6ceb1a5b2cee8ed84fe82179b5698030c335ad29d35bf",
+  "checkpoint_sha256": "9121429265ee7af9c13c9c45b3d7ff308c4ca8a57ca9aca6279ace1f574870f2",
+  "created_at": "2026-12-25T16:31:37.835589+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__dns_spoofing__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "75ab407a09d3c7860e7b31ebe83f1d698ef96ee972bb0492075d301ff42482fa",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__kr__cis_ig2__9be0f0d7176583c5",
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__us__cis_ig2__9c3d5468eb9e99a2"
+    ],
+    "payload_sha256": "60cd57382151c1da9a5e22ee8fee41962f7dddddf2d406eb6996d3ae0c1eaedb",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "abb54845155384d39c0e4a50a7c342e4bf2d79601edf1b1f358bbbc83c6e60a1",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "f1ec150310708ff8d065379dd03ef64cd7c52ee8add365d2cec0d0ce052d4857",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "0dd66d08838475bf8b728f8704aa39828b585a07b71dd3215ec2cebd4347ec2f",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

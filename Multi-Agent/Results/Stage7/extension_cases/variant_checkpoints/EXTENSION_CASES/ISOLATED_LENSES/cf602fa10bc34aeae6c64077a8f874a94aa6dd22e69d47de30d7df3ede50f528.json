@@ -1,0 +1,163 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TECH-FEAS-001",
+        "evidence_ids": [
+          "AX07S_212DCBFD159D3D96"
+        ],
+        "scope": "GENERAL",
+        "statement": "A curated in-toto cryptographic supply-chain signing approach signs each software supply-chain step so that clients can verify that authorized parties carried out the steps as specified; the cited retrospective assessment concludes that three deployments would address 83, 90, and 100 percent of 30 historical supply-chain compromises.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TECH-FEAS-002",
+        "evidence_ids": [
+          "AX07S_212DCBFD159D3D96"
+        ],
+        "scope": "GENERAL",
+        "statement": "The in-toto evidence is explicitly retrospective and states that protection weakens when signing keys are compromised.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TECH-FEAS-003",
+        "evidence_ids": [
+          "AX07C_D015ED24C0D2CB81"
+        ],
+        "scope": "GENERAL",
+        "statement": "A measurement of four public package registries found that few artifacts are signed unless signing is mandatory, with 2023 signing rates of 0.2 percent on PyPI, 1.0 percent on Docker Hub, and 97.1 percent on Maven Central, and that over 99 percent of failed verifications on PyPI and Maven Central came from public key problems such as expired or missing keys.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TECH-FEAS-004",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied decision guidance describes TLS/SSL and IPSec cryptographic mechanisms and recommended configuration options.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TECH-FEAS-005",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA CPG guidance states that effective encryption is used to maintain confidentiality of sensitive data and integrity of IT/OT traffic, with properly configured and up-to-date SSL/TLS used when technically feasible and OT encryption used when feasible to minimize latency and availability impact.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TECH-FEAS-006",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied Crossref publication trend for CRYPTOGRAPHY is explicitly an external publication-activity validation axis and does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific conclusion requires exact infrastructure context, including existing cryptographic tools and versions, key-management controls, package signing and verification tooling, and integration points.",
+      "Cryptographic supply-chain signing is conditional on controls for key compromise and key lifecycle issues such as expired or missing keys (AX07S_212DCBFD159D3D96; AX07C_D015ED24C0D2CB81).",
+      "If latency-sensitive or OT paths are in scope, encryption should be applied only where technically feasible and evaluated for availability and latency impact (E_23_534489D29C38B327)."
+    ],
+    "constraints": [
+      "Cryptographic supply-chain verification is conditional on signing-key integrity; the in-toto evidence states that protection weakens when signing keys are compromised (AX07S_212DCBFD159D3D96).",
+      "Scale deployment of cryptographic signing and verification is sensitive to public-key lifecycle issues, such as expired or missing keys, as observed in package registries (AX07C_D015ED24C0D2CB81).",
+      "Encryption deployment is described as dependent on technical feasibility, including for OT where latency and availability constrain use (E_23_534489D29C38B327).",
+      "Publication-activity trend data do not by themselves establish deployment maturity, operational effectiveness, or causal mitigation effectiveness (E_33_CDE0F421E4D797ED)."
+    ],
+    "decision_object_id": "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+    "evidence_gaps": [
+      "No supplied record reports the exact local cryptographic architecture, product or version, key-management system, package signing policy, or integration points needed for a deployment-specific technical feasibility conclusion.",
+      "No supplied record provides forward-looking 2025-2027 deployment or operational effectiveness evidence for CRYPTOGRAPHY in this scenario; the available action-specific records are retrospective (AX07S_212DCBFD159D3D96) or a 2023 registry measurement (AX07C_D015ED24C0D2CB81).",
+      "No supplied record quantifies enterprise-scale maintainability or integration burden for cryptographic key management in the frozen CIS IG2 reference profile."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The general technical feasibility evidence is mixed. AX07S_212DCBFD159D3D96 grounds a SUPPORTS_FEASIBILITY direction by describing a cryptographic supply-chain signing mechanism and a retrospective assessment in which three deployments would address 83, 90, and 100 percent of 30 historical supply-chain compromises. AX07C_D015ED24C0D2CB81 grounds a CHALLENGES_FEASIBILITY direction by showing low signing coverage unless signing is mandatory and failed verifications dominated by public-key problems. The supplied deployment-maturity and publication-activity records are supplementary context and do not by themselves create direction. Because exact local architecture and forward-looking deployment evidence are missing, a deployment-specific conclusion is not made; the surviving GENERAL directions remain both supportive and challenging, yielding stance 0 with PARTIAL sufficiency.",
+    "stance": 0
+  },
+  "assessment_sha256": "c7cdd845baa34801b9fa8a60f58a870c2701669ed4c9b998b40e8d045e756f3c",
+  "checkpoint_sha256": "005628474e94c0e27a86431df80a47c4fc5ea76c92a4760884014b864df3a391",
+  "created_at": "2026-12-25T17:40:10.024615+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__supply_chain__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX07C_D015ED24C0D2CB81",
+        "AX07S_212DCBFD159D3D96",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "cf602fa10bc34aeae6c64077a8f874a94aa6dd22e69d47de30d7df3ede50f528",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__kr__cis_ig2__cdf1a82225ca4b65",
+      "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__eu__cis_ig2__1624a4b18db122ed",
+      "contextual__decision__ext__supply_chain__cryptography__pmt_cryptography__b34e885833b52669__us__cis_ig2__6a9cb5373a3790f6"
+    ],
+    "payload_sha256": "00be2d18ef82f44c17ac54f85daf78c7136ef5dcfdcced7cd0d31d2e85a8e552",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "ccfba919c06a5876073d2374e13323673d9996afa0551259c84d2e07fc74753d",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "eddf36e55d1720ce0fad25f62291807005fe7bb1df947af393d5bff388bacdb2",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "50ca7804cacc02e7ef1b62ceb372624ec33b651bf84a2951905c9f626783db3f",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

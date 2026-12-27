@@ -1,0 +1,140 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "CLAIM_INST_SUP_1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-57PT1R5 describes accountability/traceability for cryptographic key generation, access, destruction, and use, and states that traceability can be an effective tool to help prevent key compromises and reduce impact when compromises are detected, supporting an institutional governance pathway for cryptography.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "CLAIM_INST_SUP_2",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA CPG recommends effective encryption to maintain confidentiality of sensitive data and integrity of IT and OT traffic, with recommended actions including properly configured and up-to-date SSL/TLS for data in transit when technically feasible and planning to identify and update outdated or weak encryption, supporting an institutional recommended-action pathway for cryptography.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "CLAIM_INST_CON_1",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-131A Rev 2 establishes algorithm-transition approval statuses, including disallowed two-key TDEA encryption, disallowed SKIPJACK encryption, three-key TDEA encryption deprecated through December 31, 2023 and disallowed after December 31, 2023 unless specifically allowed, while AES-128, AES-192, and AES-256 encryption/decryption are acceptable; this creates a standard-based compliance constraint on cryptographic algorithm selection.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "CLAIM_INST_CTX_1",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen reference-enterprise profile is CIS IG2, described as a multi-department enterprise IT environment with personnel responsible for managing and protecting infrastructure; the profile notes that such enterprises may face regulatory burdens and that some safeguards may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If the deployment selects two-key or SKIPJACK encryption for new applications, or three-key TDEA encryption after December 31, 2023 without specific NIST guidance, that selection would not be consistent with the cited NIST algorithm-status guidance (DE_DE09_6719137897848A9E).",
+      "Institutional feasibility would require traceability and audit mechanisms for entities accessing plaintext cryptographic keys and, as recommended, for ciphertext keys and key shares, covering key generation, use, and destruction (DE_DE08_031120C53EF050F3).",
+      "A DEPLOYMENT_SPECIFIC legal/regional direction would require a supplied regulatory_applicability record for the actual jurisdiction; without it, the assessment remains GENERAL."
+    ],
+    "constraints": [
+      "Cryptographic key access must be governed with accountability/traceability: any access to plaintext cryptographic keys shall be traceable to the accessing entity, and access to ciphertext keys and key shares should also be traceable, with audit records for key generation, use, and destruction (DE_DE08_031120C53EF050F3).",
+      "Algorithm selection is constrained by NIST transition statuses: two-key TDEA encryption is disallowed; SKIPJACK encryption is disallowed; three-key TDEA encryption is deprecated through December 31, 2023 and disallowed after December 31, 2023 unless specifically allowed; AES-128, AES-192, and AES-256 encryption/decryption are acceptable (DE_DE09_6719137897848A9E).",
+      "The CISA CPG recommendation includes an institutional planning constraint to use properly configured and up-to-date SSL/TLS for data in transit when technically feasible and to plan identification and update of outdated or weak encryption, including consideration of post-quantum implications (E_23_534489D29C38B327)."
+    ],
+    "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+    "evidence_gaps": [
+      "No supplied record establishes jurisdiction-specific regulatory applicability, data-sovereignty rules, cross-border constraints, or legal obligations for the masked region.",
+      "No supplied record reports the organization's current cryptographic algorithm inventory, use of disallowed or deprecated algorithms, key-management maturity, audit infrastructure, budget, staffing, or implementation capacity.",
+      "No supplied record reports IoT-device-specific institutional adoption, deployment, or operational effectiveness of cryptography during the frozen forecast window."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the Institutional / Regional Feasibility lens, only a GENERAL institutional direction can be grounded because the frozen scenario is jurisdiction-neutral and no supplied regulatory_applicability record establishes jurisdiction-specific legal applicability. The supplied records provide governance enablement for CRYPTOGRAPHY: NIST SP 800-57PT1R5 describes accountability/traceability for cryptographic key access and audit as an effective tool to help prevent key compromises and reduce impact, and CISA CPG recommends effective encryption/TLS for sensitive data and IT/OT traffic when technically feasible. The supplied compliance constraint is algorithm-transition guidance that restricts some cryptographic algorithms and creates a bounded condition on algorithm selection. Because this constraint does not establish that the frozen action requires disallowed algorithms or that the organization cannot meet the cited key-management and algorithm-status conditions, the general institutional evidence supports feasibility more than it materially challenges it. Deployment-specific legal/regional feasibility remains unassessed due to missing jurisdiction-specific applicability evidence.",
+    "stance": 1
+  },
+  "assessment_sha256": "0a524084f25f507fff4c342fb1b09ef77968092f7eaebb37f78d24b2541850e7",
+  "checkpoint_sha256": "75aae5d1f1bb5b593c8260f4bf9ba40ed618afddfff9850bce8b79ab0cf1176b",
+  "created_at": "2026-12-25T17:33:19.444070+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__iot_device_attack__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "ed5d5fa1f1afbea47f513c35e87b5aaa6bf98b1f08b1b57b9c72fadfa822d57d",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__us__cis_ig2__60a95faf7978840a"
+    ],
+    "payload_sha256": "5897c26cb0a1a40a3cef66fef76ab29e4c9637c5368cca306d26fdcb4e00a78f",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "a32c087ec3ddc26af19577be35d5beb4bdd2223c417a4be29f6a9b17653cc4be",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "c6025bd8e02ab298a24bd11f5fa176ce14c23d164072b4acb6debbc93ae06505",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "b84116d8b40faf52e8dad8e7083917cf6b2f89a36cc43eefa18a8fc8facf6a77",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

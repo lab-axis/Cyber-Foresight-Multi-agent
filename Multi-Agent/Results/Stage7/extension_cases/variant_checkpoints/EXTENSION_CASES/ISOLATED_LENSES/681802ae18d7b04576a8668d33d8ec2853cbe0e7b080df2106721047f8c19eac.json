@@ -1,0 +1,155 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-CLAIM-1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The CRYPTOGRAPHY action has general institutional enablement through a key-management accountability/traceability pathway and a recommended encryption implementation pathway.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-CLAIM-2",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The CRYPTOGRAPHY action is institutionally constrained by cryptographic algorithm approval and transition requirements that can require avoiding or migrating from disallowed or deprecated algorithms.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-CLAIM-3",
+        "evidence_ids": [
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "In the EU scenario, the action has regional institutional compatibility where EU GDPR or NIS2 policy scope applies, because EU primary-law records identify encryption/pseudonymisation and cybersecurity procurement measures as recognized contexts, and a supplied governance-enablement record provides an implementation pathway.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-CLAIM-4",
+        "evidence_ids": [
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_C1CFA326F0420DCA",
+          "E_31_A0893427DD4F5B04"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "EU NIS2 records introduce supervisory differentiation and cybersecurity strategy/procurement context, but by themselves they do not establish positive or negative institutional feasibility for the specific reference enterprise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "Determine whether GDPR Article 32 applies to the reference enterprise's processing and whether encryption/pseudonymisation are appropriate technical measures for that processing (E_31_A0893427DD4F5B04).",
+      "Determine NIS2 essential/important status and the associated supervisory/documentation regime before making an EU-specific burden conclusion (E_31_6BBE82F2BAC198B3).",
+      "Implement key-management accountability/traceability: identify authorized key entities, enforce access controls, record actions, and audit logs (DE_DE08_031120C53EF050F3).",
+      "Select acceptable cryptographic algorithms and, if disallowed or deprecated algorithms are present, plan transition away from them (DE_DE09_6719137897848A9E).",
+      "Apply properly configured SSL/TLS and plan review of weak or outdated encryption where technically feasible (E_23_534489D29C38B327).",
+      "Assess data-sovereignty and cross-border transfer constraints separately if personal data or covered EU entities are involved, because they are not established by supplied records (E_31_A0893427DD4F5B04, E_31_C1CFA326F0420DCA, E_31_6BBE82F2BAC198B3)."
+    ],
+    "constraints": [
+      "Algorithm approval/transition constraint: cryptographic algorithm choices are bounded by disallowed, deprecated, and acceptable statuses; use of disallowed or deprecated algorithms would require avoidance or transition (DE_DE09_6719137897848A9E).",
+      "Key-management accountability constraint: key handling requires traceable identification of authorized entities, access-control mechanisms, recording of actions, and audit logs (DE_DE08_031120C53EF050F3).",
+      "EU regulatory-scope condition: where GDPR personal-data processing or NIS2 entity/policy scope applies, encryption, pseudonymisation, cybersecurity procurement, and supervisory expectations condition the deployment (E_31_A0893427DD4F5B04, E_31_C1CFA326F0420DCA, E_31_6BBE82F2BAC198B3)."
+    ],
+    "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+    "evidence_gaps": [
+      "The supplied records do not establish whether the CIS IG2 reference enterprise processes personal data within GDPR Article 32, is an essential or important entity under NIS2, or has data-sovereignty/cross-border obligations; CTX_CIS_IG2_9F94838146D9C3A4 is only a reference-enterprise profile (E_31_A0893427DD4F5B04, E_31_6BBE82F2BAC198B3, CTX_CIS_IG2_9F94838146D9C3A4).",
+      "The supplied records do not establish the reference enterprise's current cryptographic algorithm inventory, key-management practices, TLS/SSL configurations, or whether disallowed or deprecated algorithms are present (DE_DE09_6719137897848A9E, DE_DE08_031120C53EF050F3, E_23_534489D29C38B327).",
+      "The supplied records do not quantify exact EU compliance burden, staffing, cost, procurement impact, or Trojan-specific institutional/regional effectiveness of CRYPTOGRAPHY (DE_DE08_031120C53EF050F3, E_23_534489D29C38B327, DE_DE09_6719137897848A9E, E_31_A0893427DD4F5B04, E_31_C1CFA326F0420DCA, E_31_6BBE82F2BAC198B3).",
+      "Member-state implementation, supervisory authority practice, and cross-border data-transfer rules are not supplied beyond the EU primary-law chunks (E_31_A0893427DD4F5B04, E_31_C1CFA326F0420DCA, E_31_6BBE82F2BAC198B3)."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied institutional/regional evidence contains a grounded general feasibility direction in favor of the frozen CRYPTOGRAPHY action. Governance-enablement records provide a key-management accountability and traceability pathway and a recommended encryption implementation pathway. The principal compliance constraint is bounded: cryptographic algorithm approval and transition requirements constrain algorithm selection and may require migration from disallowed or deprecated algorithms. EU primary-law records add jurisdictional scope and regional compatibility where GDPR or NIS2 policy scope applies, but they do not establish exact applicability to the specific CIS IG2 reference enterprise. On balance, the direct governance and implementation pathway outweighs the bounded compliance constraint.",
+    "stance": 1
+  },
+  "assessment_sha256": "19cffd263186fd5ff4bf85c4fef450091339468012bd924ab4f6ddf0694f4829",
+  "checkpoint_sha256": "4c448f05094fd824036a313152800119e84ef8ad05b0c4c51937b897692a8ff2",
+  "created_at": "2026-12-25T15:12:41.598443+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__trojan__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_BOUND",
+      "EU",
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327",
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "681802ae18d7b04576a8668d33d8ec2853cbe0e7b080df2106721047f8c19eac",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725"
+    ],
+    "payload_sha256": "743fe50c02d9243f801af72f91f413e6f7a62fd37be0b7118fe3e2ab7467a78c",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "da562ef0f7d87504b94dd0860cfdf80a8c91ff92a504f4b08c1e018f877e126f",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e43a4dcb8bde6663e971899f2dd14b0ee6966b7b23473136b1b68e7e309978bb",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "b79402018a043c5f0a3196066ff6c8728478f27b9ba7f8753690813878bde21f",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

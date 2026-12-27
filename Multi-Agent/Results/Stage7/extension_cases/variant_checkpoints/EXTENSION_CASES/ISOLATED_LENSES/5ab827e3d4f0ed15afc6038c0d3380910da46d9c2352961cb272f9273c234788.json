@@ -1,0 +1,147 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-CLAIM-001",
+        "evidence_ids": [
+          "AX01S_328C73FCE3A8C490"
+        ],
+        "scope": "GENERAL",
+        "statement": "A technical enablement pathway for CRYPTOGRAPHY against DNS Spoofing is supported: the record states that DNSSEC signs DNS records so that resolvers can verify their origin and integrity, argues it is the most suitable defense against DNS cache poisoning, and notes that challenge-response checks do not prevent it, while also stating that the paper does not measure a reduction in spoofing.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CLAIM-002",
+        "evidence_ids": [
+          "AX01C_62A3EB3B64D8E145"
+        ],
+        "scope": "GENERAL",
+        "statement": "A technical limitation challenging reliance on CRYPTOGRAPHY for DNS Spoofing mitigation is supported: manipulated DNS responses with unsupported signature algorithms made vulnerable resolvers skip DNSSEC validation and cache forged records; the record reports 2021 affected shares of 65.10 percent of validating open resolvers and 34.18 percent of web clients using validating resolvers, with post-disclosure 2022 shares of 7.50 and 5.03 percent, and points to unclear standards and inconsistent implementations.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CLAIM-003",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplementary deployment-maturity material exists for general cryptographic deployment mechanisms, including IPSec transport/tunnel mode discussion, TLS phases, and CISA CPG guidance for encryption and TLS use when technically feasible, but this material does not by itself establish DNS-spoofing-specific technical feasibility, effectiveness, or deployment maturity.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CLAIM-004",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen deployment context is a CIS IG2 reference enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments, and some safeguards may depend on enterprise-grade technology and specialized expertise; this context does not establish DNSSEC or DNS-spoofing-specific deployment maturity, compatibility, or operational effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC technical-feasibility conclusion would require evidence that the frozen enterprise's DNS resolvers and signing infrastructure support the relevant DNSSEC signature algorithms, consistently validate DNSSEC records, and manage keys and signatures for DNS records.",
+      "A 2025–2027 technical-feasibility conclusion would require evidence that the unclear standards and inconsistent implementations identified in the challenge record either persist, are remediated, or are otherwise controlled during that horizon.",
+      "A deployment-specific operability conclusion would require evidence about the organization's ability to configure, monitor, and maintain DNSSEC or equivalent cryptographic DNS controls, including key lifecycle and trust-anchor management."
+    ],
+    "constraints": [
+      "The support direction is grounded only in the action-specific technical-enablement record for DNS Spoofing × CRYPTOGRAPHY and is bounded by that record's statement that it does not measure a reduction in spoofing.",
+      "The challenge direction is grounded only in the action-specific technical-limitation record for DNS Spoofing × CRYPTOGRAPHY and is bounded by its reported 2021–2022 impact data and its characterization of unclear standards and inconsistent implementations.",
+      "Deployment-maturity records may qualify operability or implementation complexity but cannot by themselves establish DNS-spoofing-specific feasibility or mitigation effectiveness.",
+      "The CIS IG2 profile provides only frozen reference-enterprise context and cannot establish actual DNS infrastructure compatibility, DNSSEC deployment state, key-management capability, or product/version-level feasibility."
+    ],
+    "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__kr__cis_ig2__9be0f0d7176583c5",
+    "evidence_gaps": [
+      "No supplied evidence establishes the 2025–2027 status of DNSSEC signature-algorithm support, resolver validation consistency, or remediation of the crypto-agility weakness identified in the challenge record.",
+      "No supplied evidence directly measures a reduction in DNS spoofing incidence, success rate, or exploitability from deploying DNSSEC or equivalent cryptographic DNS controls.",
+      "No deployment-specific evidence is supplied for the frozen enterprise's DNS infrastructure, resolver types, DNSSEC configuration, signature-algorithm support, key management, trust anchors, or monitoring capability.",
+      "No supplied DNS Spoofing exploitation-signal evidence is available for the 2025–2027 forecast horizon to independently validate the technical feasibility judgment over time."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific DNS Spoofing × CRYPTOGRAPHY records point in opposite technical directions. One eligible technical-enablement record describes DNSSEC as signing DNS records so resolvers can verify origin and integrity and characterizes it as a most suitable defense against DNS cache poisoning, while also stating that the cited paper does not measure a reduction in spoofing. The eligible technical-limitation record reports a DNSSEC downgrade path in which manipulated DNS responses with unsupported signature algorithms caused vulnerable resolvers to skip validation and cache forged records, and attributes the problem to unclear standards and inconsistent implementations. The reported impact is bounded to 2021–2022, with post-disclosure shares falling but no supplied evidence establishing the 2025–2027 state of resolver implementations. Deployment-maturity records and the CIS IG2 profile are supplementary context and do not by themselves establish DNS-spoofing-specific deployment maturity, compatibility, or effectiveness. On balance, the evidence supports a mixed GENERAL technical-feasibility judgment rather than a clean support or challenge.",
+    "stance": 0
+  },
+  "assessment_sha256": "ac8a257fcc29e1282824428dd64a0ea210bebd2b9271c659a5068bb02db4df88",
+  "checkpoint_sha256": "be54f321a02c845c470e0259a0573d094494a5e024f5c6ba3554b6cc52f29c6d",
+  "created_at": "2026-12-25T17:25:36.052023+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__dns_spoofing__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX01C_62A3EB3B64D8E145",
+        "AX01S_328C73FCE3A8C490",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "5ab827e3d4f0ed15afc6038c0d3380910da46d9c2352961cb272f9273c234788",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__kr__cis_ig2__9be0f0d7176583c5",
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__eu__cis_ig2__ddb38cbaeb7679e0",
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__us__cis_ig2__9c3d5468eb9e99a2"
+    ],
+    "payload_sha256": "b4d4f28ddd72a6779f1a9399cc73eea0a14bf1aab2ab491b9b476895f6175c28",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "477a9f07a82a1fc52f17c2d360419950a77b81cb8cbab6d7840fd3a5b181560e",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "f1ec150310708ff8d065379dd03ef64cd7c52ee8add365d2cec0d0ce052d4857",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "b7455631fb7d7e567f84bb5a900e43a87aecc2a115fa3162c856782adb293cab",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

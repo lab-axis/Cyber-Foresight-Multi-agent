@@ -1,0 +1,285 @@
+{
+  "artifact_sha256": "039a0389ff7ba9f698f17a283e4daf18e0a8f8b2983b7fbb148346516ea8f4a7",
+  "assessments": {
+    "attack_feasibility": {
+      "case_id": "ext__account_hijacking__access_control",
+      "claims": [
+        {
+          "claim_id": "ATK_CLM_001",
+          "evidence_ids": [
+            "E_08_AADA3A6BACC9CC71"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA KEV records CVE-2023-7028 as an improper access control vulnerability in GitLab Community and Enterprise Editions that can trigger password reset emails to an unverified email address, ultimately facilitating an account takeover."
+        },
+        {
+          "claim_id": "ATK_CLM_002",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Mandiant M-Trends 2024 reports observed account-access techniques, including triggered MFA push approvals, helpdesk and technical-support social engineering to obtain credentials or reset MFA, an increase in targeted SIM swapping in 2023 to receive SMS MFA or account-recovery codes and facilitate account takeover, and password guessing against cloud sign-in portals to identify accounts without MFA."
+        },
+        {
+          "claim_id": "ATK_CLM_003",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for titles containing 'access control' reports annual publication counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works per year and a first-to-last delta of -8."
+        },
+        {
+          "claim_id": "ATK_CLM_004",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2024 DBIR chunk reports observed privilege-misuse breach patterns in which collusion dropped below 1% and fraudulent transactions, described as a common BEC endgame, returned to about 3% after a prior-year spike near 15%."
+        },
+        {
+          "claim_id": "ATK_CLM_005",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2023 DBIR chunk identifies System Intrusion as a commonly faced pattern for Implementation Group 1 organizations and maps Access Control Management, Control 5, among the relevant controls."
+        },
+        {
+          "claim_id": "ATK_CLM_006",
+          "evidence_ids": [
+            "E_12_10EE4B16BE7ED85F",
+            "E_12_865C54723BF76A02",
+            "E_12_F6120325C44B5EA9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied MITRE ATT&CK records describe mitigation mechanisms for privileged process integrity, environment variable permissions, and Active Directory configuration and access controls."
+        },
+        {
+          "claim_id": "ATK_CLM_007",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316",
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying access to information and related processing services or physical facilities, and the EU NIS2 excerpt expects essential or important entities to have appropriate access control policies as part of cybersecurity risk-management measures."
+        },
+        {
+          "claim_id": "ATK_CLM_008",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The CISA ICS advisory for Kastle Systems Access Control System Firmware vulnerabilities states that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the advisory time."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence establishes account-hijacking capability, one confirmed exploitation path, and observed account-access tactics, including a 2023 increase in targeted SIM swapping. However, none of the supplied records explicitly reports a temporal increase or decrease in account-hijacking incident count or frequency for THREAT_ACCOUNT_HIJACKING. The external Crossref trend addresses access-control publication activity, not threat incident count, and therefore does not by itself establish the forecast threat-minus-PMT gap direction. Because no supplied THREAT_TRAJECTORY or GAP_DIRECTION claim directly supports the forecast NoI increase, the attack stance remains indeterminate.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Is there any cutoff-constrained evidence that explicitly reports a temporal increase or decrease in account-hijacking incident count or frequency for THREAT_ACCOUNT_HIJACKING, matching the forecast NoI modality?",
+        "What direct cutoff-constrained evidence bears on the 2025-2027 threat-minus-PMT gap beyond the external access-control publication trend, which is slightly negative over 2021-2024?",
+        "How should the forecast threat NoI direction of increasing be reconciled with the supplied historical threat NoI recent direction of decreasing and the absence of direct incident-count trend evidence?",
+        "How does the forecast PMT NoP increasing state reconcile with the cutoff-constrained Crossref publication trend showing a negative OLS slope for access-control titles?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_robustness": {
+      "case_id": "ext__account_hijacking__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_ACCESS_CONTROL reports annual title-mention counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works/year and a first-to-last delta of -8."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_08_AADA3A6BACC9CC71"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA KEV records CVE-2023-7028 in GitLab CE/EE as an improper access control vulnerability that can facilitate account takeover by triggering password reset emails to an unverified email address."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "Mandiant M-Trends 2024 reports an observed increase in targeted SIM swapping in 2023 to gain account access and reports help-desk or social-engineering abuse to reset passwords or MFA devices."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2024, in a privilege misuse discussion, lists CIS controls for consideration that include Manage access, Account Management, and Access Control Management."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2023 lists Access Control Management, Control 5, among the Implementation Group 1 controls associated with System Intrusion."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_12_F6120325C44B5EA9",
+            "E_12_865C54723BF76A02",
+            "E_12_10EE4B16BE7ED85F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The supplied MITRE ATT&CK records M1015, M1039, and M1025 describe access-control-related implementation text, including Active Directory group-policy restrictions, role-based access control in tools, and DACL or protected-process controls."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_26_22D6C8ED91C81D37"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "NIST SP 800-53A describes testing access control mechanisms and security configuration settings as typical assessor actions."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The EU NIS2 recital states that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_29_4ED97777A686537A",
+            "E_29_951AF8A7281A822E",
+            "E_29_A8790308F8A745BD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records show that access-control design publications with DOIs existed in 2012 and 2017, but these static records do not establish a directional publication trend."
+        },
+        {
+          "claim_id": "C10",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA advisory ICSA-24-263-05 concerns Kastle Systems access control system firmware vulnerabilities and reports that no known public exploitation specifically targeting these vulnerabilities had been reported to CISA at the time."
+        },
+        {
+          "claim_id": "C11",
+          "evidence_ids": [
+            "E_23_4BFA8B45AA495035",
+            "E_23_42E9198B388BAA83",
+            "E_25_8F4D567857A97316",
+            "E_20_4D81D3799E4826F0"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG and NIST documents define access control and related terms, including access control lists, account lockout, and physical access control mechanisms in operational technology contexts."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": -1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "C1"
+        ],
+        "decision": "CHALLENGE_DOMINATES",
+        "rationale": "The only direct directional evidence for the forecasted PMT_ACCESS_CONTROL NoP modality is the Crossref publication trend, which is slightly negative over 2021-2024 and therefore conflicts with an increasing NoP trajectory. Standards, advisories, and control guidance establish relevance, maturity, or assessability, but they do not provide a positive NoP publication-activity trend for the forecast horizon.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Does the Crossref title-mention publication trend for PMT_ACCESS_CONTROL correspond closely enough to the specific NoP feature used in the forecast, or is it a narrower bibliometric proxy?",
+        "Is there direct ex-ante evidence of implementation or deployment growth for access-control mitigations relevant to account hijacking, rather than only publication activity, standards, or regulatory demand?",
+        "Do the observed SIM swapping and help-desk account-takeover techniques materially offset access-control improvements, and is there implementation evidence for the corresponding countermeasures?",
+        "Is there evidence on operational effectiveness of access-control measures, as opposed to publication activity, regulatory pressure, or control existence?"
+      ],
+      "unsupported_specificity_detected": false
+    }
+  },
+  "case_id": "ext__account_hijacking__access_control",
+  "constrained_output_schema_sha256": {
+    "attack_feasibility": "09f2609f470e4519e5c2be25395fd394fb4dd6f86a6eb0bc69c1fe9d1ba92777",
+    "defense_robustness": "88d7536eb3c3272bce73d840b581b4b2d626536ea2010256fdfea39747e924b6"
+  },
+  "created_at": "2026-12-24T22:35:35.473253+00:00",
+  "forecast_data_sha256": "629179312377b05c07ba17dc1d3dcb6523a6c4fb6a9366ddc2d91f474bb8f764",
+  "input_fingerprint": "a617cca53cf0fa3937363db0fa9d31aa776b875c94aad14322e7a21f445913d1",
+  "output_schema_sha256": "178543c2e5a6753427c6effb6c69990e298f93c3f0a1aa11722d0f6380408ab9",
+  "prompt_hashes": {
+    "attack_feasibility_system_prompt_sha256": "49ec516d07355d1939571df13a9809c3da768d37bb2a09e00b3250dbea8371ae",
+    "defense_robustness_system_prompt_sha256": "aa9daa39d565b348267acbc5e87919d2949842f681597d5cb50e82629c80805f",
+    "stage1_user_prompt_sha256": "9a3058bf0340fe8b3346e7410195f297d60731817473b481bbd8e7a5640d1b55"
+  },
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 42,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage1-artifact-v4",
+  "semantic_validation_version": "stage1-semantic-validation-v4",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "00542ce4eed910f2a6dffcc6760cf636f7ca452081242e8c30a1966f819785e9",
+  "stage1_output_sha256": "654157209374ca467d9237f9e273e010368d58e0d73b2b34bdb1da00b66177fc"
+}

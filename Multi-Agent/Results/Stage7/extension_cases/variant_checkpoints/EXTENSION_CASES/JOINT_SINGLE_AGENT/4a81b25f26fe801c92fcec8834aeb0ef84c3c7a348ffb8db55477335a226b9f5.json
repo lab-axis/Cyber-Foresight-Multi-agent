@@ -1,0 +1,262 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FA_SUPPORT_001",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE10_A086B3193CD6440B supports GENERAL financial adoption feasibility by describing TLS certificate-based client authentication, X.509 path validation, a trust anchor store, revocation status validation, and client key security requirements as mechanisms that can provide strong cryptographic authentication.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_SUPPORT_002",
+          "evidence_ids": [
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE18_CDC975345637E009 supports GENERAL financial adoption feasibility by recommending IPSec encryption for sensitive data in transit and giving examples such as usernames, passwords, and personal employee information as data whose sensitivity should govern the decision to use encryption.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_CHALLENGE_001",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "E_23_534489D29C38B327 challenges GENERAL financial adoption feasibility by recommending that organizations use properly configured SSL/TLS when technically feasible, identify and update outdated or weak encryption, consider post-quantum implications, and use encryption for OT communications when feasible, which creates rollout and maintenance burden.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Positive financial adoption feasibility would require evidence that the adoption benefits in DE_DE10_A086B3193CD6440B and DE_DE18_CDC975345637E009 are net of the adoption burden in E_23_534489D29C38B327 for the target enterprise.",
+        "Positive financial adoption feasibility would require evidence that the required path-validation, trust-anchor, revocation, and key-security operations can be supported in the CIS IG2 reference enterprise.",
+        "Positive financial adoption feasibility would require evidence that enterprise-grade technology and specialized expertise are available for the cryptographic deployment."
+      ],
+      "constraints": [
+        "DE_DE10_A086B3193CD6440B requires X.509 path validation, a trust anchor store, revocation status validation, and client keys capable of providing at least 112 bits of security, creating operational adoption constraints.",
+        "DE_DE18_CDC975345637E009 states that the sensitivity of the data should govern the decision to use encryption and recommends two-factor authentication for remote access, so the adoption benefit is conditional on data sensitivity and configuration.",
+        "E_23_534489D29C38B327 limits OT encryption to when feasible and to communications connecting with remote or external assets, making the adoption scope conditional.",
+        "CTX_CIS_IG2_9F94838146D9C3A4 states that some IG2 safeguards depend on enterprise-grade technology and specialized expertise, which can affect adoption capacity."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "evidence_gaps": [
+        "No supplied financial grounding record quantifies budget, price, ROI, TCO, staffing count, or procurement ceiling for adopting PMT_CRYPTOGRAPHY.",
+        "DE_DE18_EAA59A9B7CEAD276 is eligible under the financial grounding contract as deployment_maturity context, but it is not an adoption_benefit support or adoption_burden challenge record under the supplied contract.",
+        "E_33_CDE0F421E4D797ED reports a Crossref publication-activity trend and expressly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness; it is not a financial adoption_benefit or adoption_burden grounding slot in the supplied contract."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "The grounded financial/adoption evidence is mixed. DE_DE10_A086B3193CD6440B and DE_DE18_CDC975345637E009 provide GENERAL adoption_benefit support by describing cryptographic authentication and encryption for sensitive data in transit. E_23_534489D29C38B327 provides a GENERAL adoption_burden challenge by recommending encryption deployment, update of weak encryption, and post-quantum planning across IT and remote OT traffic. The supplied records do not quantify budget, price, ROI, TCO, staffing, or procurement ceilings, and DE_DE18_EAA59A9B7CEAD276 is eligible only as deployment_maturity context under the supplied financial grounding contract, so financial/adoption feasibility remains conditional and GENERAL.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "IR_SUPPORT_001",
+          "evidence_ids": [
+            "DE_DE08_031120C53EF050F3"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE08_031120C53EF050F3 supports GENERAL institutional feasibility by describing key-management roles, accountability, and traceability for identifying entities that generate, access, destroy, or otherwise use keys, and by stating that accountability/traceability can be an effective tool to help prevent key compromises and reduce the impact of compromises when they are detected.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_SUPPORT_002",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "E_23_534489D29C38B327 supports GENERAL institutional feasibility by recommending that organizations use properly configured and up-to-date SSL/TLS to protect data in transit when technically feasible, identify and update outdated or weak encryption, and consider implications of post-quantum cryptography.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_CHALLENGE_001",
+          "evidence_ids": [
+            "DE_DE09_6719137897848A9E"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE09_6719137897848A9E challenges GENERAL institutional feasibility by stating that two-key TDEA encryption is disallowed, three-key TDEA encryption is deprecated through 2023 and disallowed after 2023 unless specifically allowed by other NIST guidance, and Skipjack encryption is disallowed, creating an algorithm-compliance constraint for cryptographic deployment.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional feasibility would require mapping the DE_DE09_6719137897848A9E algorithm statuses to the applicable regulatory regime for the deployment and confirming that the organization can transition from disallowed or deprecated algorithms.",
+        "Institutional feasibility would require evidence that key-management roles and traceability can be operated in the CIS IG2 reference enterprise.",
+        "Trojan-specific institutional support would require evidence linking the E_23_534489D29C38B327 encryption governance action to the Trojan threat context, given the supplied record's THREAT_PHISHING tag."
+      ],
+      "constraints": [
+        "CTX_CIS_IG2_9F94838146D9C3A4 states that IG2 enterprises may face regulatory burdens, but it does not identify a jurisdiction-specific regulatory regime for the frozen scenario.",
+        "DE_DE09_6719137897848A9E provides NIST algorithm transition guidance; the supplied record does not establish legal applicability in the masked jurisdiction.",
+        "E_23_534489D29C38B327 is supplied with threat_ids THREAT_PHISHING, not THREAT_TROJAN, and its encryption action addresses TTPs such as network sniffing and adversary-in-the-middle rather than explicitly quantifying Trojan-specific governance enablement."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "evidence_gaps": [
+        "No supplied evidence satisfies the regulatory_applicability scope slot required for DEPLOYMENT_SPECIFIC institutional_regional grounding; therefore the institutional/regional claims remain GENERAL.",
+        "No supplied evidence shows that the key-management accountability mechanisms in DE_DE08_031120C53EF050F3 or the CPG encryption governance action in E_23_534489D29C38B327 have been implemented in the frozen CIS IG2 reference enterprise.",
+        "E_33_CDE0F421E4D797ED does not establish institutional deployment maturity, governance effectiveness, or causal mitigation effectiveness and is not an institutional_regional grounding slot in the supplied contract."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "The grounded institutional/regional evidence is mixed. DE_DE08_031120C53EF050F3 provides GENERAL governance_enablement support by describing key-management accountability and traceability as an effective mechanism to help prevent key compromises and reduce their impact. E_23_534489D29C38B327 also provides GENERAL governance_enablement support by recommending properly configured SSL/TLS, identification and update of outdated or weak encryption, and consideration of post-quantum implications. DE_DE09_6719137897848A9E provides a GENERAL compliance_constraint challenge by stating algorithm approval statuses, including disallowed or deprecated encryption algorithms. The supplied records do not establish jurisdiction-specific regulatory applicability, and the jurisdiction is masked, so the institutional/regional assessment remains GENERAL and conditional rather than deployment-specific.",
+      "stance": 0
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TF_SUPPORT_001",
+          "evidence_ids": [
+            "AX02S_EAA0347A6B36D0CA"
+          ],
+          "scope": "GENERAL",
+          "statement": "AX02S_EAA0347A6B36D0CA supports GENERAL technical feasibility by describing a cryptographic flow in which a trusted execution environment decrypts transaction details and a one-time code, displays them on a protected screen, signs the code after user acceptance, and formally verifies authentication and integrity, thereby helping stop transfers altered by a banking trojan.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF_CHALLENGE_001",
+          "evidence_ids": [
+            "AX02C_0938077CF9975F80"
+          ],
+          "scope": "GENERAL",
+          "statement": "AX02C_0938077CF9975F80 challenges GENERAL technical feasibility by reporting that 59.9 percent of 22,413 files classed as trojans were signed, that malware operators used stolen certificates or posed as legitimate companies, and that a valid signature alone does not show that software is harmless.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Deployment-specific technical feasibility would require evidence that the cryptographic control works against live Trojan behavior and does not depend solely on user checking.",
+        "Deployment-specific technical feasibility would require evidence that signature-based trust is not undermined by stolen or improperly obtained certificates in the target deployment.",
+        "Enterprise-grade technology and specialized expertise would need to be established as available for the specific cryptographic deployment in the CIS IG2 reference enterprise."
+      ],
+      "constraints": [
+        "AX02S_EAA0347A6B36D0CA states that the authors did not test live trojan samples and that protection depends on the user checking the details.",
+        "AX02C_0938077CF9975F80 states that certificate authorities failed to validate the requests properly, limiting the sufficiency of signature-based trust.",
+        "CTX_CIS_IG2_9F94838146D9C3A4 describes an IG2 enterprise where some safeguards depend on enterprise-grade technology and specialized expertise to install and configure, so deployment-specific technical feasibility remains conditional."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "evidence_gaps": [
+        "No supplied technical_enablement record establishes live-sample effectiveness against THREAT_TROJAN for the frozen CIS IG2 reference enterprise.",
+        "DE_DE18_CDC975345637E009, DE_DE18_EAA59A9B7CEAD276, and E_23_534489D29C38B327 are eligible under the technical grounding contract as deployment_maturity context, but the contract's technical support slot is technical_enablement; therefore they do not by themselves support technical feasibility.",
+        "E_33_CDE0F421E4D797ED reports increasing Crossref cryptography publication counts from 2021 to 2024 and expressly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness; it is not a technical_enablement grounding slot in the supplied contract."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "The grounded technical evidence is mixed. AX02S_EAA0347A6B36D0CA provides a GENERAL technical_enablement signal because it describes a trusted-execution-environment cryptographic signing flow that can verify authentication and integrity against a banking trojan altering transaction details, but the same record states that live trojan samples were not tested and that protection depends on the user checking the details. AX02C_0938077CF9975F80 provides a GENERAL technical_limitation signal because it reports that many trojan files were signed, including through stolen or improperly obtained certificates, so a valid signature alone does not establish that software is harmless. The deployment context does not supply deployment-specific technical validation for the frozen CIS IG2 enterprise, and the directional grounding contract does not license treating missing deployment context as evidence for or against feasibility.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "6770859d199204de4ede32ff63cf8175435f318cc8706335d48444f044367d55",
+  "checkpoint_sha256": "beba2ddd203b14d2aa1c714cef642a96beebc67db41e9b485c2a7ad483edee7f",
+  "created_at": "2026-12-25T19:02:38.111034+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__trojan__cryptography",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX02C_0938077CF9975F80",
+          "AX02S_EAA0347A6B36D0CA",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE08_031120C53EF050F3",
+          "DE_DE09_6719137897848A9E",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "4a81b25f26fe801c92fcec8834aeb0ef84c3c7a348ffb8db55477335a226b9f5",
+    "jurisdiction_neutral": true,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__us__cis_ig2__b27c39502aa12b4a"
+    ],
+    "payload_sha256": "05e5ee46db5437d8dc4896ab67249dd14f5ee4aabba143f7dfa238f043ecf0ec",
+    "repeat_index": 44,
+    "response_schema_sha256": "662df6c60a2af592ab571f8fe87f248b7f6171e2c857ea190fc60e66415a2350",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "e43a4dcb8bde6663e971899f2dd14b0ee6966b7b23473136b1b68e7e309978bb",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "700d6a9a07209a5ab3f24b0c92ba6173664f773ddcab340c1c3531dd37dbbefa",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

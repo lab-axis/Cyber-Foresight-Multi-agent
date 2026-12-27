@@ -1,0 +1,251 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FIN_SUPPORT_1",
+          "evidence_ids": [
+            "DE_DE17_429D17A4E11A72C3"
+          ],
+          "scope": "GENERAL",
+          "statement": "The zero-trust record states that, in the long term, zero trust will enable a more prudent allocation of security investments, which provides an adoption-benefit signal for access-control-related adoption.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FIN_CHALLENGE_1",
+          "evidence_ids": [
+            "DE_DE11_1ECA9795EEF89DFA"
+          ],
+          "scope": "GENERAL",
+          "statement": "The ABAC record states that development, deployment, and maintenance of ABAC may exceed its benefits in the long term, that retrofitting applications can be a separate cost, and that benefits must be quantified to balance cost of risk against cost of security.",
+          "status": "CHALLENGES_FEASIBILITY"
+        },
+        {
+          "claim_id": "FIN_CHALLENGE_2",
+          "evidence_ids": [
+            "DE_DE12_CBF6FBB1313D37AF"
+          ],
+          "scope": "GENERAL",
+          "statement": "The zero-trust architecture record notes that an enterprise may not be able to migrate to a new provider without extreme cost or a long transition program, and that vendor switching costs and supply-chain risk should be evaluated.",
+          "status": "CHALLENGES_FEASIBILITY"
+        },
+        {
+          "claim_id": "FIN_CHALLENGE_3",
+          "evidence_ids": [
+            "DE_DE17_429D17A4E11A72C3"
+          ],
+          "scope": "GENERAL",
+          "statement": "The zero-trust maturity record states that initial implementation of required capabilities and services will often lead to additional costs, which is an adoption burden even though the same record also describes longer-term allocation benefits.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Financial adoption feasibility is conditional on quantifying transition, vendor switching, maintenance, and initial implementation burdens against the longer-term allocation benefit described in the evidence."
+      ],
+      "constraints": [
+        "The zero-trust record notes that the path to zero trust is an incremental process that may take years to implement, and that initial implementation often leads to additional costs.",
+        "The ABAC record notes that governance and business process changes accompanying a shift to ABAC represent a significant transition to enterprise-governed policies and enterprise-controlled attributes."
+      ],
+      "decision_object_id": "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb",
+      "evidence_gaps": [
+        "No supplied evaluation_evidence provides numeric budget, price, ROI, TCO, staffing count, procurement ceiling, or realized adoption growth for ACCESS CONTROL in the frozen scenario."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "The financial adoption lens has a bounded adoption benefit from longer-term security-investment allocation, but also multiple grounded adoption burdens involving transition cost, maintenance cost, vendor switching cost, and initial implementation cost. Because no numeric budget, ROI, TCO, staffing count, or procurement ceiling is supplied, the financial stance is genuinely mixed and remains conditional.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "INST_SUPPORT_1",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86",
+            "DE_DE17_567DDA7CFBC62829"
+          ],
+          "scope": "DEPLOYMENT_SPECIFIC",
+          "statement": "EU primary-law context requires essential and important entities to address human resources security and maintain appropriate access control policies as part of cybersecurity risk-management measures, and zero-trust governance guidance provides a governance enablement mechanism for defining and enforcing cybersecurity policies.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "INST_CHALLENGE_1",
+          "evidence_ids": [
+            "DE_DE13_055FC5E35FA61DD5"
+          ],
+          "scope": "GENERAL",
+          "statement": "NIST SP 800-63B imposes strict session-management and access-token requirements, including secure session tagging, timeout requirements, and prohibition of insecure fallback, which can act as a compliance constraint on access-control implementation.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional feasibility is conditional on aligning the EU access-control policy expectation with the organization's governance processes and on confirming which technical compliance constraints actually apply to the deployment."
+      ],
+      "constraints": [
+        "EU primary-law context also promotes access policy and access management in the security of public electronic communications networks, which frames access control within a broader EU regulatory risk-management expectation.",
+        "The ABAC guidance record notes that attribute definitions, lifecycle management, exception handling, and access-failure procedures require governance and process support, which can be an implementation burden."
+      ],
+      "decision_object_id": "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb",
+      "evidence_gaps": [
+        "No supplied evaluation_evidence establishes that the NIST SP 800-63B session-token requirements are legally applicable in the EU scenario."
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "lens_type": "institutional_regional",
+      "rationale": "The EU deployment context has direct regulatory applicability evidence placing access control policies within cybersecurity risk-management measures for essential and important entities, and zero-trust governance evidence provides a governance enablement mechanism for policy enforcement. The available compliance-constraint evidence is real but is not shown to be EU-legally applicable, so the institutional-regional balance is supportive.",
+      "stance": 1
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TECH_SUPPORT_1",
+          "evidence_ids": [
+            "AX03S_81AB07D03AC3A56E"
+          ],
+          "scope": "GENERAL",
+          "statement": "A zero-trust access decision module based on ATT&CK-derived APT risk propagation provides a technical enablement path for allowing or denying access requests, but the record explicitly states that the paper reports no experiment measuring detection or prevented attacks.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TECH_CHALLENGE_1",
+          "evidence_ids": [
+            "AX03C_3FDF95FDBFA32C5B"
+          ],
+          "scope": "GENERAL",
+          "statement": "Adversaries can abuse valid accounts to bypass access controls and maintain persistent access, and the record states that access control relying only on valid credentials may be insufficient, with no failure rate supplied.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Technical feasibility is conditional on going beyond credential-only access control and on validating the access-decision method in a deployment context."
+      ],
+      "constraints": [
+        "The zero-trust deployment record notes that some deployment models and vendor solutions fit particular workflows and current enterprise ecosystems, and that initial deployment and monitoring are part of the process.",
+        "The zero-trust maturity record notes that the path to zero trust is incremental and that implementation may require additional costs before longer-term allocation benefits appear."
+      ],
+      "decision_object_id": "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb",
+      "evidence_gaps": [
+        "No supplied evaluation_evidence establishes measured deployment maturity, operational effectiveness, or failure rates for ACCESS CONTROL over the frozen 2025-2027 horizon."
+      ],
+      "evidence_sufficiency": "SUFFICIENT",
+      "lens_type": "technical_feasibility",
+      "rationale": "The technical lens has grounded support and grounded challenge that are directionally mixed. The support is a methodological access-decision enablement signal, while the challenge is an APT-relevant limitation showing that credential-based access control can be bypassed. The evidence does not establish measured operational effectiveness, so the stance remains genuinely mixed rather than decisively positive or negative.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "e7dd04d70f336589159a556caa9409834e185a78d6af38b94c310bb5ba8d9d36",
+  "checkpoint_sha256": "ab2d691d78c04ee5095a36bbfa20f31d78144eccabbd848636cbc0bc6cb2c4ec",
+  "created_at": "2026-12-25T17:53:21.240406+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__advanced_persistent_threat__access_control",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX03C_3FDF95FDBFA32C5B",
+          "AX03S_81AB07D03AC3A56E",
+          "DE_DE12_6509E7A6D8467E38",
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_BOUND",
+        "EU",
+        [
+          "DE_DE11_1E4AAE06CC3795D7",
+          "DE_DE12_E6F93E4AB8722379",
+          "DE_DE13_055FC5E35FA61DD5",
+          "DE_DE17_567DDA7CFBC62829",
+          "E_31_52DCE9554453ADEF",
+          "E_31_96F42990F3AEAC86"
+        ],
+        [
+          "E_31_52DCE9554453ADEF",
+          "E_31_96F42990F3AEAC86"
+        ],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE11_1ECA9795EEF89DFA",
+          "DE_DE12_6509E7A6D8467E38",
+          "DE_DE12_CBF6FBB1313D37AF",
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "e20909cf75110e36fe59a0d364e088605b45e99f7fa032258d5ca521503299ba",
+    "jurisdiction_neutral": false,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb"
+    ],
+    "payload_sha256": "6407de803816f488121371e6bc5bccda69b072f8ca66ce3f731d5f3a769b1fd3",
+    "repeat_index": 42,
+    "response_schema_sha256": "8394431cf11ffe3292a7a8b99068451737f680ef6f2ca2ee937ce87948c2eb69",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "82a2086309a1f326ded09bd590e8bed5683736811f04c38ce33b1c6fe0b4078e",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "97f7c8f33a479e74746486c55053ac288e6c1ae006f1f507db1573fdab10fdb6",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

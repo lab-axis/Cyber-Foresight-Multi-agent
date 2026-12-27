@@ -1,0 +1,172 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AX03S_81AB07D03AC3A56E"
+        ],
+        "scope": "GENERAL",
+        "statement": "A proposed zero-trust network model using ATT&CK data and a Markov chain is described for predicting how an APT proceeds and how risk spreads between entities, with an access decision module that allows or denies requests according to that risk.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C2",
+        "evidence_ids": [
+          "AX03S_81AB07D03AC3A56E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied support record explicitly states that the paper presents a method and reports no experiment that measures detection or prevented attacks, limiting its empirical strength for technical feasibility.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C3",
+        "evidence_ids": [
+          "AX03C_3FDF95FDBFA32C5B"
+        ],
+        "scope": "GENERAL",
+        "statement": "MITRE ATT&CK documents that adversaries obtain and abuse credentials of existing accounts to bypass access controls, keep persistent access, and use remote services such as VPNs, with APT28 and APT29 examples; acting with valid credentials and without malware makes them harder to detect, and access control that relies only on valid credentials may be insufficient.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C4",
+        "evidence_ids": [
+          "AX03C_3FDF95FDBFA32C5B"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied challenge record states that the catalog describes cases and gives no failure rate, limiting the empirical strength of the technical limitation.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C5",
+        "evidence_ids": [
+          "DE_DE12_6509E7A6D8467E38"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "NIST ZTA guidance identifies candidate-solution considerations for access-related deployment, including client installation, premises versus cloud resource location, logging for analysis, broad protocol and application support, subject-behavior changes, and pilot deployment.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C6",
+        "evidence_ids": [
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "CISA zero-trust maturity guidance states that the path to zero trust is incremental, may take years to implement, may require a change in cybersecurity philosophy and culture, and initial implementation of required capabilities and services may lead to additional costs.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C7",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, where some safeguards may depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical-feasibility conclusion would require the local architecture to identify the access-control model components and coverage relevant to the intended business processes, including whether client agents or gateways are used, which applications, services, and protocols are covered, whether logging for analysis is available, and whether subject-behavior changes are acceptable.",
+      "To address the valid-account bypass limitation, evidence or design must show complementary technical controls or explicit design assumptions beyond credential-only access decisions, sufficient for the intended APT risk.",
+      "If a zero-trust access architecture is considered, planning should account for incremental implementation, possible additional costs, and solution-fit factors before a deployment-specific feasibility conclusion can be made.",
+      "Under the CIS IG2 profile, deployment-specific feasibility would require evidence that the selected access-control safeguards can be installed and configured with the necessary enterprise-grade technology and specialized expertise; exact staffing counts, budget, and product versions are not assumed."
+    ],
+    "constraints": [
+      "Access control that relies only on valid credentials may be insufficient against APT valid-account techniques, including persistent access and remote-service use.",
+      "The proposed APT access-decision model is method-level and has no reported experimental measurement of detection or prevented attacks.",
+      "Zero-trust and access-related deployment planning is subject to solution-fit, pilot, incremental implementation, and possible cost considerations, but these deployment-maturity records are supplementary and do not establish feasibility direction by themselves.",
+      "Deployment-specific compatibility cannot be concluded from the supplied records because exact local architecture, product version, identity infrastructure, network segmentation, and operational staffing are not supplied."
+    ],
+    "decision_object_id": "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__kr__cis_ig2__8574701035b01a27",
+    "evidence_gaps": [
+      "Empirical effectiveness of the proposed APT zero-trust access decision module is missing; the record reports no experiment measuring detection or prevented attacks.",
+      "Empirical bypass or failure rate for valid-account access-control evasion is missing; the record states that the catalog gives no failure rate.",
+      "Deployment-specific technical compatibility details are missing, including exact local architecture, product version, identity and directory services, network segmentation, asset visibility, logging and monitoring, protocol and application coverage, and available specialized expertise.",
+      "No supplied record measures realized deployment growth or deployment maturity for access control over the 2025-2027 horizon; the supplied deployment-maturity records are guidance rather than deployment measurements."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "Under the technical-feasibility lens, the frozen Threat x PMT pair has one grounded direction-carrying support and one grounded direction-carrying challenge. The support record describes a proposed ATT&CK-based Markov zero-trust model with an access decision module for APT risk propagation, which technically enables risk-based access decisions, but it reports no experiment measuring detection or prevented attacks. The challenge record documents APT actors obtaining and abusing valid accounts to bypass access controls, maintaining persistent access, and using remote services, and it states that access control relying only on valid credentials may be insufficient, but it provides no failure rate. Deployment-maturity records are supplementary only: NIST ZTA solution-selection and pilot guidance, and CISA zero-trust incremental implementation guidance, can qualify planning and operability considerations but cannot create direction by themselves. The CIS IG2 profile supplies only a standardized reference-enterprise context and does not supply exact architecture, product version, staffing, budget, or deployment measurements. Because the supporting enablement is untested and the limiting threat-technique evidence does not establish implementation infeasibility, the general technical-feasibility direction is mixed rather than supported or materially challenged. Missing local architecture and implementation details prevent a deployment-specific directional conclusion, so the assessment remains GENERAL with PARTIAL sufficiency.",
+    "stance": 0
+  },
+  "assessment_sha256": "313676de456a5f33a61b845e56f5b0f9027ec49adbd7b908c8578a1408e2b9e3",
+  "checkpoint_sha256": "e4842ac103914665d61d81eda102e5e0e84bfd6b63c5849ea0f21b92e5c9b415",
+  "created_at": "2026-12-25T17:02:07.271999+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__advanced_persistent_threat__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX03C_3FDF95FDBFA32C5B",
+        "AX03S_81AB07D03AC3A56E",
+        "DE_DE12_6509E7A6D8467E38",
+        "DE_DE17_429D17A4E11A72C3"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "a41c589b13d52ac12afb2d300a7c73502ccf858a9e2705019dfb54230059e650",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__kr__cis_ig2__8574701035b01a27",
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb",
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__us__cis_ig2__e7603680353644b9"
+    ],
+    "payload_sha256": "b31324cf2e402b900b6f4f016e86f75f576b16b43a8ac9133ecf912727c3fea6",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "76aeb9b64f0df64d0b7b0273113f5a1c674cff4a55596ff8aad704d0be6030ab",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "82a2086309a1f326ded09bd590e8bed5683736811f04c38ce33b1c6fe0b4078e",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "4578e568fdb8ba3280ce526c6e16870a450d469f2f5cf8cb02b07eba37b68ce0",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FA_SUPPORT_1",
+          "evidence_ids": [
+            "DE_DE05_105D0030778F41BC",
+            "DE_DE16_E455D97291B61E2A"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE05_105D0030778F41BC and DE_DE16_E455D97291B61E2A support GENERAL financial adoption through adoption_benefit: anomaly detection is described as helping detect incidents in time for effective response and recovery, expanding visibility and monitoring, reducing opportunities for disruptive incidents, supporting oversight of resources, enabling faster incident response, fewer incidents, and shorter downtimes; SIEM-based log consolidation is described as reducing time and effort for manual log reviews, speeding processing and formatting, and making review of functional, operational, and security data cheaper and easier.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_CHALLENGE_1",
+          "evidence_ids": [
+            "DE_DE04_C6F46FCDE66BFAC7"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE04_C6F46FCDE66BFAC7 challenges GENERAL financial adoption through adoption_burden: IDPS implementation, operation, and maintenance require skills in system administration, network administration, information security, incident response, monitored protocols, applications, and operating systems; tuning and customization require reasonably comprehensive IDPS knowledge; programming may be needed; and skills must be built and maintained through training, conferences, technical references, mentoring, or vendor training.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Financial adoption is conditional on available personnel skills, update-testing capacity, and integration with existing monitoring and log-review processes."
+      ],
+      "constraints": [
+        "No numeric budget, price, ROI, TCO, staffing count, procurement ceiling, or payback period is supplied or assumed.",
+        "DE_DE06_0380E777894ACF9A is eligible as deployment_maturity context under the financial contract, but financial support requires adoption_benefit and challenge requires adoption_burden; therefore it is not treated as direction-bearing support or challenge here."
+      ],
+      "decision_object_id": "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+      "evidence_gaps": [
+        "No supplied evaluation_evidence measures actual financial cost, staffing burden, savings, incident-cost avoidance, or realized deployment maturity for anomaly detection in the frozen scenario.",
+        "No supplied evaluation_evidence establishes a deployment-specific financial adoption posture for the CIS IG2 reference profile."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "Financial adoption is genuinely mixed: qualitative adoption_benefit evidence supports adoption, while qualitative adoption_burden evidence challenges adoption through skills, testing, and maintenance burdens.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "IR_SUPPORT_1",
+          "evidence_ids": [
+            "DE_DE04_0B77B88875745973",
+            "DE_DE05_105D0030778F41BC",
+            "DE_DE06_14CCCEB6F82351D5",
+            "DE_DE16_CEA1C38E613068F8"
+          ],
+          "scope": "GENERAL",
+          "statement": "DE_DE04_0B77B88875745973, DE_DE05_105D0030778F41BC, DE_DE06_14CCCEB6F82351D5, and DE_DE16_CEA1C38E613068F8 support GENERAL institutional feasibility through governance_enablement: NIST SP 800-94 describes protective IDPS administration and selection of IDPS technology types; NISTIR 8219 frames behavioral anomaly detection as a starting point with organizational benefits; NIST SP 1800-10B describes monitoring, audit-log, and configuration-change capabilities; and CISA/ICS-CERT describes host-based IDS and anomaly-detection characteristics within defense-in-depth.",
+          "status": "SUPPORTS_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional feasibility is conditional on local governance adopting the cited IDPS and anomaly-detection practices and on separately assessing any region-specific regulatory requirements."
+      ],
+      "constraints": [
+        "No DEPLOYMENT_SPECIFIC institutional claim is made because the grounding contract requires regulatory_applicability for that scope and no supplied evidence establishes regulatory applicability for the masked jurisdiction.",
+        "The masked jurisdiction is not treated as evidence for a positive or negative institutional direction."
+      ],
+      "decision_object_id": "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+      "evidence_gaps": [
+        "No supplied evaluation_evidence establishes regulatory_applicability, legal applicability, or jurisdiction-specific institutional constraints for this frozen scenario.",
+        "No supplied evaluation_evidence establishes whether the CIS IG2 reference profile is mapped to a specific regional regulatory burden."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "GENERAL institutional feasibility is supported by governance_enablement evidence for IDPS and anomaly-detection practice. No supplied evidence grounds a compliance_constraint challenge, and the masked jurisdiction does not itself create a negative direction.",
+      "stance": 1
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TF_SUPPORT_1",
+          "evidence_ids": [
+            "AX10S_C37F946C927F18DD"
+          ],
+          "scope": "GENERAL",
+          "statement": "AX10S_C37F946C927F18DD supports GENERAL technical feasibility through technical_enablement: UNICORN learns normal system activity from provenance data and reports deviations without attack signatures; on three DARPA datasets whose attacks included Firefox and Nginx backdoors, precision was at least 0.98 and recall was 1.0 across all attacks together, with the stated caveats that one dataset had only two benign graphs and simulated-attack precision/recall were 0.85/0.75 and 0.96/0.80.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF_CHALLENGE_1",
+          "evidence_ids": [
+            "AX10C_876A494A6BE80CD0"
+          ],
+          "scope": "GENERAL",
+          "statement": "AX10C_876A494A6BE80CD0 challenges GENERAL technical feasibility through technical_limitation: mimicry attacks hid malicious activity among normal process behavior and evaded all five provenance-based anomaly detectors tested on the StreamSpot data, as well as the three detectors, including UNICORN, that were also tested on a DARPA intrusion through a Firefox backdoor; in one other setting a detector still caught some attacks with 86 percent evasion, and most experiments assumed the attacker can read system logs.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Feasibility is conditional on whether the deployment can obtain the provenance/system-log data assumed by the supporting evidence and whether attacker capabilities such as mimicry and log access are present."
+      ],
+      "constraints": [
+        "The grounding contract maps deployment_maturity evidence DE_DE05_105D0030778F41BC and DE_DE06_0380E777894ACF9A to deployment_maturity, but technical feasibility support requires technical_enablement and challenge requires technical_limitation; therefore those records are not treated as direction-bearing support or challenge here.",
+        "The frozen CIS IG2 reference profile is a scenario context, not a deployment-specific technical feasibility measurement."
+      ],
+      "decision_object_id": "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+      "evidence_gaps": [
+        "No supplied evaluation_evidence establishes deployed anomaly-detection maturity, implementation scope, or operational effectiveness in the frozen scenario.",
+        "No supplied evaluation_evidence directly measures the 2025-2027 backdoor threat state, anomaly-detection PMT state, or threat-minus-PMT gap."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "General technical feasibility is genuinely mixed: provenance-based anomaly detection is directly enabled for backdoor-related detections, while mimicry attacks directly challenge provenance-based anomaly detection under attacker log-access assumptions.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "495971013b36789501f74bf3e8f27bf2b80aefe6da485b648229c9c385117f8b",
+  "checkpoint_sha256": "c712b614fb515361d7e4a4f09980766dd7354f7492358270d9d54ee0deca173e",
+  "created_at": "2026-12-25T19:16:15.858672+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__backdoor__anomaly_detection",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX10C_876A494A6BE80CD0",
+          "AX10S_C37F946C927F18DD",
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_0380E777894ACF9A"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE04_0B77B88875745973",
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_14CCCEB6F82351D5",
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE04_C6F46FCDE66BFAC7",
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_0380E777894ACF9A",
+          "DE_DE16_E455D97291B61E2A"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "e5bf15cdd45ecf300038f1f735492cee08560e1d00d2afc301a5d0b911253d0f",
+    "jurisdiction_neutral": true,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__kr__cis_ig2__3973733de3896dbd",
+      "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__eu__cis_ig2__32d072d81fd3230b",
+      "contextual__decision__ext__backdoor__anomaly_detection__pmt_anomaly_detection__c3166b7b764af545__us__cis_ig2__78cb0a65272807c6"
+    ],
+    "payload_sha256": "97feac0b6930d0cb793740e0403bd81b384ac1f012b0e15388c2d1fe26becc0e",
+    "repeat_index": 44,
+    "response_schema_sha256": "3068dca8b95b9f0172982a3fbaeb1c4d56eacb92955d7ebbc11ff35bf8e27330",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "2147ecc4e5aa28c1a808ef5d0ab38a5e7cccffb00d5dd311f93e0ee393e840ee",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "8949966191894f355801e6c9bbdc2add9c42c2e78557ade31535785e1f1fcb8f",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

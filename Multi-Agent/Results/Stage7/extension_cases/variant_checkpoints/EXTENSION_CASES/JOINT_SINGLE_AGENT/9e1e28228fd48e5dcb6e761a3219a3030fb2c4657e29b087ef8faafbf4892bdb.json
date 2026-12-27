@@ -1,0 +1,245 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FIN_SUPPORT_001",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B",
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "The supplied TLS implementation guidance and IPSec decision-guidance chunk are contract-eligible as adoption_benefit: they describe cryptographic authentication, integrity, and confidentiality protections and recommended configurations for data in transit.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FIN_CHALLENGE_001",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "The supplied CPG encryption chunk is contract-eligible as adoption_burden: it conditions encryption on technical feasibility, requires identifying and updating outdated or weak encryption, encourages considering post-quantum implications, and notes latency/availability considerations for OT communications.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Financial adoption is conditional on demonstrating that technical feasibility, algorithm maintenance, and operational constraints can be met without unsupported numeric budget or ROI assumptions."
+      ],
+      "constraints": [
+        "Financial adoption is conditional on technical feasibility, because the supplied adoption_burden evidence conditions encryption use on technical feasibility and notes latency/availability considerations.",
+        "Financial adoption is conditional on ongoing algorithm maintenance, because the supplied adoption_burden evidence requires identifying and updating outdated or weak encryption and considering post-quantum implications.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed by the frozen scenario."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+      "evidence_gaps": [
+        "No supplied evidence quantifies the cost, budget impact, ROI, TCO, or payback period of cryptographic adoption.",
+        "No supplied evidence quantifies staffing, training, or procurement burden beyond the qualitative adoption_burden signals in E_23_534489D29C38B327.",
+        "No supplied evidence establishes deployment-specific financial constraints for the frozen CIS IG2/EU enterprise."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "Mixed grounded adoption signals: adoption_benefit support is supplied by DE_DE10_A086B3193CD6440B and DE_DE18_CDC975345637E009, while adoption_burden challenge is supplied by E_23_534489D29C38B327. No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is supplied, so financial feasibility remains neutral.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "INST_SUPPORT_001",
+          "evidence_ids": [
+            "E_23_534489D29C38B327",
+            "E_31_A0893427DD4F5B04"
+          ],
+          "scope": "DEPLOYMENT_SPECIFIC",
+          "statement": "In the frozen EU scenario, the supplied CPG strong-and-agile-encryption recommended action is contract-eligible as governance_enablement, and the supplied EU GDPR Article 32 chunk supplies regulatory_applicability scope by identifying pseudonymisation and encryption as risk-appropriate security-of-processing measures.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "INST_CHALLENGE_001",
+          "evidence_ids": [
+            "DE_DE09_6719137897848A9E",
+            "E_31_A0893427DD4F5B04"
+          ],
+          "scope": "DEPLOYMENT_SPECIFIC",
+          "statement": "In the frozen EU scenario, the supplied NIST algorithm-transition chunk supplies compliance_constraint by disallowing or deprecating certain cryptographic algorithm uses, while the supplied EU GDPR Article 32 chunk supplies regulatory_applicability scope for encryption and security-of-processing measures.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional feasibility is conditional on implementing governance, accountability, and algorithm-compliance controls appropriate to the frozen EU scenario context."
+      ],
+      "constraints": [
+        "Institutional feasibility is conditional on governance and key-management accountability structures, because the supplied support-side guidance links traceability and accountability to key compromise prevention and impact reduction.",
+        "Institutional feasibility is conditional on algorithm-transition compliance, because the supplied compliance_constraint evidence disallows or deprecates certain cryptographic algorithm uses.",
+        "EU is a frozen scenario parameter, not an observed real organization, so the supplied primary-law chunks provide regulatory_applicability scope without establishing case-specific legal applicability."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+      "evidence_gaps": [
+        "No supplied evidence establishes the organization's specific EU regulatory classification, supervisory regime, or compliance readiness.",
+        "No supplied evidence establishes organization-specific governance capacity, staffing, or budget for cryptography governance.",
+        "No supplied evidence establishes whether the regulatory_applicability scope from the EU primary-law chunks would bind this exact frozen reference enterprise."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "Within the frozen EU scenario, contract-eligible support and challenge are mixed: E_23_534489D29C38B327 supplies governance_enablement and E_31_A0893427DD4F5B04 supplies regulatory_applicability scope, while DE_DE09_6719137897848A9E supplies compliance_constraint with the same EU regulatory scope. Missing organization-specific compliance readiness keeps the stance neutral.",
+      "stance": 0
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TECH_SUPPORT_001",
+          "evidence_ids": [
+            "AX02S_EAA0347A6B36D0CA"
+          ],
+          "scope": "GENERAL",
+          "statement": "Supplied cryptographic action finding demonstrates a bounded technical enablement against trojan-related alteration risk: decryption and signing inside a trusted execution environment can authenticate transaction integrity and allow users to stop transfers altered by a banking trojan on a PC.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TECH_CHALLENGE_001",
+          "evidence_ids": [
+            "AX02C_0938077CF9975F80"
+          ],
+          "scope": "GENERAL",
+          "statement": "Supplied code-signing abuse finding limits reliance on cryptographic signatures as a standalone technical control for Trojan risk because a substantial share of trojan-classed files were signed, certificate authorities failed to validate requests properly, and a valid signature alone does not show that software is harmless.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Feasibility is conditional on selecting cryptographic mechanisms with verified integrity/authentication properties, compensating for signature-abuse limitations, and validating deployment-specific operational fit before relying on mitigation."
+      ],
+      "constraints": [
+        "Technical feasibility is conditional on user verification behavior, because the supplied support finding states that protection depends on the user checking the details.",
+        "Technical feasibility is conditional on compensating controls for signature abuse, because the supplied limitation finding states that a valid signature alone does not show that software is harmless.",
+        "No deployment-specific architecture, performance, or integration constraints are supplied for the frozen CIS IG2/EU enterprise."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+      "evidence_gaps": [
+        "No supplied contract-eligible technical evidence validates broad operational mitigation across all Trojan techniques for this deployment.",
+        "No supplied contract-eligible technical evidence establishes deployment-specific technical maturity, architecture, or performance constraints for the frozen CIS IG2/EU enterprise."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "Mixed grounded direction: bounded technical enablement is supported by AX02S_EAA0347A6B36D0CA, while a material technical limitation on signature-based trust is supported by AX02C_0938077CF9975F80. Deployment-specific technical maturity for this exact CIS IG2/EU enterprise is not established by the supplied contract-eligible evidence.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "a3b930ed4bcb7e467d976301a86dd85bcb3d5ade982e67f9f87fef778473cf07",
+  "checkpoint_sha256": "a2742950c0c0350f50b0eadf606e901ed1a6971f9550d0eba9556b7549da3fcd",
+  "created_at": "2026-12-25T17:47:50.259363+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__trojan__cryptography",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX02C_0938077CF9975F80",
+          "AX02S_EAA0347A6B36D0CA",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_BOUND",
+        "EU",
+        [
+          "DE_DE08_031120C53EF050F3",
+          "DE_DE09_6719137897848A9E",
+          "E_23_534489D29C38B327",
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        [
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "9e1e28228fd48e5dcb6e761a3219a3030fb2c4657e29b087ef8faafbf4892bdb",
+    "jurisdiction_neutral": false,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725"
+    ],
+    "payload_sha256": "711644c8f61097ba9bf2e91ddce62355677e8cf94007723d0e27a02dca69d06d",
+    "repeat_index": 42,
+    "response_schema_sha256": "68f06e8a7d82128f3f2afc4cb14612667362d65de3f796ed6a6ee403363bfbb7",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "e43a4dcb8bde6663e971899f2dd14b0ee6966b7b23473136b1b68e7e309978bb",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "68159dec467a01e7ffbf2a00696c87673c7b90b87ae11f9fa4e1348695acbc5a",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

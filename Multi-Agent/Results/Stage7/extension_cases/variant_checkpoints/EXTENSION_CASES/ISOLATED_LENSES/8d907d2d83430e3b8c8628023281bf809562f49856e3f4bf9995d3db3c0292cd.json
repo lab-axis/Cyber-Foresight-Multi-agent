@@ -1,0 +1,146 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-001",
+        "evidence_ids": [
+          "AX02S_EAA0347A6B36D0CA"
+        ],
+        "scope": "GENERAL",
+        "statement": "A cryptographic trusted-execution-environment transaction-integrity control is described as technically capable of allowing users to stop transfers that a banking trojan on a PC has altered, with formal verification of authentication and integrity.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-002",
+        "evidence_ids": [
+          "AX02C_0938077CF9975F80"
+        ],
+        "scope": "GENERAL",
+        "statement": "Cryptographic code-signing is a technical limitation for Trojan-related trust decisions because 59.9 percent of 22,413 files classed as trojans were signed, malware operators used stolen certificates or posed as legitimate companies, and a valid signature alone does not show that software is harmless.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-003",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Deployment/configuration guidance for IPSec and TLS/SSL, and recommendations for properly configured up-to-date SSL/TLS and strong agile encryption, are present as supplementary context but do not establish actual deployment maturity in the frozen scenario.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-004",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen reference-enterprise profile is CIS IG2, describing a multi-department enterprise where some safeguards address increased operational complexity and may depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility conclusion would require local infrastructure details sufficient to determine whether the necessary cryptographic controls can be installed, configured, operated, and maintained in the frozen CIS IG2 reference environment.",
+      "If a SecurePay-like trusted-execution-environment control is considered, the deployment must support the user workflow and transaction-integrity path described in AX02S_EAA0347A6B36D0CA.",
+      "If code-signing cryptography is included in the control design, the deployment must address certificate theft and signature validation/revocation because a valid signature alone is not sufficient to establish harmless software, per AX02C_0938077CF9975F80."
+    ],
+    "constraints": [
+      "The cryptographic transaction-integrity protection described in AX02S_EAA0347A6B36D0CA depends on the user checking the displayed transaction details.",
+      "The support in AX02S_EAA0347A6B36D0CA is bounded because the authors did not test live trojan samples.",
+      "Cryptographic code-signing cannot be treated as sufficient by itself to establish that software is harmless, per AX02C_0938077CF9975F80.",
+      "The CIS IG2 reference profile indicates that some safeguards may require enterprise-grade technology and specialized expertise, so deployment-specific operability cannot be assumed."
+    ],
+    "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+    "evidence_gaps": [
+      "No supplied evidence provides live-trojan testing results for the SecurePay-like control described in AX02S_EAA0347A6B36D0CA.",
+      "No supplied evidence establishes the exact local architecture, product/version, certificate or key-management infrastructure, endpoint/network integration points, or specialized staffing profile needed for a deployment-specific technical compatibility conclusion.",
+      "No supplied evidence establishes whether the frozen scenario already has the cryptographic deployment/configuration context described in DE_DE18_CDC975345637E009, DE_DE18_EAA59A9B7CEAD276, or E_23_534489D29C38B327."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied records support a GENERAL technical feasibility direction for CRYPTOGRAPHY against THREAT_TROJAN. The action-specific technical enablement record AX02S_EAA0347A6B36D0CA describes a cryptographic trusted-execution-environment control that is explained as able to stop transfers altered by a banking trojan on a PC, with formal verification of authentication and integrity. This is a direct technical capability relevant to a Trojan threat. The action-specific technical limitation record AX02C_0938077CF9975F80 is retained as a challenge: widespread signing of trojan-classified files and certificate abuse show that cryptographic code-signing alone does not establish that software is harmless. On balance, this limitation is treated as a bounded constraint on code-signing trust rather than evidence that all cryptographic controls for Trojan mitigation are technically infeasible. The support is also bounded because the SecurePay-like control was not tested against live trojan samples and depends on the user checking the displayed details. Supplementary deployment/configuration guidance for IPSec, TLS/SSL, and strong agile encryption is present, but it does not establish actual deployment in the frozen scenario. Because exact local architecture, certificate/key-management infrastructure, integration points, and staffing/expertise details are missing, no deployment-specific compatibility conclusion is made. The frozen forecast interpretation is not used as technical feasibility evidence.",
+    "stance": 1
+  },
+  "assessment_sha256": "19a40c799d91d71ff2ef7bebe56b804ca78beebfc79e166d317eec300417333f",
+  "checkpoint_sha256": "7f243de719e766b7bcc51b0052802248ccd2c0e053e4613413639c6b8273aed1",
+  "created_at": "2026-12-25T15:08:21.375891+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__trojan__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX02C_0938077CF9975F80",
+        "AX02S_EAA0347A6B36D0CA",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "8d907d2d83430e3b8c8628023281bf809562f49856e3f4bf9995d3db3c0292cd",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__us__cis_ig2__b27c39502aa12b4a"
+    ],
+    "payload_sha256": "ea10ffdfe690f30808e5464a4239ce62cc21d241fe2cf765c749526dbc0a06c0",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "0c78a2941e14b045bb89a0fb9b99f438c71e8a5ee11edf1ae176dd99718f41db",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e43a4dcb8bde6663e971899f2dd14b0ee6966b7b23473136b1b68e7e309978bb",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "176a1461357537aecfe5d694960c2c106ec216eaf3cbde5a770b965ce2bef26d",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

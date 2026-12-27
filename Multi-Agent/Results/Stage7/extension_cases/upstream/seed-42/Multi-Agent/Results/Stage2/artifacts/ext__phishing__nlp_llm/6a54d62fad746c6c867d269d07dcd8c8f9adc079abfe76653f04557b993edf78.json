@@ -1,0 +1,976 @@
+{
+  "artifact_sha256": "d19813005b95c1889d4ec19d61bf083e6c52ed4b7fa3c4ca7366ab558decf611",
+  "case_id": "ext__phishing__nlp_llm",
+  "constrained_output_schema_hashes": {
+    "post_attack_base_sha256": "7beabbed5ce329bd914f59fd6c18420520a5b0b1e3ae4b4185875262d35f9bca",
+    "post_defense_base_sha256": "4f8190a331990e58770571b75ce3cb4e863eae9067c300e28c4dd8e73621753d",
+    "round1_attack_sha256": "a4c1b87a7975823ee47a7b43ee6a9ff62cbc7f937706b54217270faaa2f530d0",
+    "round1_defense_sha256": "3d963e096b2652b8bec47d53f25d93375f192072e33b70cf6e1c0b852fffa81c",
+    "round1_mediator_base_sha256": "d9552b281f0b3b6585db37c1035bbb9994abc5e71920727e02981bb2c6ac1bda",
+    "round2_attack_base_sha256": "19cb2f028549172425e209dc75222d472ee00b8bcdacc7fa1d39bae07928134d",
+    "round2_defense_base_sha256": "c55208028cd28f9b3f734c5c1d369203527f54086396096209b2cfbfd2401317",
+    "round2_mediator_base_sha256": "d017dc51d9069e0bd8e9c2c93831701cba82ac7ad37d97147d6e7cf7f26a77de"
+  },
+  "created_at": "2026-12-24T23:20:18.422365+00:00",
+  "debate_result": {
+    "attack_post_assessment": {
+      "case_id": "ext__phishing__nlp_llm",
+      "claims": [
+        {
+          "claim_id": "A_T1",
+          "evidence_ids": [
+            "E_02_A3424860CD611AE3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2024 DBIR Retail section reports that in Retail industry breaches, phishing has dropped while pretexting has increased, and the top three attack patterns retained the same ranked order as the prior year."
+        },
+        {
+          "claim_id": "A_T2",
+          "evidence_ids": [
+            "E_04_270A1E7C47ACC4FF"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force reports that phishing remained the leading initial access vector, identified in 41% of incidents, and that malicious ISO and LNK files escalated as the primary tactic to deliver malware through spam."
+        },
+        {
+          "claim_id": "A_P1",
+          "evidence_ids": [
+            "E_33_ADC8BC66D812799F"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_NLP_LLM reports annual publication counts increasing from 14 in 2021 to 87 in 2024, with an OLS slope of 23.4 works per year."
+        },
+        {
+          "claim_id": "A_O1",
+          "evidence_ids": [
+            "E_17_DC1EBD93FC8403C2",
+            "E_15_556E817722D16E74"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NSA/FBI/CISA guidance states that openly accessible LLMs are now being used to generate the text for phishing emails, and NIST AI 100-2 reports that LLMs can produce convincing phishing emails and may make users more susceptible because they lack experience with this technique."
+        },
+        {
+          "claim_id": "A_O2",
+          "evidence_ids": [
+            "E_03_DFDB64BBE916B9FE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant observed a phishing campaign that leveraged a compromised legitimate mail server to exploit the Follina vulnerability and enable APT28 access and collection operations."
+        },
+        {
+          "claim_id": "A_C1",
+          "evidence_ids": [
+            "E_23_756EDEE83C254A93",
+            "E_23_C58E43B4357EDDF0",
+            "E_23_312B9513BCEE9B9D"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG lists phishing-relevant controls including STARTTLS, SPF, DKIM, DMARC set to reject, disabling macros by default, and phishing-resistant MFA as recommended defensive practices."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "Post-debate, no surfaced record provides a direct temporal increase or decrease in THREAT_PHISHING NoI incident count or frequency, and no surfaced record directly grounds the forecast GAP_DIRECTION values using both the threat and PMT state modalities. The DBIR Retail sector pattern and the X-Force vector-prevalence figure are not direct THREAT NoI trajectory evidence. The operational LLM phishing-capability records and the CPG control records are contextual. The Crossref NLP/LLM publication trend is a PMT-side publication-activity record; it is not a role-relevant Attack stance basis component under THREAT_TRAJECTORY or GAP_DIRECTION and does not establish deployment maturity, operational effectiveness, or a Threat NoI direction. Therefore, no decisive Attack-side directional support or challenge exists.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Is there any supplied evidence that directly reports a temporal increase or decrease in THREAT_PHISHING NoI incident count or frequency for the 2025-2027 forecast horizon?",
+        "Is there any supplied evidence that directly grounds the forecast GAP_DIRECTION values or the near-zero gap slope using both the threat and PMT state modalities?",
+        "Does the increasing NLP/LLM publication activity in E_33_ADC8BC66D812799F translate into deployed NLP/LLM phishing-mitigation capability, or does it remain publication activity only under the record's explicit limitations?",
+        "Is there any supplied exploitation-signal evidence of realized NLP/LLM phishing exploitation at scale or of incident-count changes for the forecast horizon?",
+        "How should the internal tension between the supplied historical threat NoI recent_direction of increasing and the forecast threat state direction of decreasing be resolved using only the frozen evidence?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "attack_pre_assessment": {
+      "case_id": "ext__phishing__nlp_llm",
+      "claims": [
+        {
+          "claim_id": "A_T1",
+          "evidence_ids": [
+            "E_02_A3424860CD611AE3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2024 DBIR Retail section reports that in Retail industry breaches, phishing has dropped while pretexting has increased, and the top three attack patterns retained the same ranked order as the prior year."
+        },
+        {
+          "claim_id": "A_T2",
+          "evidence_ids": [
+            "E_04_270A1E7C47ACC4FF"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force reports that phishing remained the leading initial access vector, identified in 41% of incidents, and that malicious ISO and LNK files escalated as the primary tactic to deliver malware through spam."
+        },
+        {
+          "claim_id": "A_P1",
+          "evidence_ids": [
+            "E_33_ADC8BC66D812799F"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_NLP_LLM reports annual publication counts increasing from 14 in 2021 to 87 in 2024, with an OLS slope of 23.4 works per year."
+        },
+        {
+          "claim_id": "A_O1",
+          "evidence_ids": [
+            "E_17_DC1EBD93FC8403C2",
+            "E_15_556E817722D16E74"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "NSA/FBI/CISA guidance states that openly accessible LLMs are now being used to generate the text for phishing emails, and NIST AI 100-2 reports that LLMs can produce convincing phishing emails and may make users more susceptible because they lack experience with this technique."
+        },
+        {
+          "claim_id": "A_O2",
+          "evidence_ids": [
+            "E_03_DFDB64BBE916B9FE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant observed a phishing campaign that leveraged a compromised legitimate mail server to exploit the Follina vulnerability and enable APT28 access and collection operations."
+        },
+        {
+          "claim_id": "A_C1",
+          "evidence_ids": [
+            "E_23_756EDEE83C254A93",
+            "E_23_C58E43B4357EDDF0",
+            "E_23_312B9513BCEE9B9D"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG lists phishing-relevant controls including STARTTLS, SPF, DKIM, DMARC set to reject, disabling macros by default, and phishing-resistant MFA as recommended defensive practices."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "No supplied evidence record explicitly reports a temporal increase or decrease in incident count or frequency (NoI) for THREAT_PHISHING, and no evidence directly grounds the relative movement of threat and PMT state modalities (GAP_DIRECTION). The DBIR Retail statement that phishing dropped describes tactic prevalence within a sector, not a NoI incident-count change. The X-Force 41% figure is a share of incidents, not a NoI count trajectory. The Crossref publication trend (E_33) is tagged to PMT_NLP_LLM and bears on PMT_TRAJECTORY, which cannot determine the Attack stance. Without any valid THREAT_TRAJECTORY or GAP_DIRECTION directional claim, the stance is indeterminate.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "The Stage 0 retrieval summary reports that the exploitation_signal evidence slot is missing, so there is no direct supplied evidence of realized NLP/LLM phishing exploitation at scale or of incident-count changes for the 2025-2027 horizon.",
+        "No supplied evidence explicitly reports a temporal increase or decrease in NoI incident count or frequency for THREAT_PHISHING, leaving the forecasted decreasing NoI direction ungrounded by direct observational data.",
+        "The supplied Stage 0 threat feature for NoI is marked as recently increasing (z=1.58), while the forecast threat state direction is decreasing; no supplied evidence reconciles this internal tension.",
+        "No supplied evidence directly grounds the GAP_DIRECTION forecast values (2025: -2.31, 2026: -1.87, 2027: -2.32) or the near-zero gap slope."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "case_id": "ext__phishing__nlp_llm",
+    "defense_post_assessment": {
+      "case_id": "ext__phishing__nlp_llm",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_ADC8BC66D812799F"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "A cutoff-constrained Crossref PMT publication-trend record for NLP/LLM with security bibliographic records reports annual publication counts of 14 in 2021, 18 in 2022, 33 in 2023, and 87 in 2024, with an OLS slope of 23.4 works/year; this temporal increase is inconsistent with the payload's forecast PMT NoP direction of decreasing, although the record explicitly does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_29_CD092D34A1331D02"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A Crossref metadata record for a paper titled 'Enhancing Literature Review with LLM and NLP Methods. Algorithmic Trading Case.' confirms a static NLP/LLM-related publication, but the supplied content contains only bibliographic metadata and no temporal trend, deployment, or mitigation-effectiveness information."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_15_556E817722D16E74"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST AI 100-2 reports that LLMs can produce convincing phishing emails and disseminate scams, and it lists mitigation approaches such as reinforcement learning from human feedback for indirect prompt injection while stating that such mitigations do not offer full immunity to all attacker techniques."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_17_D03DFA0C28256772",
+            "E_17_DC1EBD93FC8403C2"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NSA/FBI/CISA deepfake guidance states that openly accessible LLMs are now being used to generate text for phishing emails and recommends organizational preparation for synthetic-media phishing, but the supplied excerpts do not provide a deployment or publication trend for NLP/LLM-based defenses."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_04_270A1E7C47ACC4FF"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2023 reports that phishing was the top initial access vector in 41% of incidents remediated in 2022; this is an observed vector-prevalence finding, not a direct observation of phishing incident-count/frequency (NoI) direction."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_02_A3424860CD611AE3"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2024 reports that in the Retail sector phishing dropped while pretexting increased, and that the top sector breach patterns remained System Intrusion, Social Engineering, and Basic Web Application Attacks; this is a sector-specific observed pattern, not a direct overall NoI incident-count observation."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_03_DFDB64BBE916B9FE"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports a phishing campaign leveraging a compromised legitimate mail server and the Follina vulnerability during Russian cyber operations against Ukraine; this is an observed threat tactic and does not provide directional evidence for the NLP/LLM PMT trajectory."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_23_312B9513BCEE9B9D",
+            "E_23_756EDEE83C254A93",
+            "E_23_C58E43B4357EDDF0"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG 2023 recommends phishing-resistant MFA, disabling macros by default, and email authentication controls including SPF, DKIM, and DMARC reject; these controls are general mitigation implementation practices and do not provide NLP/LLM-specific publication, deployment, or effectiveness evidence."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_18_F8485109A91DAE32",
+            "E_25_AC6FF470526EAC0E"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA MDM guidance and NIST SP 800-53 describe phishing-awareness, email hygiene, and literacy-training practices, which are organizational control guidance rather than directional evidence for the PMT NLP/LLM trajectory."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": -1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "C1"
+        ],
+        "decision": "CHALLENGE_DOMINATES",
+        "rationale": "The only decisive Defense-role directional record concerns the PMT NoP modality. E_33 explicitly provides a cutoff-constrained temporal publication-activity trend for PMT_NLP_LLM, with annual counts increasing from 14 in 2021 to 87 in 2024 and an OLS slope of 23.4 works/year. Because the frozen forecast states PMT NoP direction as decreasing, this surfaced NoP trend directly challenges the forecasted PMT trajectory. The remaining records are operational or contextual: LLM phishing-capability guidance, general phishing controls, sector-specific phishing prevalence, and a non-NLP/LLM phishing campaign. They do not supply NLP/LLM-specific deployment, adoption, operational effectiveness, or NoP direction evidence that would support the forecasted PMT decrease. The deliberation did not change the frozen evidence boundary; it only confirmed that the E_33 PMT-NoP challenge remains the controlling Defense-side directional finding.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Does the 2021-2024 increase in NLP/LLM security publication activity translate into deployed NLP/LLM phishing-mitigation capability, or does it remain research and publication activity only?",
+        "Is there any supplied implementation, adoption, or deployment evidence for NLP/LLM-based email or phishing defenses that could support a PMT NoP decrease over 2025-2027?",
+        "What direct phishing incident-count/frequency (NoI) evidence exists to validate the forecast threat state decrease, given that the supplied threat evidence reports vector prevalence and sector-specific patterns rather than NoI direction?",
+        "Can the forecast PMT NoP decline from the supplied historical z-score to the forecast mean be reconciled with the supplied increasing Crossref publication trend?",
+        "Is there exploitation-signal or adversary-adaptation evidence relevant to whether NLP/LLM mitigation would remain effective against LLM-generated phishing?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_pre_assessment": {
+      "case_id": "ext__phishing__nlp_llm",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_ADC8BC66D812799F"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "A cutoff-constrained Crossref PMT publication-trend record for NLP/LLM with security bibliographic records reports annual publication counts of 14 in 2021, 18 in 2022, 33 in 2023, and 87 in 2024, with an OLS slope of 23.4 works/year; this temporal increase is inconsistent with the payload’s forecast PMT NoP direction of decreasing, although the record explicitly does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_29_CD092D34A1331D02"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A Crossref metadata record for a paper titled 'Enhancing Literature Review with LLM and NLP Methods. Algorithmic Trading Case.' confirms a static NLP/LLM-related publication, but the supplied content contains only bibliographic metadata and no temporal trend, deployment, or mitigation-effectiveness information."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_15_556E817722D16E74"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST AI 100-2 reports that LLMs can produce convincing phishing emails and disseminate scams, and it lists mitigation approaches such as reinforcement learning from human feedback for indirect prompt injection while stating that such mitigations do not offer full immunity to all attacker techniques."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_17_D03DFA0C28256772",
+            "E_17_DC1EBD93FC8403C2"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NSA/FBI/CISA deepfake guidance states that openly accessible LLMs are now being used to generate text for phishing emails and recommends organizational preparation for synthetic-media phishing, but the supplied excerpts do not provide a deployment or publication trend for NLP/LLM-based defenses."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_04_270A1E7C47ACC4FF"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2023 reports that phishing was the top initial access vector in 41% of incidents remediated in 2022; this is an observed vector-prevalence finding, not a direct observation of phishing incident-count/frequency (NoI) direction."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_02_A3424860CD611AE3"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2024 reports that in the Retail sector phishing dropped while pretexting increased, and that the top sector breach patterns remained System Intrusion, Social Engineering, and Basic Web Application Attacks; this is a sector-specific observed pattern, not a direct overall NoI incident-count observation."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_03_DFDB64BBE916B9FE"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports a phishing campaign leveraging a compromised legitimate mail server and the Follina vulnerability during Russian cyber operations against Ukraine; this is an observed threat tactic and does not provide directional evidence for the NLP/LLM PMT trajectory."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_23_312B9513BCEE9B9D",
+            "E_23_756EDEE83C254A93",
+            "E_23_C58E43B4357EDDF0"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG 2023 recommends phishing-resistant MFA, disabling macros by default, and email authentication controls including SPF, DKIM, and DMARC reject; these controls are general mitigation implementation practices and do not provide NLP/LLM-specific publication, deployment, or effectiveness evidence."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_18_F8485109A91DAE32",
+            "E_25_AC6FF470526EAC0E"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA MDM guidance and NIST SP 800-53 describe phishing-awareness, email hygiene, and literacy-training practices, which are organizational control guidance rather than directional evidence for the PMT NLP/LLM trajectory."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": -1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "C1"
+        ],
+        "decision": "CHALLENGE_DOMINATES",
+        "rationale": "The only direct directional PMT evidence is the Crossref NLP/LLM publication-activity trend, which increased through 2024 and therefore conflicts with the forecasted decrease in the PMT NoP state. Other supplied evidence is contextual, operational-guidance, or threat-pattern evidence and does not supply NLP/LLM deployment, adoption, or effectiveness evidence that would support the PMT trajectory.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Does the 2021-2024 increase in NLP/LLM security publication activity translate into deployed NLP/LLM phishing-mitigation capability, or does it remain research and publication activity only?",
+        "Is there any supplied implementation, adoption, or deployment evidence for NLP/LLM-based email or phishing defenses that could support a PMT NoP decrease over 2025-2027?",
+        "What direct phishing incident-count/frequency (NoI) evidence exists to validate the forecast threat state decrease, given that the supplied threat evidence reports vector prevalence and sector-specific patterns rather than NoI direction?",
+        "Can the forecast PMT NoP decline from the supplied historical z-score to the forecast mean be reconciled with the supplied increasing Crossref publication trend?",
+        "Is there exploitation-signal or adversary-adaptation evidence relevant to whether NLP/LLM mitigation would remain effective against LLM-generated phishing?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "evidence_conflicts": [],
+    "evidence_gaps": [],
+    "exchanges": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "note": "The cited Crossref publication-trend record supports the stated annual counts and OLS slope, and its source contract permits directional_publication_trend. The 2021–2024 increase is therefore a valid PMT-side challenge to the payload’s forecast PMT NoP decreasing direction, while the record’s own limitations prevent using it to establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This does not by itself establish a decisive THREAT NoI direction for the Attack stance.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_29_CD092D34A1331D02"
+        ],
+        "note": "The cited Crossref record contains only bibliographic metadata for a title explicitly involving LLM and NLP methods. It does not provide temporal trend, deployment, adoption, or mitigation-effectiveness information, so the opponent’s characterization as a static contextual publication record is supported.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_15_556E817722D16E74"
+        ],
+        "note": "The cited NIST AI 100-2 chunk supports that LLMs can produce convincing phishing emails and disseminate scams, and it lists mitigation strategies for indirect prompt injection, including RLHF, while stating that such mitigations do not offer full immunity to all attacker techniques.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_17_D03DFA0C28256772",
+          "E_17_DC1EBD93FC8403C2"
+        ],
+        "note": "The cited NSA/FBI/CISA chunks support that openly accessible LLMs are being used to generate phishing email text and that organizations should prepare for phishing using synthetic/deepfake media. The supplied excerpts do not provide a deployment or publication trend for NLP/LLM-based defenses, so the opponent’s limitation is accurate.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "note": "The cited IBM X-Force chunk supports that phishing was the top initial access vector, identified in 41% of incidents. This is an observed vector-prevalence share, not a direct observation of THREAT_PHISHING NoI incident-count or frequency direction.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_02_A3424860CD611AE3"
+        ],
+        "note": "The cited Verizon DBIR chunk supports that, in the Retail sector, phishing dropped while pretexting increased, and that the top sector breach patterns remained System Intrusion, Social Engineering, and Basic Web Application Attacks. It is a sector-specific observed pattern and does not by itself establish an overall THREAT_PHISHING NoI incident-count direction.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_03_DFDB64BBE916B9FE"
+        ],
+        "note": "The cited Mandiant chunk supports a phishing campaign leveraging a compromised legitimate mail server and the Follina vulnerability in Russian cyber operations against Ukraine. It is an observed threat tactic and does not provide directional evidence for the NLP/LLM PMT trajectory.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_23_312B9513BCEE9B9D",
+          "E_23_756EDEE83C254A93",
+          "E_23_C58E43B4357EDDF0"
+        ],
+        "note": "The cited CISA CPG chunks support recommendations for phishing-resistant MFA, disabling macros by default, and email authentication controls including SPF, DKIM, and DMARC set to reject. These are general mitigation-implementation practices and do not provide NLP/LLM-specific publication, deployment, or effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_18_F8485109A91DAE32",
+          "E_25_AC6FF470526EAC0E"
+        ],
+        "note": "The cited CISA MDM and NIST SP 800-53 chunks support phishing-awareness, email-hygiene, and literacy-training guidance. These are organizational control practices and do not provide directional evidence for the PMT_NLP_LLM publication or deployment trajectory.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "A_T1",
+        "evidence_ids": [
+          "E_02_A3424860CD611AE3"
+        ],
+        "note": "E_02 explicitly supports the claim: it reports that the top three Retail attack patterns remained consistent and in the same ranked order as the prior year, and that pretexting increased while phishing dropped in that sector.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A_T2",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "note": "E_04 explicitly supports the claim: it reports phishing as the leading initial-access vector in 41% of incidents and identifies escalated use of malicious ISO and LNK files as a primary spam-delivery tactic.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A_P1",
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "note": "E_33 explicitly supports the claim as a cutoff-constrained directional publication-activity trend for PMT_NLP_LLM, with annual counts increasing from 14 in 2021 to 87 in 2024 and an OLS slope of 23.4 works per year. This remains publication activity, not deployment maturity or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A_O1",
+        "evidence_ids": [
+          "E_17_DC1EBD93FC8403C2",
+          "E_15_556E817722D16E74"
+        ],
+        "note": "E_17_DC and E_15 explicitly support the stated threat-capability context: openly accessible LLMs are reported to be used for phishing email text, and LLM-produced phishing or scam content is described as potentially more susceptible to users lacking experience with the technique. This remains operational context, not direct NoI or NoP trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A_O2",
+        "evidence_ids": [
+          "E_03_DFDB64BBE916B9FE"
+        ],
+        "note": "E_03 explicitly supports the claim: it describes a phishing campaign leveraging a compromised legitimate mail server to exploit the Follina vulnerability and enable APT28 access and collection operations.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A_C1",
+        "evidence_ids": [
+          "E_23_756EDEE83C254A93",
+          "E_23_C58E43B4357EDDF0",
+          "E_23_312B9513BCEE9B9D"
+        ],
+        "note": "E_23_756, E_23_C58, and E_23_312 explicitly support the listed CPG controls: STARTTLS, SPF, DKIM, DMARC set to reject, disabling macros by default, and phishing-resistant MFA prioritization.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      }
+    ],
+    "final_adjudications": [
+      {
+        "adjudication_id": "ADJ_1_pmt_nop_direction",
+        "attack_claim_ids": [
+          "A_P1"
+        ],
+        "defense_claim_ids": [
+          "C1"
+        ],
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics correctly characterize E_33 as reporting increasing NLP/LLM security publication activity (14 in 2021 → 87 in 2024, OLS slope 23.4 works/year). Both recognize this challenges the forecast PMT NoP 'decreasing' direction. Defense C1 explicitly frames the increase as inconsistent with the forecast; Attack A_P1 in its Round 1 response to C1 concurs it is 'a valid PMT-side challenge to the payload's forecast PMT NoP decreasing direction.' Attack's additional note that the record does not establish deployment maturity, operational effectiveness, or a decisive THREAT NoI direction is accurate and addresses a different axis; it does not negate the PMT NoP publication-count challenge. The surfaced evidence does not support the forecast PMT NoP decreasing direction.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_2_threat_noi_direction",
+        "attack_claim_ids": [
+          "A_T1",
+          "A_T2"
+        ],
+        "defense_claim_ids": [
+          "C5",
+          "C6"
+        ],
+        "evidence_ids": [
+          "E_02_A3424860CD611AE3",
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics correctly note that E_02 (DBIR Retail) reports a sector-specific tactic-prevalence shift (phishing dropped, pretexting increased in Retail) and E_04 (X-Force) reports phishing as the leading initial-access vector in 41% of incidents remediated in 2022. Neither record provides a direct temporal increase or decrease in THREAT_PHISHING NoI incident count or frequency. The forecast THREAT NoI 'decreasing' direction (from a historical z=1.58 with recent_direction 'increasing') is therefore ungrounded by direct directional observation in the surfaced evidence. Both sides agree on this limitation.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_3_operational_llm_context",
+        "attack_claim_ids": [
+          "A_O1",
+          "A_O2"
+        ],
+        "defense_claim_ids": [
+          "C3",
+          "C4",
+          "C7"
+        ],
+        "evidence_ids": [
+          "E_17_DC1EBD93FC8403C2",
+          "E_15_556E817722D16E74",
+          "E_17_D03DFA0C28256772",
+          "E_03_DFDB64BBE916B9FE"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics correctly characterize the operational-context records. E_17_DC (NSA/FBI/CISA) confirms openly accessible LLMs are now being used to generate phishing email text; E_17_D03D adds that phishing using deepfakes will be an even harder challenge and organizations should prepare; E_15 (NIST AI 100-2) reports LLMs can produce convincing phishing emails and disseminate scams, lists RLHF among mitigations, and states such mitigations do not offer full immunity. E_03 (Mandiant) describes a specific phishing campaign leveraging a compromised mail server and Follina vulnerability in Russian operations against Ukraine. None of these records provides directional PMT trajectory or THREAT NoI evidence. Both sides agree on the contextual, non-directional character of these records.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_4_mitigation_controls",
+        "attack_claim_ids": [
+          "A_C1"
+        ],
+        "defense_claim_ids": [
+          "C8",
+          "C9"
+        ],
+        "evidence_ids": [
+          "E_23_756EDEE83C254A93",
+          "E_23_C58E43B4357EDDF0",
+          "E_23_312B9513BCEE9B9D",
+          "E_18_F8485109A91DAE32",
+          "E_25_AC6FF470526EAC0E"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics correctly identify the CISA CPG records (E_23_756, E_23_C58, E_23_312) as recommending STARTTLS, SPF, DKIM, DMARC set to reject, disabling macros by default, and phishing-resistant MFA as general email-security and access-control practices. C9's reference to E_18 (CISA MDM) and E_25 (NIST SP 800-53) as phishing-awareness, email-hygiene, and literacy-training guidance is also accurate. None of these records provides NLP/LLM-specific publication, deployment, adoption, or operational-effectiveness evidence relevant to the PMT trajectory. Both sides agree on the general, non-PMT-specific character of these controls.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_5_static_metadata",
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C2"
+        ],
+        "evidence_ids": [
+          "E_29_CD092D34A1331D02"
+        ],
+        "outcome": "ACCEPT_DEFENSE",
+        "rationale": "C2 correctly identifies E_29 as a static Crossref bibliographic metadata record for a paper titled 'Enhancing Literature Review with LLM and NLP Methods. Algorithmic Trading Case.' The record's content is limited to DOI, venue, and title; its allowed claim types (doi_verification, publisher_metadata, publication_metadata) and prohibited claim types (deployment_maturity, operational_effectiveness) confirm it provides no temporal trend, deployment, or mitigation-effectiveness information. No Attack claim addresses this record, so it remains a one-sided Defense characterization that is accurately supported.",
+        "required_revision": null
+      }
+    ],
+    "resolved_claims": [],
+    "rounds": [
+      {
+        "attack_turn": {
+          "case_id": "ext__phishing__nlp_llm",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_ADC8BC66D812799F"
+              ],
+              "note": "The cited Crossref publication-trend record supports the stated annual counts and OLS slope, and its source contract permits directional_publication_trend. The 2021–2024 increase is therefore a valid PMT-side challenge to the payload’s forecast PMT NoP decreasing direction, while the record’s own limitations prevent using it to establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This does not by itself establish a decisive THREAT NoI direction for the Attack stance.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_29_CD092D34A1331D02"
+              ],
+              "note": "The cited Crossref record contains only bibliographic metadata for a title explicitly involving LLM and NLP methods. It does not provide temporal trend, deployment, adoption, or mitigation-effectiveness information, so the opponent’s characterization as a static contextual publication record is supported.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_15_556E817722D16E74"
+              ],
+              "note": "The cited NIST AI 100-2 chunk supports that LLMs can produce convincing phishing emails and disseminate scams, and it lists mitigation strategies for indirect prompt injection, including RLHF, while stating that such mitigations do not offer full immunity to all attacker techniques.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_17_D03DFA0C28256772",
+                "E_17_DC1EBD93FC8403C2"
+              ],
+              "note": "The cited NSA/FBI/CISA chunks support that openly accessible LLMs are being used to generate phishing email text and that organizations should prepare for phishing using synthetic/deepfake media. The supplied excerpts do not provide a deployment or publication trend for NLP/LLM-based defenses, so the opponent’s limitation is accurate.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_04_270A1E7C47ACC4FF"
+              ],
+              "note": "The cited IBM X-Force chunk supports that phishing was the top initial access vector, identified in 41% of incidents. This is an observed vector-prevalence share, not a direct observation of THREAT_PHISHING NoI incident-count or frequency direction.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_02_A3424860CD611AE3"
+              ],
+              "note": "The cited Verizon DBIR chunk supports that, in the Retail sector, phishing dropped while pretexting increased, and that the top sector breach patterns remained System Intrusion, Social Engineering, and Basic Web Application Attacks. It is a sector-specific observed pattern and does not by itself establish an overall THREAT_PHISHING NoI incident-count direction.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_03_DFDB64BBE916B9FE"
+              ],
+              "note": "The cited Mandiant chunk supports a phishing campaign leveraging a compromised legitimate mail server and the Follina vulnerability in Russian cyber operations against Ukraine. It is an observed threat tactic and does not provide directional evidence for the NLP/LLM PMT trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_23_312B9513BCEE9B9D",
+                "E_23_756EDEE83C254A93",
+                "E_23_C58E43B4357EDDF0"
+              ],
+              "note": "The cited CISA CPG chunks support recommendations for phishing-resistant MFA, disabling macros by default, and email authentication controls including SPF, DKIM, and DMARC set to reject. These are general mitigation-implementation practices and do not provide NLP/LLM-specific publication, deployment, or effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_18_F8485109A91DAE32",
+                "E_25_AC6FF470526EAC0E"
+              ],
+              "note": "The cited CISA MDM and NIST SP 800-53 chunks support phishing-awareness, email-hygiene, and literacy-training guidance. These are organizational control practices and do not provide directional evidence for the PMT_NLP_LLM publication or deployment trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "ext__phishing__nlp_llm",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_02_A3424860CD611AE3"
+              ],
+              "note": "E_02 explicitly supports the claim: it reports that the top three Retail attack patterns remained consistent and in the same ranked order as the prior year, and that pretexting increased while phishing dropped in that sector.",
+              "response_type": "AGREE",
+              "target_claim_id": "A_T1"
+            },
+            {
+              "evidence_ids": [
+                "E_04_270A1E7C47ACC4FF"
+              ],
+              "note": "E_04 explicitly supports the claim: it reports phishing as the leading initial-access vector in 41% of incidents and identifies escalated use of malicious ISO and LNK files as a primary spam-delivery tactic.",
+              "response_type": "AGREE",
+              "target_claim_id": "A_T2"
+            },
+            {
+              "evidence_ids": [
+                "E_33_ADC8BC66D812799F"
+              ],
+              "note": "E_33 explicitly supports the claim as a cutoff-constrained directional publication-activity trend for PMT_NLP_LLM, with annual counts increasing from 14 in 2021 to 87 in 2024 and an OLS slope of 23.4 works per year. This remains publication activity, not deployment maturity or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "A_P1"
+            },
+            {
+              "evidence_ids": [
+                "E_17_DC1EBD93FC8403C2",
+                "E_15_556E817722D16E74"
+              ],
+              "note": "E_17_DC and E_15 explicitly support the stated threat-capability context: openly accessible LLMs are reported to be used for phishing email text, and LLM-produced phishing or scam content is described as potentially more susceptible to users lacking experience with the technique. This remains operational context, not direct NoI or NoP trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "A_O1"
+            },
+            {
+              "evidence_ids": [
+                "E_03_DFDB64BBE916B9FE"
+              ],
+              "note": "E_03 explicitly supports the claim: it describes a phishing campaign leveraging a compromised legitimate mail server to exploit the Follina vulnerability and enable APT28 access and collection operations.",
+              "response_type": "AGREE",
+              "target_claim_id": "A_O2"
+            },
+            {
+              "evidence_ids": [
+                "E_23_756EDEE83C254A93",
+                "E_23_C58E43B4357EDDF0",
+                "E_23_312B9513BCEE9B9D"
+              ],
+              "note": "E_23_756, E_23_C58, and E_23_312 explicitly support the listed CPG controls: STARTTLS, SPF, DKIM, DMARC set to reject, disabling macros by default, and phishing-resistant MFA prioritization.",
+              "response_type": "AGREE",
+              "target_claim_id": "A_C1"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_1_pmt_nop_direction",
+              "attack_claim_ids": [
+                "A_P1"
+              ],
+              "defense_claim_ids": [
+                "C1"
+              ],
+              "evidence_ids": [
+                "E_33_ADC8BC66D812799F"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics correctly characterize E_33 as reporting increasing NLP/LLM security publication activity (14 in 2021 → 87 in 2024, OLS slope 23.4 works/year). Both recognize this challenges the forecast PMT NoP 'decreasing' direction. Defense C1 explicitly frames the increase as inconsistent with the forecast; Attack A_P1 in its Round 1 response to C1 concurs it is 'a valid PMT-side challenge to the payload's forecast PMT NoP decreasing direction.' Attack's additional note that the record does not establish deployment maturity, operational effectiveness, or a decisive THREAT NoI direction is accurate and addresses a different axis; it does not negate the PMT NoP publication-count challenge. The surfaced evidence does not support the forecast PMT NoP decreasing direction.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_2_threat_noi_direction",
+              "attack_claim_ids": [
+                "A_T1",
+                "A_T2"
+              ],
+              "defense_claim_ids": [
+                "C5",
+                "C6"
+              ],
+              "evidence_ids": [
+                "E_02_A3424860CD611AE3",
+                "E_04_270A1E7C47ACC4FF"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics correctly note that E_02 (DBIR Retail) reports a sector-specific tactic-prevalence shift (phishing dropped, pretexting increased in Retail) and E_04 (X-Force) reports phishing as the leading initial-access vector in 41% of incidents remediated in 2022. Neither record provides a direct temporal increase or decrease in THREAT_PHISHING NoI incident count or frequency. The forecast THREAT NoI 'decreasing' direction (from a historical z=1.58 with recent_direction 'increasing') is therefore ungrounded by direct directional observation in the surfaced evidence. Both sides agree on this limitation.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_3_operational_llm_context",
+              "attack_claim_ids": [
+                "A_O1",
+                "A_O2"
+              ],
+              "defense_claim_ids": [
+                "C3",
+                "C4",
+                "C7"
+              ],
+              "evidence_ids": [
+                "E_17_DC1EBD93FC8403C2",
+                "E_15_556E817722D16E74",
+                "E_17_D03DFA0C28256772",
+                "E_03_DFDB64BBE916B9FE"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics correctly characterize the operational-context records. E_17_DC (NSA/FBI/CISA) confirms openly accessible LLMs are now being used to generate phishing email text; E_17_D03D adds that phishing using deepfakes will be an even harder challenge and organizations should prepare; E_15 (NIST AI 100-2) reports LLMs can produce convincing phishing emails and disseminate scams, lists RLHF among mitigations, and states such mitigations do not offer full immunity. E_03 (Mandiant) describes a specific phishing campaign leveraging a compromised mail server and Follina vulnerability in Russian operations against Ukraine. None of these records provides directional PMT trajectory or THREAT NoI evidence. Both sides agree on the contextual, non-directional character of these records.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_4_mitigation_controls",
+              "attack_claim_ids": [
+                "A_C1"
+              ],
+              "defense_claim_ids": [
+                "C8",
+                "C9"
+              ],
+              "evidence_ids": [
+                "E_23_756EDEE83C254A93",
+                "E_23_C58E43B4357EDDF0",
+                "E_23_312B9513BCEE9B9D",
+                "E_18_F8485109A91DAE32",
+                "E_25_AC6FF470526EAC0E"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics correctly identify the CISA CPG records (E_23_756, E_23_C58, E_23_312) as recommending STARTTLS, SPF, DKIM, DMARC set to reject, disabling macros by default, and phishing-resistant MFA as general email-security and access-control practices. C9's reference to E_18 (CISA MDM) and E_25 (NIST SP 800-53) as phishing-awareness, email-hygiene, and literacy-training guidance is also accurate. None of these records provides NLP/LLM-specific publication, deployment, adoption, or operational-effectiveness evidence relevant to the PMT trajectory. Both sides agree on the general, non-PMT-specific character of these controls.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_5_static_metadata",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C2"
+              ],
+              "evidence_ids": [
+                "E_29_CD092D34A1331D02"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "C2 correctly identifies E_29 as a static Crossref bibliographic metadata record for a paper titled 'Enhancing Literature Review with LLM and NLP Methods. Algorithmic Trading Case.' The record's content is limited to DOI, venue, and title; its allowed claim types (doi_verification, publisher_metadata, publication_metadata) and prohibited claim types (deployment_maturity, operational_effectiveness) confirm it provides no temporal trend, deployment, or mitigation-effectiveness information. No Attack claim addresses this record, so it remains a one-sided Defense characterization that is accurately supported.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "ext__phishing__nlp_llm",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [],
+          "overall_rationale": "Both critics reached full factual agreement in Round 1 on every claim addressed. Attack responded AGREE to all nine Defense claims; Defense responded AGREE to all six Attack claims. No substantive factual dispute remains. The differing Stage 1 stances (Attack 0 / NO_DIRECTIONAL_EVIDENCE vs. Defense −1 / CHALLENGE_DOMINATES) reflect complementary aspects of the same evidence boundary rather than a genuine interpretive conflict: Attack highlights the absence of direct THREAT NoI directional evidence, while Defense highlights the valid PMT NoP publication-trend challenge. Both observations are supported by the surfaced records and do not contradict each other. The remaining evidence gaps (no direct THREAT NoI count/frequency direction, no GAP_DIRECTION grounding, no PMT deployment/adoption evidence, missing exploitation_signal slot) are structural absences in the frozen evidence set that cannot be resolved by re-examining the same records. A further debate round would not materially clarify any unresolved point.",
+          "round_action": "STOP",
+          "round_index": 1
+        },
+        "round_index": 1
+      }
+    ],
+    "stance_changes": {
+      "attack_feasibility": 0,
+      "defense_robustness": 0
+    },
+    "unresolved_claims": []
+  },
+  "execution_order_version": "parallel-attack-defense-mediator-parallel-post-v2",
+  "followup_rule_version": "mediator-adjudication-routes-round2-v1",
+  "forecast_data_sha256": "2ad94715078bee6ccb1bd569d63cc85e68329a7a60165dfe42beb16071d891b2",
+  "input_fingerprint": "6a54d62fad746c6c867d269d07dcd8c8f9adc079abfe76653f04557b993edf78",
+  "max_rounds": 2,
+  "output_schema_hashes": {
+    "critic_debate_turn_sha256": "cfeff667e1e2404b1a65de1d5b854c2436a3ae52f6f67010474638a813f12760",
+    "mediator_summary_sha256": "ccc54c2be82dfc86a61d35c60a4fed7acc93854fa8339520828a291e07b4d550",
+    "stage2_result_sha256": "67173d52fa6bde8dd367e131809d34a218d209e2e778771ec0c05981260b9a80"
+  },
+  "prompt_hashes": {
+    "debate_appendix_sha256": "bed650d112e9246cb612f05735d8f1bcd3b1e0cac81452dfefaa18841063347f",
+    "debate_user_prompt_sha256": "0f71384c4d2663f44231aac78961d15ec66aee761fa0f15f6bba7e49a05aa168",
+    "mediator_system_prompt_sha256": "9a8540efcc67868e45e2288c8293853f4714c47fcc2e9da729f21366b2c4f7b2",
+    "mediator_user_prompt_sha256": "a79719c372de805daa710f4be29681f4115cf4e9edf4bf927f2ee4d7b4ec91cd",
+    "post_appendix_sha256": "dbafcf3212623902892def956e19af67053f33fd2f258bcb348d91df777a0a7b",
+    "post_user_prompt_sha256": "64b2a02b322884c7dd8700bfa6aa5d5725f9ae06459207eb221d9dcc757d7673",
+    "stage2_attack_role_context_sha256": "728c94692c122e34eba32fad0dfa9f8a63a52c667d412b3ce44d05542f8c94e1",
+    "stage2_defense_role_context_sha256": "7a4501539002af93df15a454fbba90082cc0e234febf3306db4dde8c464b4a3b"
+  },
+  "prompt_visibility_rule_version": "mediator-round2-post-surfaced-evidence-view-v2",
+  "round2_evidence_rule_version": "round2-surfaced-evidence-only-v1",
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 42,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage2-artifact-v9",
+  "semantic_validation_version": "stage2-semantic-validation-v9",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "0d02f527d1d3bb6297443c08e956b8d0da00df20d2e7932c4706cbe01644917d",
+  "stage1_artifact_sha256": "090a35d506edbdb1720c1a68160abd4805ec9ebef6271f5e384e6489180aeabb",
+  "stage1_input_fingerprint": "3768ede1c71144bc2a89aa8784fe7583984b469955bfb54491c0a67a1fb12aef",
+  "stage2_output_sha256": "d4f4f35f3462462d4650b8a8585b353df3dc5e23f4f95a4180b0fbeda47013d5"
+}

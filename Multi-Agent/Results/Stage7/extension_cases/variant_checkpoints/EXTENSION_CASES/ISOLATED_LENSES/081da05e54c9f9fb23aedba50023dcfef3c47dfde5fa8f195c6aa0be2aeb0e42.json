@@ -1,0 +1,147 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AX03S_81AB07D03AC3A56E"
+        ],
+        "scope": "GENERAL",
+        "statement": "A curated action finding reports a zero-trust network model that uses ATT&CK data and a Markov chain to predict how an advanced persistent threat proceeds and how its risk spreads between entities, with an access decision module that allows or denies requests according to that risk; the record states that the paper presents a method and reports no experiment that measures detection or prevented attacks.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C2",
+        "evidence_ids": [
+          "AX03C_3FDF95FDBFA32C5B"
+        ],
+        "scope": "GENERAL",
+        "statement": "A curated action finding reports that adversaries obtain and abuse credentials of existing accounts to bypass access controls, maintain persistent access, and use remote services such as VPNs, with procedure examples including APT28 and APT29; acting with valid credentials and without malware is harder to detect, so access control that relies only on valid credentials may be insufficient, and the catalog describes cases but gives no failure rate.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C3",
+        "evidence_ids": [
+          "DE_DE12_6509E7A6D8467E38",
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        "scope": "GENERAL",
+        "statement": "Decision guidance for zero-trust architecture describes candidate-solution factors, pilot programs, and initial deployment and monitoring for zero-trust access deployment, while zero-trust maturity guidance states that the path to zero trust is incremental, may take years, and may require a change in cybersecurity philosophy and culture.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C4",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments, where some safeguards depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific feasibility conclusion requires evidence of the exact architecture, deployment maturity, and integration points for the access-control method; without it, the assessment remains GENERAL.",
+      "If the action is implemented as the reported zero-trust risk-based access decision model, feasibility evidence must show that the model's inputs and access decisions can be operated in the frozen environment; the supplied record only reports a method without experiments.",
+      "If access control relies on valid credentials, threat-mitigation feasibility evidence must address the supplied valid-account abuse limitation; otherwise the limitation remains unresolved for APT fit."
+    ],
+    "constraints": [
+      "The enablement record is a proposed method and reports no experiment measuring detection or prevented attacks, so it cannot by itself establish operational effectiveness against APT.",
+      "The limitation record provides no failure rate, so the valid-account abuse challenge cannot be quantified as a probability or measured impact for a specific access-control implementation.",
+      "Zero-trust access deployment guidance indicates candidate-solution selection, pilot deployment, and initial deployment/monitoring are implementation constraints, but it does not prove that any particular solution is feasible in the frozen environment.",
+      "Zero-trust maturity guidance indicates implementation can be incremental over years and may require changes in cybersecurity philosophy and culture, which constrains near-term full operationalization.",
+      "The frozen CIS IG2 profile indicates that some safeguards may depend on enterprise-grade technology and specialized expertise, but the supplied records do not map that profile to a specific access-control architecture or implementation path."
+    ],
+    "decision_object_id": "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__kr__cis_ig2__8574701035b01a27",
+    "evidence_gaps": [
+      "No supplied record provides measured APT-detection, prevention, failure-rate, or operational-effectiveness data for ACCESS CONTROL.",
+      "No supplied record specifies the exact identity, directory, network, application, or zero-trust architecture in the frozen deployment.",
+      "No supplied record demonstrates integration of the data sources and policy components described in the supplied zero-trust guidance into the frozen environment.",
+      "No supplied record provides scalability, maintainability, or operational-workload evidence for the frozen CIS IG2 reference profile.",
+      "No jurisdiction-specific technical evidence is supplied in this masked equivalence class."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied records contain both a grounded technical-enablement signal and a grounded technical-limitation signal for the frozen ACCESS CONTROL action against Advanced persistent threat. The enablement record supports the general technical feasibility of a risk-based access-decision approach but does not provide measured effectiveness. The limitation record challenges the threat-mitigation fit of credential-reliant access controls but does not quantify failure or prove infeasibility. Because both directions are present, action-specific, and empirically limited, the general technical feasibility balance is mixed. Deployment-specific feasibility is not established because the frozen context lacks exact architecture, integration, identity infrastructure, and measured operational evidence.",
+    "stance": 0
+  },
+  "assessment_sha256": "3baef3a20dee430726c95747c3e5674c3abec26217fe828d7457b6ff816b4d13",
+  "checkpoint_sha256": "42f0c51f5a8082ffb538476851b75b975b112fe143e8ea663e2be0d77e2db93b",
+  "created_at": "2026-12-25T15:15:13.002419+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__advanced_persistent_threat__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX03C_3FDF95FDBFA32C5B",
+        "AX03S_81AB07D03AC3A56E",
+        "DE_DE12_6509E7A6D8467E38",
+        "DE_DE17_429D17A4E11A72C3"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "081da05e54c9f9fb23aedba50023dcfef3c47dfde5fa8f195c6aa0be2aeb0e42",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__kr__cis_ig2__8574701035b01a27",
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__eu__cis_ig2__569cd6a706f662eb",
+      "contextual__decision__ext__advanced_persistent_threat__access_control__pmt_access_control__ec59db768569e6eb__us__cis_ig2__e7603680353644b9"
+    ],
+    "payload_sha256": "b31324cf2e402b900b6f4f016e86f75f576b16b43a8ac9133ecf912727c3fea6",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "76aeb9b64f0df64d0b7b0273113f5a1c674cff4a55596ff8aad704d0be6030ab",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "82a2086309a1f326ded09bd590e8bed5683736811f04c38ce33b1c6fe0b4078e",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "4578e568fdb8ba3280ce526c6e16870a450d469f2f5cf8cb02b07eba37b68ce0",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

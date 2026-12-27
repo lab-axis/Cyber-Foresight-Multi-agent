@@ -1,0 +1,240 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FA_SUPPORT_1",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B",
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "Cited implementation guidance identifies adoption benefits for cryptographic communications: Raw Public Keys can reduce the size of the public key structure and simplify processing, and IPSec transport mode is described as having less overhead than tunnel mode because it does not add an additional header.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_CHALLENGE_1",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG guidance reports adoption burdens: encryption is used when technically feasible, organizations should identify and update outdated or weak encryption, should consider post-quantum implications, and in OT contexts encryption is used when feasible while minimizing latency and availability impacts.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Financial and adoption feasibility is conditional on maintaining sufficiently strong and up-to-date encryption, managing OT latency and availability impacts, and aligning encryption use with data sensitivity and technical feasibility."
+      ],
+      "constraints": [
+        "Raw Public Keys remove assurance that a public key belongs to a particular entity unless an out-of-band binding is used.",
+        "IPSec encryption should be governed by data sensitivity; integrity-only options exist when data is not sensitive.",
+        "Encryption deployment must account for technical feasibility, algorithm strength, and post-quantum planning."
+      ],
+      "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+      "evidence_gaps": [
+        "No supplied evidence reports numeric budget, price, ROI, TCO, staffing count, or procurement ceiling for cryptographic adoption."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "The lens is neutral because grounded adoption benefits and grounded adoption burdens coexist, while the supplied evidence contains no numeric financial adoption metrics.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "IR_SUPPORT_1",
+          "evidence_ids": [
+            "E_31_A0893427DD4F5B04",
+            "DE_DE08_031120C53EF050F3",
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "DEPLOYMENT_SPECIFIC",
+          "statement": "For the EU-scoped CIS IG2 reference enterprise, EU primary-law records establish regulatory applicability of encryption-related personal-data security measures, and cited NIST key-management and CISA CPG guidance provide governance enablement for cryptographic deployment.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_CHALLENGE_1",
+          "evidence_ids": [
+            "DE_DE09_6719137897848A9E",
+            "E_31_A0893427DD4F5B04"
+          ],
+          "scope": "DEPLOYMENT_SPECIFIC",
+          "statement": "EU-scoped deployment also faces a compliance constraint for cryptographic algorithm selection because NIST transition guidance disallows or deprecates certain encryption algorithms, while EU primary-law records establish the regulatory applicability context for encryption-related security measures.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional adoption is conditional on aligning cryptographic algorithm choice with transition restrictions, maintaining key-management accountability, and integrating encryption into risk-based organizational security governance."
+      ],
+      "constraints": [
+        "Encryption must be implemented as part of an appropriate, risk-based level of security.",
+        "Algorithm selection is constrained by disallowed or deprecated algorithm statuses under the cited NIST transition guidance.",
+        "Cryptographic key access should be traceable and controlled through key-management governance."
+      ],
+      "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+      "evidence_gaps": [
+        "No supplied evidence reports the frozen enterprise's actual compliance posture, supervisory exposure, or organization-specific institutional adoption capacity beyond the cited legal and guidance records."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "The lens supports feasibility conditionally because EU primary-law evidence places encryption within the applicable regulatory context, and cited key-management and CPG guidance provide governance enablement. The grounded compliance constraint is conditional and does not negate the supporting governance context.",
+      "stance": 1
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TF_SUPPORT_1",
+          "evidence_ids": [
+            "AX05S_B8EB9C0776B8247E"
+          ],
+          "scope": "GENERAL",
+          "statement": "Cryptography can technically enable constrained IoT firmware-integrity protection: digital signatures protect firmware and metadata, sequence numbers address replayed versions, and the tested configurations stayed within 32 kB RAM and 128 kB flash.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF_CHALLENGE_1",
+          "evidence_ids": [
+            "AX05C_A1B0C8B2EB6E4413"
+          ],
+          "scope": "GENERAL",
+          "statement": "The same constrained-IoT work reports material technical limitations: the basic prototype used half the flash budget, signature verification could take several seconds, the design offered no mitigation when the only trust anchor was compromised, did not protect against physical tampering, and only one of three standards-based prototypes mitigated resource exhaustion.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Technical adoption is conditional on constrained-resource fit, trust-anchor protection, physical-tamper and resource-exhaustion mitigation, and deployed validation."
+      ],
+      "constraints": [
+        "Threat coverage comes from design analysis and working implementations, not from attacks on deployed devices.",
+        "Deployment feasibility remains conditional on protecting trust anchors, addressing physical tampering, mitigating resource exhaustion, and validating deployed performance."
+      ],
+      "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+      "evidence_gaps": [
+        "No supplied evidence reports realized deployment maturity or operational effectiveness of cryptography in the frozen CIS IG2 enterprise IoT context."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "The lens is neutral because the same constrained-IoT evidence grounds both a technical enablement claim and a technical limitation claim, and no supplied evidence establishes realized deployment maturity or operational effectiveness in the frozen CIS IG2 enterprise context.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "a33595ee6c4422e4415d1c75a08d6888153f5e49a3790a1ce464599af1b16223",
+  "checkpoint_sha256": "91a31d147354636346d75f46f738cca244039793325431b8d4b1605725d8b65b",
+  "created_at": "2026-12-25T18:53:41.252699+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__iot_device_attack__cryptography",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX05C_A1B0C8B2EB6E4413",
+          "AX05S_B8EB9C0776B8247E",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_BOUND",
+        "EU",
+        [
+          "DE_DE08_031120C53EF050F3",
+          "DE_DE09_6719137897848A9E",
+          "E_23_534489D29C38B327",
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        [
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "508af49da979ad6da588d22af6b22304ad352761e6332b067441203c0bc62dc0",
+    "jurisdiction_neutral": false,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9"
+    ],
+    "payload_sha256": "c69946655dff6b57f0550ebe6768397bd805bf8ed2da493f69e1fd51d4403f4e",
+    "repeat_index": 43,
+    "response_schema_sha256": "17b5f523f26b135ab4f2ee7057224f5747bbbb49512f8346cc7fb93bafd4f0f3",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "c6025bd8e02ab298a24bd11f5fa176ce14c23d164072b4acb6debbc93ae06505",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "7a0003d98ba4fc1326aa739d129552da90b9c508f9d192fca27312f6e4be0cb4",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

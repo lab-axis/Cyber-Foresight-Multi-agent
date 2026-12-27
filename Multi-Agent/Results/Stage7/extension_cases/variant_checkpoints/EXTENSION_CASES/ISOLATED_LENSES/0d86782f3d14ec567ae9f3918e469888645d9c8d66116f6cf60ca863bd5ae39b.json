@@ -1,0 +1,160 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "FA_SUPPORT_GENERAL_01",
+        "evidence_ids": [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "General adoption is supported by documented efficiency or resource-saving pathways for cryptographic deployment: TLS Raw Public Keys can reduce the size of the public key structure and simplify processing, and IPSec transport mode has less overhead because it does not add an additional per-packet tunnel header.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CHALLENGE_GENERAL_01",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "General adoption is challenged by documented encryption implementation and maintenance burdens: SSL/TLS should be properly configured and up to date when technically feasible, organizations should plan to identify and update outdated or weak encryption and consider post-quantum implications, and OT encryption is used when feasible to minimize latency and availability impact.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CONTEXT_GENERAL_01",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen CIS IG2 reference-enterprise profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments, possible sensitive information processing, possible regulatory burdens, and safeguards that may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "FA_CONTEXT_GENERAL_02",
+        "evidence_ids": [
+          "AX05S_B8EB9C0776B8247E",
+          "AX05C_A1B0C8B2EB6E4413"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied constrained-IoT firmware-update records report that prototype digital-signature configurations stayed within 32 kB of RAM and 128 kB of flash; a basic prototype using the HACL library took half of the flash budget, signature verification can take several seconds, and the design does not protect against physical tampering, does not mitigate a compromised sole trust anchor, and only one of three standards-based prototypes mitigates resource exhaustion.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "FA_CONTEXT_GENERAL_03",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276"
+        ],
+        "scope": "GENERAL",
+        "statement": "Decision-guidance material describes TLS/SSL as providing application-level confidentiality, integrity, and authentication through encryption, with optional replay protection through MAC and client/server or mutual authentication structures.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "To make a DEPLOYMENT_SPECIFIC financial feasibility judgment, supply the reference enterprise's budget, staffing, contracts, procurement ceiling, and exact device/infrastructure architecture.",
+      "To resolve the mixed GENERAL direction, quantify the resource or financial cost of the encryption configuration, update, weak-crypto remediation, and post-quantum planning burden and the resource benefit from the TLS and IPSec efficiency pathways.",
+      "If jurisdiction-specific obligations materially affect financial feasibility, supply exact jurisdiction-specific evidence; otherwise keep the assessment GENERAL and jurisdiction-neutral.",
+      "If constrained-IoT resource consumption is to be treated as directional evidence for this lens, it must be included as an action-specific decision-evidence record eligible under the Financial/Adoption directional grounding contract."
+    ],
+    "constraints": [
+      "Directional support under this lens is limited to the adoption_benefit records that document efficiency or resource-saving implementation pathways, not to exact financial savings, ROI, budget fit, or payback.",
+      "Directional challenge under this lens is limited to the adoption_burden record that documents configuration, update, feasibility, post-quantum, latency, and availability constraints, not to quantified cost, staffing shortage, or procurement infeasibility.",
+      "The CIS IG2 context profile supplies reference-enterprise context but does not by itself establish exact cost, staffing, budget, implementation burden, regulatory applicability, or legal obligation.",
+      "The constrained-IoT resource records are contextually relevant but are not directionally eligible under the supplied Financial/Adoption grounding contract, so they are not used to assign a directional stance.",
+      "No exact budget, price, ROI, TCO, payback period, staffing count, vendor, product version, procurement ceiling, or exact implementation timeline is asserted from the supplied records.",
+      "Jurisdiction-specific financial, legal, or regulatory constraints are not assessed because the scenario jurisdiction is masked and no jurisdiction-specific evidence is supplied for this lens."
+    ],
+    "decision_object_id": "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+    "evidence_gaps": [
+      "No numeric budget, price, ROI, TCO, payback period, staffing count, contract terms, or procurement ceiling is supplied for the frozen deployment scenario.",
+      "No deployment-specific IoT device architecture, firmware resource budget, vendor/product version, procurement pathway, or maintenance-window data is supplied for the actual action deployment.",
+      "No exact implementation timeline, procurement timing, or migration timeline is supplied.",
+      "No jurisdiction-specific regulatory, financial, or legal obligation evidence is supplied in this masked equivalence class.",
+      "No realized deployment maturity or operational effectiveness measurement for cryptography in IoT devices over the 2025-2027 forecast horizon is supplied.",
+      "No quantified comparison is supplied between the resource burden of configuring and maintaining encryption and the resource benefit of reduced key-structure size or reduced protocol overhead."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "financial_adoption",
+    "rationale": "The supplied directional evidence for the Financial/Adoption lens produces a mixed GENERAL picture. The directionally eligible adoption_benefit records document technical efficiency or resource-saving pathways: TLS Raw Public Keys can reduce public-key structure size and simplify processing, and IPSec transport mode has less overhead by avoiding an additional per-packet tunnel header. The directionally eligible adoption_burden record documents real adoption constraints and burdens: encryption must be properly configured and up to date when technically feasible, organizations must plan to identify and update outdated or weak encryption and consider post-quantum implications, and OT encryption is used when feasible to limit latency and availability impact. Deployment-maturity records may qualify the judgment but cannot by themselves carry direction. Additional supplied constrained-IoT records report resource costs and limitations, but they are not listed in the Financial/Adoption directional grounding contract and are therefore treated as neutral context rather than directional grounding. Because exact budget, ROI, TCO, payback, staffing, procurement, vendor/product, and implementation-timing data are absent, and because the grounded benefit and burden are both general and partially offsetting, the GENERAL financial/adoption feasibility direction is mixed rather than clearly supported or materially challenged. Deployment-specific feasibility cannot be concluded without the missing financial, staffing, contract, and architecture context.",
+    "stance": 0
+  },
+  "assessment_sha256": "d70735ffa5ac15689ced31c371d89780c92ba7b4709829a734e1eb0e0ce15fa5",
+  "checkpoint_sha256": "788f9957b55612be3cd17ff5e16a5a8a1c0a88dfe6d0c4fe7f88874a74c01e85",
+  "created_at": "2026-12-25T17:36:19.865705+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__iot_device_attack__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_A086B3193CD6440B",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "0d86782f3d14ec567ae9f3918e469888645d9c8d66116f6cf60ca863bd5ae39b",
+    "lens_type": "financial_adoption",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__kr__cis_ig2__78007ac3d27b85b8",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__eu__cis_ig2__c71085d41ac10bd9",
+      "contextual__decision__ext__iot_device_attack__cryptography__pmt_cryptography__ff8656123b8d9ff6__us__cis_ig2__60a95faf7978840a"
+    ],
+    "payload_sha256": "19bbaa4d07d09a5e902caf87b6aa3c289a2f5ef61a3b910f75a37c0b8d7d2f67",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "e15c6dc98f089759cbf29fe6522cb12681d065e5209687e2f69704e14a1de2a7",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "c6025bd8e02ab298a24bd11f5fa176ce14c23d164072b4acb6debbc93ae06505",
+    "system_prompt_sha256": "f5ba9ad8c08248569237e79cb28a0aec0e7c1b9321fa56a266f27f6957f4f9db",
+    "user_prompt_sha256": "e1c6c5cf94b487a65936a1127d5c6bcc793a54bdbf0796fdb3ec9285d066452c",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

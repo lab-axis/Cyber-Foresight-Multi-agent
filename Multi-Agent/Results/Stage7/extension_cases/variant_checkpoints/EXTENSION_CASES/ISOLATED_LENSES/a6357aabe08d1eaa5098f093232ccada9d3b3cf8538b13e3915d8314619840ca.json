@@ -1,0 +1,148 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "FA_CLM_SUPPORT_001",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009",
+          "DE_DE10_A086B3193CD6440B"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied decision-guidance records provide adoption-relevant implementation pathways for PMT_CRYPTOGRAPHY: the DHS control-systems encryption primer describes IPSec transport mode as having less overhead than tunnel mode and recommends ISAKMP key negotiation, identity proofing with Kerberos/AD or digital certificates, two-factor authentication for remote access, and sensitivity-governed use of encryption; the NIST TLS guidance specifies concrete TLS client-authentication mechanisms, including certificate-based client authentication, X.509 path validation, a trust anchor store, and a configurable fatal handshake-failure alert, and describes raw public keys as reducing public-key structure size and simplifying processing while requiring out-of-band binding to preserve entity assurance.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CLM_CHALLENGE_001",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The CISA CPG record documents adoption burdens for cryptographic controls: it recommends properly configured and up-to-date SSL/TLS when technically feasible, states that organizations should plan to identify any use of outdated or weak encryption, update these to sufficiently strong algorithms, and consider managing implications of post-quantum cryptography, and for OT says encryption is used when feasible to minimize impact to latency and availability, usually for OT communications connecting with remote/external assets.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CLM_CONTEXT_001",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied TLS/SSL primer describes TLS as the Internet Engineering Task Force's standard for the SSL protocol, designed to ensure that implementations of SSL met the standards necessary for securing business transactions over the Internet, and states that it provides application-level confidentiality, integrity, and authentication by means of encryption through algorithm negotiation, key exchange, and communication.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "FA_CLM_CONTEXT_002",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen standardized reference-enterprise profile states that CIS IG2 describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, and that IG2 safeguards address increased operational complexity, with some safeguards depending on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC financial/adoption conclusion requires supplied deployment-specific evidence of budget, staffing, procurement, current cryptographic posture, and integration scope.",
+      "To move to stance +1, evidence must show that the supported implementation pathways and relative overhead reduction produce net resource savings or acceptable cost under the deployment.",
+      "To move to stance -1, evidence must show that the adoption burdens, including configuration, update, post-quantum planning, or expertise requirements, materially exceed available resources or block adoption.",
+      "A jurisdiction-specific financial feasibility direction requires exact supplied jurisdiction-specific financial evidence in the grounding contract."
+    ],
+    "constraints": [
+      "The frozen deployment context states that no numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed, so exact affordability or payback claims are unsupported.",
+      "The grounded support evidence documents implementation pathways and a relative-overhead option, not net financial savings or a quantified resource benefit under the frozen deployment.",
+      "The grounded challenge evidence documents ongoing configuration, update, and post-quantum planning burdens, not a quantified resource shortage, budget exceedance, or staffing deficit.",
+      "The standardized reference-enterprise profile is a frozen evaluation condition and cannot by itself establish cost, implementation burden, or legal obligation for PMT_CRYPTOGRAPHY.",
+      "Jurisdiction is masked for this equivalence class, and no jurisdiction-specific financial evidence is supplied, so no region-driven financial feasibility direction is inferred."
+    ],
+    "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+    "evidence_gaps": [
+      "Missing deployment-specific budget, procurement ceiling, price, ROI, TCO, payback period, and staffing count for PMT_CRYPTOGRAPHY.",
+      "Missing current cryptographic/PKI maturity, key-management capability, trust anchor availability, integration scope, contracts, and vendor/product or product-version details.",
+      "Missing direct evidence quantifying cost savings, resource savings, or avoided-threat-cost benefit of CRYPTOGRAPHY against THREAT_TROJAN in this scenario.",
+      "Missing evidence that the CPG encryption update and post-quantum planning burden is material to the frozen CIS IG2 reference enterprise's resources.",
+      "Missing jurisdiction-specific financial or regulatory obligations because the region is masked and no lens-specific jurisdictional evidence is supplied."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "financial_adoption",
+    "rationale": "The supplied records contain grounded support and grounded challenge for the financial/adoption feasibility of PMT_CRYPTOGRAPHY. SUPPORTS_FEASIBILITY is grounded in adoption-benefit decision-guidance records describing standardized cryptographic implementation pathways and a relative-overhead implementation option. CHALLENGES_FEASIBILITY is grounded in an adoption-burden record documenting ongoing configuration, algorithm-update, and post-quantum planning obligations, as well as technical-feasibility constraints for OT use. The balance is mixed because neither direction is accompanied by exact budget, staffing, procurement, ROI, TCO, payback, or materiality evidence under the frozen CIS IG2 reference scenario. Missing deployment-specific financial detail blocks a deployment-specific direction but does not erase the surviving mixed general direction.",
+    "stance": 0
+  },
+  "assessment_sha256": "623ddfe7f065b53ccc4548c632f9f80b12e8669e53dce14ea18532567c8581be",
+  "checkpoint_sha256": "c3e6be03e2b3ba7bd8ab055c532fc1b723dc45aa3e63825be0c2a777684aa0df",
+  "created_at": "2026-12-25T16:57:02.377739+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__trojan__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_A086B3193CD6440B",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "a6357aabe08d1eaa5098f093232ccada9d3b3cf8538b13e3915d8314619840ca",
+    "lens_type": "financial_adoption",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__eu__cis_ig2__ab716bc15fb5f725",
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__us__cis_ig2__b27c39502aa12b4a"
+    ],
+    "payload_sha256": "8faf1659c19b26059dc19a83073d65c25f459ccf6215e322b091ebe25730c86c",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "b75b105b5f2e19413607834a8ed8763df2db837b594619b89ea7c931288a4ff8",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e43a4dcb8bde6663e971899f2dd14b0ee6966b7b23473136b1b68e7e309978bb",
+    "system_prompt_sha256": "f5ba9ad8c08248569237e79cb28a0aec0e7c1b9321fa56a266f27f6957f4f9db",
+    "user_prompt_sha256": "204f3f1127b78d94dc65bf0b2d557047ccf444c145b77fc1ce2d118fb32cc9eb",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

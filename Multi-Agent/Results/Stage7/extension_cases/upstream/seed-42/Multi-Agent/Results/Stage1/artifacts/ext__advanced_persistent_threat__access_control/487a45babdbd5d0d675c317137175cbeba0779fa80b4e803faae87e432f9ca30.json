@@ -1,0 +1,244 @@
+{
+  "artifact_sha256": "015cca864802b558f797ccd7fcf726a0e0db1740f61053099b6046ab2069eeb9",
+  "assessments": {
+    "attack_feasibility": {
+      "case_id": "ext__advanced_persistent_threat__access_control",
+      "claims": [
+        {
+          "claim_id": "C_01",
+          "evidence_ids": [
+            "E_03_DA19AAAEE8329B83"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that organizations faced intrusions by four named APT groups and that Mandiant tracked more than 3,500 threat groups, including 900+ newly tracked threat groups in the reporting period."
+        },
+        {
+          "claim_id": "C_02",
+          "evidence_ids": [
+            "E_04_63262EFBC56ABD56"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that financially motivated actors adopted APT-style attacks in 2014 and states that 80% of attacks use Active Directory to perform lateral movement and privilege escalations."
+        },
+        {
+          "claim_id": "C_03",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA advisory ICSA-24-263-05 states that successful exploitation of the referenced Kastle Systems access-control firmware vulnerabilities could allow an attacker to access sensitive information, but reports no known public exploitation specifically targeting those vulnerabilities at the time of the advisory."
+        },
+        {
+          "claim_id": "C_04",
+          "evidence_ids": [
+            "E_12_F6120325C44B5EA9",
+            "E_12_10EE4B16BE7ED85F",
+            "E_12_865C54723BF76A02"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "MITRE ATT&CK records M1015, M1025, and M1039 describe access-control and privilege-integrity controls, including Active Directory configuration, privileged process integrity, and environment-variable permission restrictions."
+        },
+        {
+          "claim_id": "C_05",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A cutoff-constrained Crossref publication trend for ACCESS CONTROL reports annual counts of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works/year and a first-to-last delta of -8."
+        },
+        {
+          "claim_id": "C_06",
+          "evidence_ids": [
+            "E_02_7CB3CF2F07E5E3C9"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2024 reports that in privilege misuse breaches, collusion dropped to less than 1% of breaches and fraudulent transaction activity returned to 3% this year after a prior-year spike to almost 15%."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence does not establish a direct directional APT NoI trajectory for 2025-2027. It confirms ongoing APT relevance, access-control mechanisms, and some access-control vulnerability exposure, but it lacks a direct observed incident-count/frequency trend for APT and a missing exploitation_signal slot. The Crossref PMT publication trend is relevant to the PMT side but is not a THREAT_TRAJECTORY or GAP_DIRECTION claim and therefore does not supply directional evidence for the Attack stance.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Whether the forecasted decreasing APT NoI direction is plausible given the supplied historical input showing recent NoI direction as increasing.",
+        "Whether the absence of known public exploitation in ICSA-24-263-05 indicates a broader lack of near-term APT exploitation of access-control systems, or whether it is limited to the specific named vulnerabilities.",
+        "How to reconcile the negative Crossref access-control publication trend with the forecast PMT NoP increasing direction for the Access Control PMT."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_robustness": {
+      "case_id": "ext__advanced_persistent_threat__access_control",
+      "claims": [
+        {
+          "claim_id": "D_01",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The independent Crossref cutoff-constrained publication trend for PMT_ACCESS_CONTROL, described as an external validation axis for the NoP model input, reports annual title-matched access-control works of 167 in 2021, 155 in 2022, 155 in 2023, and 159 in 2024, with an OLS slope of -2.4 works/year and a first-to-last delta of -8, indicating a roughly stable to slightly declining publication-activity trajectory rather than a clear increase."
+        },
+        {
+          "claim_id": "D_02",
+          "evidence_ids": [
+            "E_33_0C38B2B7A8BC89C4"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The same Crossref trend records a 2023-to-2024 increase from 155 to 159 title-matched access-control works, a short-term rise that coexists with the reported negative OLS slope and first-to-last delta."
+        },
+        {
+          "claim_id": "D_03",
+          "evidence_ids": [
+            "E_04_63262EFBC56ABD56"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force reports that the default deployment configuration of Active Directory provided a known technical landscape for attackers to plan against, and that a 2021 industry report states 80% of attacks use Active Directory to perform lateral movement and privilege escalations."
+        },
+        {
+          "claim_id": "D_04",
+          "evidence_ids": [
+            "E_03_DA19AAAEE8329B83"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that organizations faced intrusions by four named APT groups, including government-sponsored groups from China and Russia, within a tracked population of more than 3500 threat groups."
+        },
+        {
+          "claim_id": "D_05",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "EU NIS2 states that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies."
+        },
+        {
+          "claim_id": "D_06",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA's advisory for Kastle Systems Access Control System Firmware recommends performing proper impact analysis and risk assessment prior to deploying defensive measures and references CISA's ICS cybersecurity recommended practices."
+        },
+        {
+          "claim_id": "D_07",
+          "evidence_ids": [
+            "E_29_4ED97777A686537A",
+            "E_29_951AF8A7281A822E",
+            "E_29_A8790308F8A745BD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Static Crossref metadata records for 2012 and 2017 show access-control design and access-control panel/network publications, establishing publication-metadata existence without a directional trajectory."
+        },
+        {
+          "claim_id": "D_08",
+          "evidence_ids": [
+            "E_20_7FC83A095DEEBF69"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-161 Rev.1 includes AC-24 Access Control Decisions in a supplied control-mapping chunk."
+        },
+        {
+          "claim_id": "D_09",
+          "evidence_ids": [
+            "E_20_4D81D3799E4826F0",
+            "E_23_42E9198B388BAA83"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-161 Rev.1 and CISA Cybersecurity Performance Goals both use operational-technology definitions or examples that include physical access control mechanisms."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": -1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "D_01"
+        ],
+        "decision": "CHALLENGE_DOMINATES",
+        "rationale": "The only supplied evidence that directly bears on the forecast PMT NoP trajectory is the independent Crossref publication trend for ACCESS CONTROL, which reports a roughly stable to slightly declining 2021-to-2024 trend with a negative OLS slope. That is the strongest ex-ante directional evidence and materially challenges the forecast's increasing PMT NoP direction. The 2023-to-2024 short-term increase is noted but does not outweigh the reported overall negative slope.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "How directly does the independent Crossref title-bibliographic ACCESS CONTROL publication trend correspond to the Scopus-derived NoP model input for PMT_ACCESS_CONTROL, and does the 2023-to-2024 increase offset the negative 2021-to-2024 OLS slope for a 2025-2027 increasing NoP forecast?",
+        "What deployment, implementation, or exploitation evidence exists for access-control mitigation over the 2025-2027 horizon, given the missing exploitation_signal slot and that supplied standards and guidance records do not demonstrate realized deployment growth?",
+        "How should the PMT state's forecast mean z of 0.559 be reconciled with the latest historical NoP z of 1.365 while the stated PMT direction is increasing?",
+        "Does the CISA Kastle Systems access-control firmware advisory bear on the broad access-control PMT trajectory, or is its relevance limited to that specific product and firmware context?",
+        "What direct evidence exists for the threat NoI direction, since supplied APT evidence reports threat-group counts and intrusion patterns rather than incident count/frequency, limiting independent assessment of the threat-minus-PMT gap direction?"
+      ],
+      "unsupported_specificity_detected": false
+    }
+  },
+  "case_id": "ext__advanced_persistent_threat__access_control",
+  "constrained_output_schema_sha256": {
+    "attack_feasibility": "85dee4e5936dbdc77119947c5bd762b3da95b42e9a347da774a7eb521f8679b1",
+    "defense_robustness": "3eb186172ff79bbe9e0f4e5b33b53cb859a8afe5ce99a6a9ecdf0e1a4fb133b8"
+  },
+  "created_at": "2026-12-24T22:17:43.118466+00:00",
+  "forecast_data_sha256": "1b93fc8718084182d08efe2eba3caedd20704d69feb9e841f825240b2198ad73",
+  "input_fingerprint": "487a45babdbd5d0d675c317137175cbeba0779fa80b4e803faae87e432f9ca30",
+  "output_schema_sha256": "178543c2e5a6753427c6effb6c69990e298f93c3f0a1aa11722d0f6380408ab9",
+  "prompt_hashes": {
+    "attack_feasibility_system_prompt_sha256": "49ec516d07355d1939571df13a9809c3da768d37bb2a09e00b3250dbea8371ae",
+    "defense_robustness_system_prompt_sha256": "aa9daa39d565b348267acbc5e87919d2949842f681597d5cb50e82629c80805f",
+    "stage1_user_prompt_sha256": "9a3058bf0340fe8b3346e7410195f297d60731817473b481bbd8e7a5640d1b55"
+  },
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 42,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage1-artifact-v4",
+  "semantic_validation_version": "stage1-semantic-validation-v4",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "bff5635fbe9df3377172d509a40db1e3280c42babd8d722430840fe07664b110",
+  "stage1_output_sha256": "2c06634715d78b0439b03d82cf547d5fe87222549ff18e3b05b6c8c777dd7f7f"
+}

@@ -1,0 +1,146 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_GEN_SUPPORT_001",
+        "evidence_ids": [
+          "AX09S_81E03E6EC9A789BE"
+        ],
+        "scope": "GENERAL",
+        "statement": "Multifactor authentication, an access-control capability relevant to account hijacking, was associated in an observational Azure AD account study with an estimated 99.22 percent lower risk of compromise overall and a 98.56 percent lower risk for accounts with leaked credentials.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_CHALLENGE_001",
+        "evidence_ids": [
+          "AX09C_2F8ED4CC0F64FEE7"
+        ],
+        "scope": "GENERAL",
+        "statement": "MITM phishing toolkits can relay two-factor codes and save the session cookie after login, enabling account use even when multifactor authentication succeeded; the study identified 1,220 such sites but did not measure account-takeover frequency.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_CONTEXT_001",
+        "evidence_ids": [
+          "DE_DE12_6509E7A6D8467E38",
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        "scope": "GENERAL",
+        "statement": "Access-control and zero-trust deployment guidance indicates that candidate solution fit, pilot-based deployment, and incremental maturity changes may be required, and that the path can take years with additional initial costs, but it does not provide a scenario-specific implementation schedule or cost.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_GEN_LIMITATION_QUALIFIER_001",
+        "evidence_ids": [
+          "AX09C_2F8ED4CC0F64FEE7"
+        ],
+        "scope": "GENERAL",
+        "statement": "The MITM-phishing limitation is qualified by the cited mitigation option, U2F keys, and by the absence of a measured account-takeover frequency for the bypass technique.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific feasibility conclusion requires the missing local architecture, integration, and deployment-maturity information identified in evidence_gaps.",
+      "Stronger support for feasibility would require evidence that access-control deployment combines MFA with mitigations against MITM phishing, such as U2F keys, and against session-cookie reuse.",
+      "Implementation feasibility within the 2025-2027 horizon should remain conditional on assessing the incremental deployment path and local integration dependencies, without assuming exact schedules or costs."
+    ],
+    "constraints": [
+      "The supporting MFA effectiveness evidence is observational and based on non-randomly assigned accounts, so it should not be read as a causal guarantee or as an exact measure of local control effectiveness.",
+      "MFA alone may be insufficient where MITM phishing can relay second-factor codes and reuse session state; technical feasibility therefore depends on avoiding single-factor or MFA-only assumptions where such bypasses are relevant.",
+      "Deployment maturity evidence indicates that access-control or zero-trust adoption may be incremental, solution-dependent, and initially costly, but no exact timeline, budget, or product-specific implementation burden is supplied.",
+      "The frozen deployment context lacks exact local architecture, product/version, identity-provider, application, and integration details, so deployment-specific technical compatibility cannot be concluded."
+    ],
+    "decision_object_id": "contextual__decision__ext__account_hijacking__access_control__pmt_access_control__c05a740a4ca39b0a__kr__cis_ig2__f3d5a797305e8d09",
+    "evidence_gaps": [
+      "Exact local identity, authentication, session-management, application, and network architecture needed to judge deployment-specific compatibility.",
+      "Local product/version, vendor, or configuration details needed to assess integration feasibility without introducing external assumptions.",
+      "Direct operational or deployment evidence that access-control mitigations for account hijacking are being implemented, maintained, or scaled in the frozen CIS IG2 reference environment.",
+      "Measured frequency or operational impact of MITM-phishing-based account takeover in the relevant environment.",
+      "Local evidence on MFA coverage, U2F-key or equivalent phishing-resistant factor availability, and access-granting or revoking process maturity."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The general technical feasibility of ACCESS CONTROL for Account Hijacking is supported on balance. The strongest action-specific enablement evidence is an observational study showing that multifactor authentication was associated with very large estimated reductions in account-compromise risk, which is directly relevant to account hijacking. The strongest action-specific limitation is that transparent MITM phishing toolkits can relay two-factor codes and preserve session state, allowing account use even when MFA succeeds; however, that record does not measure how often account takeover occurs and names U2F keys as a mitigation. Deployment-maturity guidance describes access-control/zero-trust deployment as incremental and solution-dependent, but it does not by itself create a directional feasibility conclusion. Because exact local architecture, product/version, integration, and deployment maturity details are absent, the assessment remains GENERAL and PARTIAL rather than deployment-specific.",
+    "stance": 1
+  },
+  "assessment_sha256": "c8fd4c52b444ebc77adb0037db086d59faceec931d07bc09a3543b24fd5fc4a5",
+  "checkpoint_sha256": "616d5dce3fbaa317614aaff2f3d6b8496b48314aae0ec44a35a3dbd4d3fe67a9",
+  "created_at": "2026-12-25T16:13:25.306114+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__account_hijacking__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AX09C_2F8ED4CC0F64FEE7",
+        "AX09S_81E03E6EC9A789BE",
+        "DE_DE12_6509E7A6D8467E38",
+        "DE_DE17_429D17A4E11A72C3"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "db59ba3e7e1db779b8e261d01982b8f1b5e837e946b58d7557e62abf75ee6393",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__ext__account_hijacking__access_control__pmt_access_control__c05a740a4ca39b0a__kr__cis_ig2__f3d5a797305e8d09",
+      "contextual__decision__ext__account_hijacking__access_control__pmt_access_control__c05a740a4ca39b0a__eu__cis_ig2__c65cf66a519188d2",
+      "contextual__decision__ext__account_hijacking__access_control__pmt_access_control__c05a740a4ca39b0a__us__cis_ig2__2f51c65d21cdcfad"
+    ],
+    "payload_sha256": "a4d38ae52c102fbcf6fabd1baf799b7fd28388c9ebca7a75fdb961e5f058bcae",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "aedcfe92e2af36280d2dce38a7adfc28d14a2dca68e802c7b7fc75a63bef684b",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "8530839097afed583970fb79026ec022962784f6e5406d8c6b4d60c35d053005",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "b4959b771845d3c96fffdacc2b130000d133f038e2bcbbbb7715353610e9b672",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

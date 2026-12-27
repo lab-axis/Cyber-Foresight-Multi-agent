@@ -1,0 +1,294 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FA_SUPPORT_001",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B"
+          ],
+          "scope": "GENERAL",
+          "statement": "TLS guidance describes an adoption benefit from strong cryptographic client authentication: where strong authentication is required, servers may request client certificates, and a PIV authentication certificate with associated private key is described as a suitable option for strong authentication.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_SUPPORT_002",
+          "evidence_ids": [
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "Control systems encryption guidance describes an adoption benefit from encryption of sensitive data in transit: if data is sensitive, encryption should also be used, and examples of sensitive data include usernames, passwords, and personal employee information.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_CHALLENGE_001",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG imposes an adoption burden for encryption: properly configured and up-to-date SSL/TLS should be used when technically feasible, organizations should identify and update outdated or weak encryption to sufficiently strong algorithms, and they should consider managing implications of post-quantum cryptography.",
+          "status": "CHALLENGES_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA_CHALLENGE_002",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B"
+          ],
+          "scope": "GENERAL",
+          "statement": "TLS client authentication adoption is burdened by implementation requirements: servers must implement X.509 path validation and a trust anchor store, validate revocation status using OCSP or similar mechanisms, and client keys must be capable of providing at least 112 bits of security.",
+          "status": "NEUTRAL_CONTEXT"
+        }
+      ],
+      "conditional_requirements": [
+        "If TLS client authentication is adopted, path validation, trust anchor storage, revocation checking, and minimum key strength must be supported.",
+        "If network encryption is adopted, configuration practices, key negotiation, and sensitivity-based encryption decisions must be maintained.",
+        "If broader encryption is adopted, ongoing updates from weak or outdated cryptography and post-quantum planning must be resourced."
+      ],
+      "constraints": [
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed or supplied.",
+        "Financial adoption feasibility remains conditional because the deployment context is an experimental frozen scenario rather than an observed organization.",
+        "Adoption benefits are qualitative and guidance-based, not measured against a target enterprise budget or workload."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "evidence_gaps": [
+        "No supplied evidence quantifies the financial cost, revenue protection, or adoption burden of CRYPTOGRAPHY for the frozen enterprise.",
+        "No supplied evidence demonstrates prior adoption success or failure in a comparable CIS IG2 enterprise."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "The supplied contract-eligible evidence contains adoption benefits from cryptographic authentication and encryption of sensitive data, but also an adoption burden from configuring, maintaining, updating, and planning post-quantum cryptographic migration. No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is supplied, so the financial adoption stance remains mixed and conditional.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "IR_SUPPORT_001",
+          "evidence_ids": [
+            "DE_DE08_031120C53EF050F3"
+          ],
+          "scope": "GENERAL",
+          "statement": "Institutional governance for cryptography is enabled by key-management accountability and traceability: NIST guidance identifies authorized entities for key generation, access, destruction, or use; requires access-control mechanisms; and states that accountability/traceability can help prevent key compromises and reduce the impact of compromises when detected.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_SUPPORT_002",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG describes strong and agile encryption as a recommended institutional action, including use of properly configured and up-to-date SSL/TLS when technically feasible, planning to identify outdated or weak encryption, updating it to sufficiently strong algorithms, and considering post-quantum implications.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR_CHALLENGE_001",
+          "evidence_ids": [
+            "DE_DE09_6719137897848A9E"
+          ],
+          "scope": "GENERAL",
+          "statement": "NIST algorithm transition guidance imposes a compliance constraint on cryptographic choice: two-key TDEA encryption is disallowed, three-key TDEA encryption is deprecated through 2023 and disallowed after 2023, SKIPJACK encryption is disallowed, and AES-128, AES-192, and AES-256 are acceptable.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Cryptographic adoption must be accompanied by key-management accountability and traceability.",
+        "Cryptographic adoption must account for algorithm deprecation, disallowance, and transition constraints.",
+        "Regional applicability remains conditional until jurisdiction-specific regulatory evidence is supplied."
+      ],
+      "constraints": [
+        "The jurisdiction is masked and no supplied lens-specific regional evidence is present, so regulatory applicability cannot be treated as established.",
+        "Key-management governance requires identification of authorized entities, access-control mechanisms, and traceability of key access.",
+        "Algorithm deprecation and disallowance statuses constrain which cryptographic algorithms may be selected."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "evidence_gaps": [
+        "No supplied evidence establishes jurisdiction-specific legal or regulatory applicability for the masked region.",
+        "No supplied evidence links the NIST or CISA guidance directly to binding obligations for the specific frozen enterprise."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "The supplied contract-eligible evidence contains governance enablement for key management and encryption, but also a compliance constraint from cryptographic algorithm transition guidance. Because the jurisdiction is masked and no supplied evidence establishes regulatory applicability for the specific deployment, institutional-regional direction remains GENERAL and mixed rather than deployment-specific or one-sided.",
+      "stance": 0
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TF_SUPPORT_001",
+          "evidence_ids": [
+            "AX02S_EAA0347A6B36D0CA"
+          ],
+          "scope": "GENERAL",
+          "statement": "Cryptography can technically enable authentication and integrity in a transaction-like flow: the SecurePay design decrypts transaction details and a one-time code in a phone trusted execution environment, signs the code after user acceptance, formally verifies authentication and integrity, and allows stopping transfers altered by a banking trojan on a PC.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF_SUPPORT_002",
+          "evidence_ids": [
+            "DE_DE18_EAA59A9B7CEAD276"
+          ],
+          "scope": "GENERAL",
+          "statement": "Protocol-level cryptographic deployment guidance describes workable technical mechanisms for confidentiality, integrity, and authentication: TLS/SSL performs algorithm negotiation, key exchange, and communication, and can provide authentication, integrity, confidentiality, and optional MAC-based replay protection.",
+          "status": "NEUTRAL_CONTEXT"
+        },
+        {
+          "claim_id": "TF_SUPPORT_003",
+          "evidence_ids": [
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "IPSec guidance describes transport and tunnel mode operation and recommended configuration practices, including ISAKMP key negotiation, identity proofing, and encryption for sensitive data, which indicates that cryptographic network protection has a described technical deployment path.",
+          "status": "NEUTRAL_CONTEXT"
+        },
+        {
+          "claim_id": "TF_CHALLENGE_001",
+          "evidence_ids": [
+            "AX02C_0938077CF9975F80"
+          ],
+          "scope": "GENERAL",
+          "statement": "Reliance on cryptographic code signatures is technically limited: an analysis found that 59.9 percent of 22,413 files classed as trojans were signed, malware operators used stolen certificates or posed as legitimate companies, certificate authorities failed to validate requests properly, and a valid signature alone does not show that software is harmless.",
+          "status": "CHALLENGES_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF_CHALLENGE_002",
+          "evidence_ids": [
+            "AX02S_EAA0347A6B36D0CA"
+          ],
+          "scope": "GENERAL",
+          "statement": "The SecurePay technical enablement is bounded: the authors did not test live trojan samples, and protection depends on the user checking the displayed transaction details.",
+          "status": "NEUTRAL_CONTEXT"
+        }
+      ],
+      "conditional_requirements": [
+        "If code signing is used as a trust signal, certificate provenance and validation weakness must be accounted for.",
+        "If an authentication/integrity mechanism is adopted, user verification steps and untested live-threat assumptions must be preserved.",
+        "If network cryptography is adopted, protocol-specific configuration and key management requirements must be satisfied."
+      ],
+      "constraints": [
+        "The SecurePay mechanism requires user verification of transaction details before signing.",
+        "IPSec deployment is conditioned on recommended configuration, ISAKMP key negotiation, identity proofing, and avoidance of manual SA configuration in production.",
+        "TLS/SSL deployment is conditioned on algorithm negotiation, key exchange, certificate validation, and appropriate MAC or replay protection where used."
+      ],
+      "decision_object_id": "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "evidence_gaps": [
+        "No supplied evidence quantifies the effectiveness of CRYPTOGRAPHY against live trojan samples in the target enterprise context.",
+        "No supplied evidence establishes deployment-specific technical architecture, integration constraints, or operational performance for the frozen CIS IG2 reference enterprise."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "The supplied contract-eligible evidence contains both a technical enablement signal and a technical limitation signal. The enablement is bounded by user verification and by the absence of live trojan sample testing, while the limitation shows that signed trojan files can exist and that a valid signature alone is not sufficient to establish safety. Neither signal is deployment-specific enough to support a one-sided technical feasibility stance.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "12db35d90b0ccd87d9b2c4caabc13b4a582c8482e06b8ae81148da4ae49d9f03",
+  "checkpoint_sha256": "1ce92fb3f5f8ce065214613c44190d6b2980df2a0078c40a7b5aee840b722b5d",
+  "created_at": "2026-12-25T18:24:53.237169+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__trojan__cryptography",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX02C_0938077CF9975F80",
+          "AX02S_EAA0347A6B36D0CA",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE08_031120C53EF050F3",
+          "DE_DE09_6719137897848A9E",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "6a891b9bca9ff50262debb98e69919fbfca97c4d956cc2cec01f6b4683a8c91b",
+    "jurisdiction_neutral": true,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__kr__cis_ig2__3e3e5ca2803877fc",
+      "contextual__decision__ext__trojan__cryptography__pmt_cryptography__feeeda5033f15d3a__us__cis_ig2__b27c39502aa12b4a"
+    ],
+    "payload_sha256": "05e5ee46db5437d8dc4896ab67249dd14f5ee4aabba143f7dfa238f043ecf0ec",
+    "repeat_index": 43,
+    "response_schema_sha256": "662df6c60a2af592ab571f8fe87f248b7f6171e2c857ea190fc60e66415a2350",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "e43a4dcb8bde6663e971899f2dd14b0ee6966b7b23473136b1b68e7e309978bb",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "700d6a9a07209a5ab3f24b0c92ba6173664f773ddcab340c1c3531dd37dbbefa",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}

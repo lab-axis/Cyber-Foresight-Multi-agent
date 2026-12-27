@@ -1,0 +1,254 @@
+{
+  "assessment": {
+    "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__eu__cis_ig2__ddb38cbaeb7679e0",
+    "financial_adoption": {
+      "claims": [
+        {
+          "claim_id": "FA-S1",
+          "evidence_ids": [
+            "DE_DE10_A086B3193CD6440B"
+          ],
+          "scope": "GENERAL",
+          "statement": "NIST TLS implementation guidance describes certificate-based client authentication as a way to cryptographically authenticate clients, with path validation and revocation-status validation requirements, supporting adoption of cryptographic authentication controls.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA-S2",
+          "evidence_ids": [
+            "DE_DE18_CDC975345637E009"
+          ],
+          "scope": "GENERAL",
+          "statement": "DHS control-systems encryption guidance recommends ISAKMP for IPSec key negotiation, identity proofing using digital certificates or Kerberos/AD, and says encryption should also be used when data is sensitive, providing adoption-relevant deployment practice.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "FA-C1",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG recommends strong and agile encryption but frames OT encryption use as used when feasible to minimize impact to latency and availability, and requires planning to identify and update outdated or weak encryption while considering post-quantum implications, creating adoption burden.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Financial/adoption feasibility should condition deployment on operational feasibility in latency- or availability-sensitive contexts. Grounded in E_23_534489D29C38B327.",
+        "Adoption of cryptographic authentication should include certificate validation and revocation-status handling where strong authentication is required. Grounded in DE_DE10_A086B3193CD6440B."
+      ],
+      "constraints": [
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is supplied, so financial feasibility is evaluated only through qualitative adoption benefits and burdens.",
+        "The supplied guidance treats encryption as technically feasible rather than universally applicable; OT use is explicitly framed around minimizing latency and availability impact. Evidence: E_23_534489D29C38B327."
+      ],
+      "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__eu__cis_ig2__ddb38cbaeb7679e0",
+      "evidence_gaps": [
+        "No numeric financial evidence is supplied in the evaluation_evidence records for this decision object."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "financial_adoption",
+      "rationale": "The financial/adoption lens has grounded adoption benefits from TLS and IPSec implementation guidance, but also a grounded adoption burden from CISA CPG guidance that conditions encryption use on technical feasibility and OT latency/availability impact. No numeric financial evidence is supplied, so the lens remains qualitative and mixed, yielding stance 0.",
+      "stance": 0
+    },
+    "institutional_regional": {
+      "claims": [
+        {
+          "claim_id": "IR-S1",
+          "evidence_ids": [
+            "DE_DE08_031120C53EF050F3"
+          ],
+          "scope": "GENERAL",
+          "statement": "NIST key-management guidance requires traceability for access to plaintext cryptographic keys and states that access to ciphertext keys and key shares should also be traceable, providing governance enablement for cryptographic control operations.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR-S2",
+          "evidence_ids": [
+            "E_23_534489D29C38B327"
+          ],
+          "scope": "GENERAL",
+          "statement": "CISA CPG recommends strong and agile encryption, including properly configured and up-to-date SSL/TLS to protect data in transit when technically feasible, which supports institutional adoption of cryptographic controls.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "IR-C1",
+          "evidence_ids": [
+            "DE_DE09_6719137897848A9E"
+          ],
+          "scope": "GENERAL",
+          "statement": "NIST SP 800-131A Rev. 2 transition guidance constrains cryptographic algorithm selection by disallowing two-key TDEA encryption, deprecating three-key TDEA encryption through 2023, disallowing three-key TDEA encryption after 2023 unless specifically allowed, and disallowing SKIPJACK encryption.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Institutional adoption should require alignment of cryptographic algorithm choices with transition guidance to avoid disallowed or deprecated algorithms. Grounded in DE_DE09_6719137897848A9E.",
+        "Key-management accountability and traceability should be part of the institutional controls for cryptography. Grounded in DE_DE08_031120C53EF050F3."
+      ],
+      "constraints": [
+        "Supplied EU primary-law text lists pseudonymisation and encryption of personal data as possible technical measures under GDPR Article 32, but this does not by itself establish DNS-spoofing-specific legal applicability. Evidence: E_31_A0893427DD4F5B04.",
+        "Supplied EU primary-law texts mention encryption in cybersecurity and procurement-related policy contexts, including cybersecurity in public procurement and state-of-the-art security/privacy-preserving measures. Evidence: E_31_C1CFA326F0420DCA, E_31_6BBE82F2BAC198B3."
+      ],
+      "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__eu__cis_ig2__ddb38cbaeb7679e0",
+      "evidence_gaps": [
+        "No supplied evidence directly connects the EU regulatory-applicability records to DNS Spoofing mitigation for this frozen CIS IG2 deployment."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "institutional_regional",
+      "rationale": "Grounded institutional support comes from governance enablement evidence, while a compliance constraint comes from cryptographic algorithm-transition guidance. EU primary-law records supply regulatory applicability context but do not, by themselves, establish DNS-spoofing-specific institutional feasibility. The mixed grounded support and challenge yields stance 0.",
+      "stance": 0
+    },
+    "technical_feasibility": {
+      "claims": [
+        {
+          "claim_id": "TF-S1",
+          "evidence_ids": [
+            "AX01S_328C73FCE3A8C490"
+          ],
+          "scope": "GENERAL",
+          "statement": "DNSSEC signs DNS records so that resolvers can verify their origin and integrity, and the supplied finding argues that it is the most suitable defense against DNS cache poisoning.",
+          "status": "SUPPORTS_FEASIBILITY"
+        },
+        {
+          "claim_id": "TF-C1",
+          "evidence_ids": [
+            "AX01C_62A3EB3B64D8E145"
+          ],
+          "scope": "GENERAL",
+          "statement": "Manipulated DNS responses with unsupported signature algorithms can cause vulnerable resolvers to skip DNSSEC validation and cache forged records; the supplied finding attributes this to unclear standards and inconsistent implementations and reports affected shares of 65.10 percent of validating open resolvers and 34.18 percent of web clients using validating resolvers in 2021, falling to 7.50 percent and 5.03 percent in 2022.",
+          "status": "CHALLENGES_FEASIBILITY"
+        }
+      ],
+      "conditional_requirements": [
+        "Any feasibility assessment should condition adoption on maintaining consistent resolver support for DNSSEC validation behavior and signature-algorithm handling. Grounded in AX01C_62A3EB3B64D8E145."
+      ],
+      "constraints": [
+        "The DNSSEC finding is bounded to a preventive effect resting on protocol design and earlier work; it does not measure a reduction in spoofing. Evidence: AX01S_328C73FCE3A8C490.",
+        "Implementation consistency is a material constraint because the supplied attack finding identifies unclear standards and inconsistent resolver implementations as contributing factors. Evidence: AX01C_62A3EB3B64D8E145."
+      ],
+      "decision_object_id": "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__eu__cis_ig2__ddb38cbaeb7679e0",
+      "evidence_gaps": [
+        "No supplied evidence directly measures operational effectiveness of PMT_CRYPTOGRAPHY against DNS Spoofing in this deployment context."
+      ],
+      "evidence_sufficiency": "PARTIAL",
+      "lens_type": "technical_feasibility",
+      "rationale": "Grounded support and grounded challenge both exist. AX01S_328C73FCE3A8C490 provides technical enablement for cryptographic DNS protection through DNSSEC, while AX01C_62A3EB3B64D8E145 provides a technical limitation through a DNSSEC downgrade/validation-skip attack. Because both directionally relevant slots are materially present, stance is 0 rather than +1 or -1.",
+      "stance": 0
+    }
+  },
+  "assessment_sha256": "f4e1ddcd520544553081a84e1bdfd55da541ababbdfae77647f7bf3a5e1aa8c9",
+  "checkpoint_sha256": "689d19bd706c883c5e6bbf1099319cb5158d7ffab0bd59288130bc77afda274e",
+  "created_at": "2026-12-25T18:09:09.370525+00:00",
+  "identity": {
+    "axis": "EXTENSION_CASES",
+    "case_id": "ext__dns_spoofing__cryptography",
+    "equivalence_key": [
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "AX01C_62A3EB3B64D8E145",
+          "AX01S_328C73FCE3A8C490",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_BOUND",
+        "EU",
+        [
+          "DE_DE08_031120C53EF050F3",
+          "DE_DE09_6719137897848A9E",
+          "E_23_534489D29C38B327",
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        [
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ],
+      [
+        "JURISDICTION_NEUTRAL",
+        null,
+        [
+          "DE_DE10_A086B3193CD6440B",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276",
+          "E_23_534489D29C38B327"
+        ],
+        [],
+        [
+          "CIS_IG2_REFERENCE_ENTERPRISE",
+          "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+          "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+          "CIS_IG2"
+        ]
+      ]
+    ],
+    "input_fingerprint": "0e89d5523465f99323a9840703ed153ad4e6be026b9418e5fef2e03d6f6b02be",
+    "jurisdiction_neutral": false,
+    "member_decision_object_ids": [
+      "contextual__decision__ext__dns_spoofing__cryptography__pmt_cryptography__925a59cbbe4bcc61__eu__cis_ig2__ddb38cbaeb7679e0"
+    ],
+    "payload_sha256": "cc5fc7a4652b3ecbe62607272686204fb3560ca78be72d1166c06fcb2b99a252",
+    "repeat_index": 42,
+    "response_schema_sha256": "e30eefc842028e8d69ff4d5fc1f169869efbec54c078be9b41ee4c6df45faf37",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "source_stage3_context_artifact_sha256": "f1ec150310708ff8d065379dd03ef64cd7c52ee8add365d2cec0d0ce052d4857",
+    "system_prompt_sha256": "2037281eed74f9ef229d7c8e5644166c9deee94262543ea9b73cd76207716159",
+    "user_prompt_sha256": "1ba5b739fcbd5657333053e8da31663cea34e16045831768becd62dacf3574f8",
+    "variant_id": "JOINT_SINGLE_AGENT"
+  }
+}
