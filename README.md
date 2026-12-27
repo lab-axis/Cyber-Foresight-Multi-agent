@@ -191,6 +191,7 @@ Key locations:
 - `B-MTGNN/data/` — model inputs and graph data.
 - `B-MTGNN/model/Bayesian/rolling_origin/` — forecasts of the released model at 95 historical origins, with the evaluation results.
 - `Data_Preparation/Operational_Indicators/` — external indicators of security practice and their comparison with publication counts.
+- `Data_Preparation/Publication_Counts/` — yearly Crossref publication counts of mitigation technologies and threats.
 - `Multi-Agent/Results/` — frozen Stage 0–7 artifacts and validation outputs.
 - `Multi-Agent/Results/Stage7/report_passage_check/` — source support of every cited report passage and the corrected edition of the 21 reports.
 

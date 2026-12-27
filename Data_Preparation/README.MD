@@ -147,6 +147,21 @@ and 2024 that match the first phrase of each PT query, collected on 22 December
 other counts.
 
 
+## Publication Counts
+This directory contains yearly publication counts for 2021-2024 of six 
+mitigation technologies and three threats, collected from the 
+[Crossref REST API](https://api.crossref.org) on 24 December 2026 with the 
+script **crossref_title_counts.py**. The counts are not model features. They 
+are used by the Stage 7 modules **publication_trend_correction** and 
+**empirical_trend_evidence**.
+
+- **access_control.json** and the other JSON files: for one term, the counts of 
+the original query (**loose**), which also returns works with only one word of 
+the term, and the counts of works whose title contains the term (**phrase**), 
+with the search pattern and the matched titles.
+- **summary.csv**: both counts and their slopes for all terms.
+
+
 ## Notes / Requirements
 - For running the scripts in **Elsevier_Attacks** and **Elsevier_PTs**, you 
 should obtain Elsevier key and place it in the file **config.json** within the 
