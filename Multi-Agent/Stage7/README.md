@@ -84,3 +84,27 @@ py -3 -m Stage7.report_passage_check
 ```
 
 `Results/Stage7/report_passage_check/` contains the rubric (`rubric.md`), one row per cited passage with its cited records, verdict, quotation and, where applicable, corrected wording (`passages.csv`), the corrected edition of the reports (`corrected_reports.md`) and a summary. The module verifies that no cited passage is missing, that every citation resolves, that every quotation occurs in a cited record and that the corrected edition differs from the archived reports only at the listed places. The verdicts state whether a passage says what its records say; they do not assess the records or the recommendations.
+
+## Repeated-run experiments
+
+Six modules repeat Stage 1, 2 or 4 under one changed condition. Each run is stored once with a hash of its content, failed attempts are logged and repeated with the same input and seed, and `--check` rebuilds the inputs and derives the stored results again from the stored model outputs. `Stage7.condition_runs` holds the shared runner and `Stage7.condition_statistics` the exact permutation and sign-flip tests.
+
+| Module | Comparison | Runs |
+|---|---|---:|
+| `Stage7.main_case_seed_robustness` | Seven main cases at seeds 42-46; reference for the next two modules | 35 |
+| `Stage7.mediator_decision_ablation` | Decision objects with and without the Mediator output, seeds 42-46 | 35 |
+| `Stage7.prompt_remaining_cases` | Two prompt paraphrases on the four cases outside the representative subset, seeds 42-44 | 24 |
+| `Stage7.publication_trend_correction` | Stage 1 to 4 with the original and with the corrected publication counts of four technologies, seeds 42-46 | 120 |
+| `Stage7.empirical_trend_evidence` | Attack critic with and without an empirical record of the forecast variable, eight threats, seeds 42-44 | 48 |
+| `Stage7.extension_cases` | Eight further threat-mitigation relations with isolated lenses and with one joint agent, seeds 42-44 | 56 |
+
+```powershell
+py -3 -m Stage7.extension_cases --check
+py -3 -m Stage7.extension_cases --run-critiques
+py -3 -m Stage7.extension_cases --run-lenses
+py -3 -m Stage7.extension_cases --report
+```
+
+`Stage7.publication_trend_correction` has the same options. The other modules have `--check`, `--run` and `--report`. Critic and critique runs need the one-slot server and lens runs the two-slot server, each with 131,072 tokens in total. Rebuilding the inputs needs Python 3.12 or later, because floating-point sums differ in the last digit in earlier versions.
+
+Each folder `Results/Stage7/<module>/` contains `summary.json`, one file per run (`records/`, `critic_records/`, `upstream_records/`), the decision objects that the module builds, the stored model outputs (`variant_checkpoints/`, `upstream/`) and, where attempts failed, `failed_attempts.jsonl`. The published findings on the extension cases are in `extension_cases/literature.csv`, the incident counts in `empirical_trend_evidence/incident_counts.json` and the publication counts in `Data_Preparation/Publication_Counts/`.
