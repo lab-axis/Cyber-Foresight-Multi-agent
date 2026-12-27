@@ -107,4 +107,10 @@ py -3 -m Stage7.extension_cases --report
 
 `Stage7.publication_trend_correction` has the same options. The other modules have `--check`, `--run` and `--report`. Critic and critique runs need the one-slot server and lens runs the two-slot server, each with 131,072 tokens in total. Rebuilding the inputs needs Python 3.12 or later, because floating-point sums differ in the last digit in earlier versions.
 
-Each folder `Results/Stage7/<module>/` contains `summary.json`, one file per run (`records/`, `critic_records/`, `upstream_records/`), the decision objects that the module builds, the stored model outputs (`variant_checkpoints/`, `upstream/`) and, where attempts failed, `failed_attempts.jsonl`. The published findings on the extension cases are in `extension_cases/literature.csv`, the incident counts in `empirical_trend_evidence/incident_counts.json` and the publication counts in `Data_Preparation/Publication_Counts/`.
+`Stage7.case_separation` needs no inference. It compares the recommendations of runs of the same case with those of runs of different cases over the 15 cases at seeds 42-44, tests the difference by permuting the runs among the cases, and writes `case_separation/summary.json`:
+
+```powershell
+py -3 -m Stage7.case_separation
+```
+
+For the six modules above, each folder `Results/Stage7/<module>/` contains `summary.json`, one file per run (`records/`, `critic_records/`, `upstream_records/`), the decision objects that the module builds, the stored model outputs (`variant_checkpoints/`, `upstream/`) and, where attempts failed, `failed_attempts.jsonl`. The published findings on the extension cases are in `extension_cases/literature.csv`, the incident counts in `empirical_trend_evidence/incident_counts.json` and the publication counts in `Data_Preparation/Publication_Counts/`.
