@@ -1,0 +1,134 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLM_SUPPORT_GENERAL_1",
+        "evidence_ids": [
+          "AE02S_61C8065AA576E7C5"
+        ],
+        "scope": "GENERAL",
+        "statement": "The cited action-specific technical enablement record demonstrates that anomaly-oriented behavioral malware detection can be implemented as an on-device malware defense and reports high malware detection rates, including detection of temporally different and previously unseen APKs.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_CHALLENGE_GENERAL_1",
+        "evidence_ids": [
+          "AE02C_E333FEC17F65B4E1"
+        ],
+        "scope": "GENERAL",
+        "statement": "The cited action-specific technical limitation record states that anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and that the proposed design required feature reduction and server-side training before on-device use.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_NEUTRAL_MATURITY_1",
+        "evidence_ids": [
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_0380E777894ACF9A"
+        ],
+        "scope": "GENERAL",
+        "statement": "Decision-guidance records provide deployment-maturity context for behavioral anomaly detection in ICS settings, including use of commercially available products and a configured anomaly-detection component receiving packet streams from multiple segments and detecting file-transfer activity; they do not by themselves establish technical feasibility in the frozen enterprise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC direction would require evidence identifying the actual architecture and whether anomaly detection is intended for constrained/on-device assets, network segments, or centralized telemetry.",
+      "If constrained/on-device deployment is in scope, evidence would need to assess resource consumption and whether feature reduction or server-side training is workable for those assets.",
+      "If the frozen profile's enterprise-grade technology and specialized expertise are relevant, implementation/integration evidence in that profile would be required."
+    ],
+    "constraints": [
+      "The supported direction is GENERAL; it should not be read as a deployment-specific compatibility conclusion for the frozen enterprise.",
+      "The support is based on demonstrated implementability and detection in the cited record, not on measured effectiveness in the frozen deployment.",
+      "The challenge applies to resource-constrained or on-device deployments and may require feature reduction and server-side training."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__3ef42d55b04e8ac7__kr__cis_ig2__0f8cc1990a34b0d8",
+    "evidence_gaps": [
+      "Deployment-specific technical architecture, product/version, data telemetry sources, and integration path for ANOMALY DETECTION are not specified in the frozen context.",
+      "Whether the deployment includes constrained, edge, or on-device assets is not specified.",
+      "Operational effectiveness, alert quality, tuning/maintenance burden, and scalability in the frozen CIS IG2 enterprise context are not supplied as action-specific technical evidence."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "Under the technical feasibility lens, the GENERAL direction is supported because the action-specific technical_enablement record demonstrates that anomaly-oriented behavioral malware detection can be implemented as an on-device malware defense and reports high malware detection rates, including detection of temporally different and previously unseen APKs (AE02S_61C8065AA576E7C5). The action-specific technical_limitation record identifies a real constraint: anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and the proposed design required feature reduction and server-side training before on-device use (AE02C_E333FEC17F65B4E1). This limitation is narrower and conditional; it does not negate the demonstrated implementability of anomaly detection for malware, and the frozen deployment context does not establish that the enterprise environment is constrained-device-only. The assessment is PARTIAL because exact architecture, product/version, telemetry, integration path, and deployment maturity for the frozen CIS IG2 enterprise are not supplied.",
+    "stance": 1
+  },
+  "assessment_sha256": "c0b79b6e4c940d05ff0883386b232e68c752587bb83bd99aa8cc6f8e0d4d8450",
+  "checkpoint_sha256": "af6fe952247ed8385a8c29a09139cc9355432540478f2200157944848aa4c018",
+  "created_at": "2026-12-24T19:13:20.806270+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE02C_E333FEC17F65B4E1",
+        "AE02S_61C8065AA576E7C5",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_0380E777894ACF9A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "88003e38f15fe685386878cf31199b271e19eb323165eecec75ced5ec60ac10a",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__3ef42d55b04e8ac7__kr__cis_ig2__0f8cc1990a34b0d8",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__3ef42d55b04e8ac7__eu__cis_ig2__cc55c48d827f2574",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__3ef42d55b04e8ac7__us__cis_ig2__740e60d87c9c9e5b"
+    ],
+    "payload_sha256": "cd0eb4adbc689207f520e1b8920547cc49ced5012ca4556ed1f4810d97e52434",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "03165dfbbbed623db79f36e9f8f2456a9d56eeb41d5d3795653a5934d4e43248",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "7bd3250f367df43e1644e8243b22a3c8e3e2509d0acbc3ec6a68688d4276b8ec",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "64687749e924dd5de1e3f83783b14e9a0c1ffa41d2e7d4e5a1948dcecba955ec",
+    "variant_id": "ORIGINAL_TREND"
+  }
+}

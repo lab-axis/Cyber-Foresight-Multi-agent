@@ -1,0 +1,138 @@
+{
+  "assessment": {
+    "case_id": "main__brute_force__ids_ips",
+    "claims": [
+      {
+        "claim_id": "C-D01",
+        "evidence_ids": [
+          "E_33_B767A50C6540B7ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "A cutoff-constrained Crossref trend reports directional growth in IDS/IPS academic publication activity from 2021 to 2024, with annual counts of 38, 41, 49, and 54 and an OLS slope of 5.6 works per year."
+      },
+      {
+        "claim_id": "C-D02",
+        "evidence_ids": [
+          "E_33_B767A50C6540B7ED"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The Crossref trend is explicitly a cutoff-constrained publication-activity validation axis and does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+      },
+      {
+        "claim_id": "C-D03",
+        "evidence_ids": [
+          "E_29_8E495DC2A98305B1",
+          "E_29_BAD6581A8E96027C",
+          "E_29_CA00E63DF08A6FC1"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Static Crossref metadata records confirm the existence of IDS/IPS technical literature, including a 2016 IDS/IPS efficiency test, a 2017 Suricata IDS/IPS cluster test, and a 2024 IDS/IPS Telegram-notification study."
+      },
+      {
+        "claim_id": "C-D04",
+        "evidence_ids": [
+          "E_12_D8076704AE363FE2"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The supplied MITRE record describes remote data storage and intrusion detection log forwarding, including forwarding logs from IDS/IPS systems such as Zeek/Suricata, but it does not quantify IDS/IPS effectiveness against brute-force attacks."
+      },
+      {
+        "claim_id": "C-D05",
+        "evidence_ids": [
+          "E_23_312B9513BCEE9B9D",
+          "E_23_B21FAA9377991F05",
+          "E_23_EBCAB9508641E703",
+          "E_25_FE58E4FCF044EDE3"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA and NIST records recommend brute-force-related controls such as MFA, unique credentials, failed-login alerting, and account lockout, but these are guidance controls rather than IDS/IPS deployment evidence and do not establish an IDS/IPS NoP trajectory."
+      },
+      {
+        "claim_id": "C-D06",
+        "evidence_ids": [
+          "E_02_669F59880AF52688"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "DBIR reports observed brute-force use against default or easily guessable credentials in basic web application attacks, with 1,997 incidents and credential data compromise in 71% of breached cases, which is an observed threat pattern rather than a direct year-over-year NoI increase."
+      },
+      {
+        "claim_id": "C-D07",
+        "evidence_ids": [
+          "E_03_F2B2EBA86BEEFDC5",
+          "E_03_C54C5F099169E020"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant reports that brute force accounted for 3% of identified initial infection vectors in 2023 and that attackers performed password guessing against cloud sign-in portals to identify accounts without MFA, which is prevalence and behavior evidence rather than a direct NoI direction."
+      }
+    ],
+    "critic_type": "defense_robustness",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 1,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "SUPPORT_DOMINATES",
+      "rationale": "The strongest directional evidence directly supports the forecasted PMT NoP increasing trajectory through a documented 2021-2024 IDS/IPS publication-activity trend. Other evidence is context or operational interpretation, but no supplied record materially challenges the PMT NoP direction.",
+      "supporting_claim_ids": [
+        "C-D01"
+      ]
+    },
+    "unresolved_questions": [
+      "No supplied evidence directly measures IDS/IPS deployment, adoption, or operational effectiveness for the 2025-2027 forecast horizon.",
+      "No supplied evidence directly establishes the direction or rate of brute-force incident count (NoI) needed to validate the predicted threat-minus-PMT gap slope.",
+      "No supplied evidence directly shows that the 2025-2027 IDS/IPS NoP forecast will continue the 2021-2024 publication trend beyond the cutoff.",
+      "The exploitation_signal evidence slot is missing, so active brute-force exploitation intensity is not affirmatively grounded."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__brute_force__ids_ips",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "publication_trend_correction",
+  "finished_at": "2026-12-24T03:46:38+00:00",
+  "forecast_data_sha256": "ec2d051e0358bc544de2d781c38013c5caa41614b76719576bd514d8efcb4fe7",
+  "pmt": "IDS/IPS",
+  "seconds_last_attempt": 127.5,
+  "seed": 42,
+  "sha256": "9014f06f5906b27f19570e7de0ce1c97b2d266ca449ab1bfa1206d109287a867",
+  "trend_record": {
+    "allowed_claim_types": [
+      "directional_publication_trend"
+    ],
+    "available_at": "2024-12-31",
+    "content": "Crossref cutoff-constrained PMT publication trend. PMT=IDS/IPS; query.title='IDS/IPS'; query.bibliographic='security'; only works whose title contains the term 'IDS' or 'IPS' in capitals are counted; annual publication counts: 2021=38, 2022=41, 2023=49, 2024=54; OLS_slope=5.600000 works/year; first_to_last_delta=16; total_results=182. The query is restricted to Crossref records first deposited on or before 2024-12-31, so post-cutoff deposits of older publications are excluded. This is an external publication-activity validation axis independent of the Scopus-derived NoP model input. It does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+    "content_hash": "b767a50c6540b7edb5bbb55ca2083a9da8ab48ddd470137831cc6559a22a0b6b",
+    "evidence_chain_id": "crossref-publication-trend:PMT_IDS_IPS",
+    "evidence_date": "2024-12-31",
+    "evidence_id": "E_33_B767A50C6540B7ED",
+    "evidence_type": "academic_publication_trend",
+    "pmt_ids": [
+      "PMT_IDS_IPS"
+    ],
+    "prohibited_claim_types": [
+      "deployment_maturity",
+      "operational_effectiveness",
+      "causal_effectiveness"
+    ],
+    "publication_date": "2024-12-31",
+    "retrieval_role": "neutral_candidate",
+    "source": "Crossref Cutoff-Constrained PMT Publication Trend",
+    "source_document_id": "crossref-pmt-publication-trends",
+    "source_family": "H",
+    "source_locator": "Crossref:publication-trend:PMT_IDS_IPS:2021-2024:created<=2024-12-31:title-term",
+    "source_registry_id": "33",
+    "source_snapshot_id": "round2-corrected-pmt-trends-v1",
+    "threat_ids": []
+  },
+  "version": "CORRECTED"
+}

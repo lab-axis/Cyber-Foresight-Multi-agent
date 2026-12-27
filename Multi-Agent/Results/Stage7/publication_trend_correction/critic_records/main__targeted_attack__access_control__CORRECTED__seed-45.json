@@ -1,0 +1,152 @@
+{
+  "assessment": {
+    "case_id": "main__targeted_attack__access_control",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The cutoff-constrained Crossref publication trend for PMT_ACCESS_CONTROL reports 155 works in 2023 and 159 works in 2024, a year-over-year increase in title-based access-control publication activity."
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "The same Crossref trend reports OLS_slope=-2.400000 works/year and first_to_last_delta=-8 for 2021 through 2024, which is not a multi-year upward publication trend for the title-based access-control sample."
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_33_0C38B2B7A8BC89C4"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The Crossref trend record states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_26_22D6C8ED91C81D37"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "NIST SP 800-53A Rev.5 describes assessment actions that may include testing access control, identification and authentication, and audit mechanisms, and testing security and privacy configuration settings."
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying specific requests for obtaining and using information and related processing services, and to enter specific physical facilities."
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_20_7FC83A095DEEBF69"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "NIST SP 800-161 Rev.1 lists AC-24 Access Control Decisions among control mappings in a supply-chain governance context."
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The 2023 Verizon DBIR startup scenario maps the System Intrusion pattern to CIS controls 14, 11, and 5, with control 5 Access Control Management listed at 67% for Implementation Group 1."
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_03_F0CD4F1DE74CC7AD"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends 2023 reports that opportunistic compromise leveraged as targeted attack activity was observed in 6% of intrusions in 2022, compared with 4% in 2021 and 3% in 2020."
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_10_5C0B9AC35F2420B3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "CISA CSAF ICSA-22-349-13 states that the Mendix Workflow Commons module improperly handles access control for some module entities, allowing authenticated remote attackers to read or delete sensitive information, and that Mendix has released updates."
+      }
+    ],
+    "critic_type": "defense_robustness",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [
+        "C2"
+      ],
+      "decision": "BALANCED",
+      "rationale": "The only direct PMT_TRAJECTORY evidence is a title-based Crossref publication trend that is mixed: the 2023-to-2024 count increase supports an increasing PMT NoP direction, while the 2021-to-2024 negative OLS slope and first-to-last delta challenge it. No supplied evidence directly validates the forecasted GAP_DIRECTION, and the evidence does not establish deployment maturity or causal mitigation effectiveness.",
+      "supporting_claim_ids": [
+        "C1"
+      ]
+    },
+    "unresolved_questions": [
+      "No supplied evidence directly measures 2025-2027 deployment, implementation, or operational effectiveness of access-control mitigations, so the NoP direction remains inferential.",
+      "The missing exploitation_signal slot prevents assessment of whether access-control defects are being exploited at a rate that would materially affect the threat-PMT gap.",
+      "The Crossref trend is title-based and independent of the Scopus-derived NoP input; it is unclear whether it is representative of the PMT NoP forecast input.",
+      "There is no direct incident-count or frequency evidence for NoI in the supplied records to independently validate the threat trajectory or the forecasted threat_minus_pmt_increasing gap direction."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__targeted_attack__access_control",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "publication_trend_correction",
+  "finished_at": "2026-12-24T04:39:48+00:00",
+  "forecast_data_sha256": "418cc82d206b39125e34ecd2b07904789aa303c56d48200bfbc384fa8e244916",
+  "pmt": "ACCESS CONTROL",
+  "seconds_last_attempt": 196.7,
+  "seed": 45,
+  "sha256": "29d1d889c29b70c5dd5c53c4f94a00d478bc8ddbd812d9d876f76982ba77c7c9",
+  "trend_record": {
+    "allowed_claim_types": [
+      "directional_publication_trend"
+    ],
+    "available_at": "2024-12-31",
+    "content": "Crossref cutoff-constrained PMT publication trend. PMT=ACCESS CONTROL; query.title='ACCESS CONTROL'; query.bibliographic='security'; only works whose title contains the term 'access control' are counted; annual publication counts: 2021=167, 2022=155, 2023=155, 2024=159; OLS_slope=-2.400000 works/year; first_to_last_delta=-8; total_results=636. The query is restricted to Crossref records first deposited on or before 2024-12-31, so post-cutoff deposits of older publications are excluded. This is an external publication-activity validation axis independent of the Scopus-derived NoP model input. It does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+    "content_hash": "0c38b2b7a8bc89c401a27ea033fcffd39a7c39fb516c2ce3438dab77181ab51b",
+    "evidence_chain_id": "crossref-publication-trend:PMT_ACCESS_CONTROL",
+    "evidence_date": "2024-12-31",
+    "evidence_id": "E_33_0C38B2B7A8BC89C4",
+    "evidence_type": "academic_publication_trend",
+    "pmt_ids": [
+      "PMT_ACCESS_CONTROL"
+    ],
+    "prohibited_claim_types": [
+      "deployment_maturity",
+      "operational_effectiveness",
+      "causal_effectiveness"
+    ],
+    "publication_date": "2024-12-31",
+    "retrieval_role": "neutral_candidate",
+    "source": "Crossref Cutoff-Constrained PMT Publication Trend",
+    "source_document_id": "crossref-pmt-publication-trends",
+    "source_family": "H",
+    "source_locator": "Crossref:publication-trend:PMT_ACCESS_CONTROL:2021-2024:created<=2024-12-31:title-term",
+    "source_registry_id": "33",
+    "source_snapshot_id": "round2-corrected-pmt-trends-v1",
+    "threat_ids": []
+  },
+  "version": "CORRECTED"
+}

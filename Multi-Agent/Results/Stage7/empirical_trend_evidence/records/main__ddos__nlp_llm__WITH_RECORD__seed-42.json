@@ -1,0 +1,156 @@
+{
+  "added_evidence": [
+    {
+      "allowed_claim_types": [
+        "observed_threat_pattern",
+        "directional_threat_trend"
+      ],
+      "available_at": "2024-01-09",
+      "content": "The number of network-layer DDoS incidents mitigated by Cloudflare increased by 85% from 2022 to 8.7 million in 2023. Cloudflare also mitigated over 5.2 million HTTP DDoS incidents in 2023. The report gives a 20% decline from 2022 for HTTP DDoS: its web text applies the figure to HTTP requests, while its chart shows it next to the incident count. The figures count attacks that Cloudflare mitigated on its own network. They do not measure attack size or severity, and a change in the coverage of that network can affect them.",
+      "content_hash": "44d6884ddbd3c79a907bbd9e0a986eb00e3060e5e6598441795d04a5f04fc609",
+      "evidence_chain_id": null,
+      "evidence_date": "2023-12-31",
+      "evidence_id": "E_R2C_44D6884DDBD3C79A",
+      "evidence_type": "annual_report_count",
+      "pmt_ids": [],
+      "prohibited_claim_types": [
+        "exact_future_probability",
+        "attack_magnitude",
+        "attack_severity"
+      ],
+      "publication_date": "2024-01-09",
+      "retrieval_role": "neutral_candidate",
+      "source": "Cloudflare, DDoS Attack Trends for 2023 Q4",
+      "source_document_id": "cloudflare-ddos-2023-q4",
+      "source_family": "B",
+      "source_locator": "https://radar.cloudflare.com/reports/ddos-2023-q4",
+      "source_registry_id": "R2C",
+      "source_snapshot_id": "round2-threat-trends-v1",
+      "threat_ids": [
+        "THREAT_DDOS"
+      ]
+    }
+  ],
+  "assessment": {
+    "case_id": "main__ddos__nlp_llm",
+    "claims": [
+      {
+        "claim_id": "A1",
+        "evidence_ids": [
+          "E_R2C_44D6884DDBD3C79A"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "Cloudflare-reported network-layer DDoS incidents mitigated on its own network increased by 85% from 2022 to 8.7 million in 2023, providing a scoped temporal increase in DDoS incident frequency relevant to the threat NoI modality."
+      },
+      {
+        "claim_id": "A2",
+        "evidence_ids": [
+          "E_R2C_44D6884DDBD3C79A"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "The same Cloudflare report describes a 20% decline from 2022 for HTTP DDoS, with stated ambiguity between HTTP requests and incident count, which limits generalization of the DDoS incident-frequency increase across all DDoS subtypes."
+      },
+      {
+        "claim_id": "A3",
+        "evidence_ids": [
+          "E_02_066AFE8300EDCEBB"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The 2023 Verizon DBIR reports DDoS bits-per-second growth, with the median increasing 57% from 1.4 Gbps to 2.2 Gbps and the 97.5 percentile increasing 25% from 99 Gbps to 124 Gbps, indicating increased attack magnitude rather than a direct increase in incident count or frequency."
+      },
+      {
+        "claim_id": "A4",
+        "evidence_ids": [
+          "E_02_066AFE8300EDCEBB"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The 2023 Verizon DBIR frames DDoS as a persistent but mitigable category, noting that DDoS records lack typical actor, asset, and attribute details and that contracted mitigation services can absorb much of the impact."
+      },
+      {
+        "claim_id": "A5",
+        "evidence_ids": [
+          "E_08_3453329306E149CB"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "CISA KEV records CVE-2023-44487, an HTTP/2 rapid reset vulnerability, as a confirmed exploitation record describing a DDoS attack vector and vendor mitigation guidance."
+      },
+      {
+        "claim_id": "A6",
+        "evidence_ids": [
+          "E_03_06E6ABC42DA3AC77"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends 2023 reports that 9% of 2022 observed threat groups had other motivations including destructive operations, hacktivism, and nuisance, and defines destructive operations as including DDoS or destructive ICS attacks."
+      },
+      {
+        "claim_id": "A7",
+        "evidence_ids": [
+          "E_03_F13F996D181217BA"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends 2023 reports that self-proclaimed hacktivist groups likely coordinated with APT28 claimed DDoS attacks, website defacements, and hack-and-leak operations during Ukraine-related activity."
+      },
+      {
+        "claim_id": "A8",
+        "evidence_ids": [
+          "E_04_892BBCAA3CE5CC92"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force 2024 reports claimed hacktivist operations linked to the Israel-Hamas conflict, with targets in the financial, government, and travel and transportation sectors, and recommends readiness against malicious hacktivist activity including DDoS."
+      },
+      {
+        "claim_id": "A9",
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "Crossref cutoff-constrained publication data for NLP/LLM security topics reports annual publication counts of 14 in 2021, 18 in 2022, 33 in 2023, and 87 in 2024, an increasing publication-activity trend that does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 1,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "SUPPORT_DOMINATES",
+      "rationale": "The strongest direct threat-side evidence is the Cloudflare-reported 85% increase in network-layer DDoS incidents, which directly supports the forecasted increasing threat NoI direction. Challenging and contextual evidence is material but less direct: the HTTP DDoS decline is scoped and ambiguous, DBIR bandwidth growth is not incident frequency, and publication-trend evidence pertains to the PMT side rather than the threat trajectory.",
+      "supporting_claim_ids": [
+        "A1"
+      ]
+    },
+    "unresolved_questions": [
+      "Can the Cloudflare network-layer DDoS incident increase be generalized to the broader DDoS NoI population when the same source reports a 20% HTTP DDoS decline with request-versus-incident ambiguity and the metrics are scoped to attacks mitigated on Cloudflare's own network?",
+      "What additional incident-frequency evidence is needed to connect observed DDoS magnitude growth, hacktivist claims, and confirmed HTTP/2 rapid-reset exploitation to a sustained increase in DDoS NoI through 2025-2027?",
+      "What mitigation-implementation and mitigation-effectiveness evidence is needed to determine whether increased DDoS activity translates into successful impact or is absorbed by contracted services?",
+      "How should the external increasing NLP/LLM security publication trend be reconciled with the forecast PMT NoP decreasing direction and the forecast signed threat-minus-PMT gap direction?"
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__ddos__nlp_llm",
+  "condition": "WITH_RECORD",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T00:35:10+00:00",
+  "forecast_data_sha256": "725e15f9f2b048e0930f8c59fd30ee04fcfb10e404c3b13bd9fd5e4daa9fc968",
+  "forecast_direction": "increasing",
+  "modality": "NoI",
+  "record_direction": "mixed",
+  "seconds_last_attempt": 110.8,
+  "seed": 42,
+  "sha256": "b40cdaadffe695c70383d25da7df12872ece505373c09dbeb400ad9671101b05",
+  "threat": "DDoS"
+}

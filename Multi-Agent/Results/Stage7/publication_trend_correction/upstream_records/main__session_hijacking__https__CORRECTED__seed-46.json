@@ -1,0 +1,1049 @@
+{
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "publication_trend_correction",
+  "finished_at": "2026-12-24T13:13:27+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "seconds_last_attempt": 525.8,
+  "seed": 46,
+  "sha256": "74c7f0bb9172497c85d6c7153c0e2aec18fe5e1b56104d0a297f752ac36c1a99",
+  "stage0_config": {
+    "analysis_cutoff_date": "2024-12-31",
+    "case_id": "main__session_hijacking__https",
+    "evaluation_mode": "ex_ante_replay",
+    "min_covered_evidence_slots": 5,
+    "min_source_families": 4,
+    "pmt": "HTTPS",
+    "snapshot_id": "stage0-2026-09-13-v4",
+    "threat": "Session Hijacking"
+  },
+  "stage2_result": {
+    "attack_post_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "A1",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A 2022 CISA/Siemens advisory for CVE-2022-40631 in affected Siemens SCALANCE devices states that a cross-site scripting vulnerability could be used by a threat actor to steal session cookies and perform session hijacking, and it recommends updating affected products."
+        },
+        {
+          "claim_id": "A2",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The 2024 IBM X-Force Threat Intelligence Index reports that, in its penetration-testing findings, security misconfigurations were the most observed web application risk across client environments globally, and that allowing concurrent user sessions was among the top misconfiguration findings reported as potentially weakening MFA through session hijacking. This is a static 2024 penetration-testing snapshot and does not establish a temporal trend or directional change in THREAT_SESSION_HIJACKING NoP publication activity for the 2025–2027 forecast window."
+        },
+        {
+          "claim_id": "A3",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "A cutoff-constrained Crossref trend for PMT_HTTPS title-term 'HTTPS' publications reports annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year, while stating that this does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "A4",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 includes a session-authenticity control intended to protect against man-in-the-middle attacks and session hijacking, with an enhancement to invalidate session identifiers at logout."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The surfaced evidence contains no temporal trend for THREAT_SESSION_HIJACKING NoP publication activity, no NoI incident count or frequency trend, and no two-sided basis for the Threat–PMT gap direction. The IBM X-Force 2024 record (E_04_B9A3190D9CA152A3) was adjudicated in Rounds 1 and 2 as a static operational snapshot (NEUTRAL_CONTEXT), not directional threat-trajectory evidence. The only directional publication trend in the record (E_33_72E874215BF974DE) is PMT-side (PMT_HTTPS) and cannot serve as a decisive Attack stance-basis component. The required exploitation_signal slot remains missing, and the historical threat NoP field is unavailable. Therefore, no role-relevant THREAT_TRAJECTORY or GAP_DIRECTION directional evidence exists to support or challenge the frozen threat forecast.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "No supplied evidence directly reports a temporal increase or decrease in THREAT_SESSION_HIJACKING NoP publication activity for the 2025–2027 forecast period, so the threat-state direction cannot be affirmatively validated or refuted.",
+        "No supplied evidence directly reports a temporal change in THREAT_SESSION_HIJACKING NoI incident count or frequency, which limits assessment of any threat trajectory based on incident volume.",
+        "The required exploitation_signal slot is missing, so realized exploitation of session-hijacking mechanisms is not evidenced in the supplied record.",
+        "No comparable temporal publication trend is supplied for THREAT_SESSION_HIJACKING, so the Threat–PMT gap direction cannot be assessed on the threat side from the supplied evidence.",
+        "The payload assigns the threat state to NoP while the historical threat NoP field is unavailable; the evidentiary basis for that threat-state modality is not established by the supplied evidence."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "attack_pre_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "A1",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A 2022 CISA/Siemens advisory for CVE-2022-40631 in affected Siemens SCALANCE devices states that a cross-site scripting vulnerability could be used by a threat actor to steal session cookies and perform session hijacking, and it recommends updating affected products."
+        },
+        {
+          "claim_id": "A2",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The 2024 IBM X-Force Threat Intelligence Index reports that, in its penetration-testing findings, security misconfigurations were the most observed web application risk across client environments globally, and that allowing concurrent user sessions was among the top misconfiguration findings reported as potentially weakening MFA through session hijacking."
+        },
+        {
+          "claim_id": "A3",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "A cutoff-constrained Crossref trend for PMT_HTTPS title-term 'HTTPS' publications reports annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year, while stating that this does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "A4",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 includes a session-authenticity control intended to protect against man-in-the-middle attacks and session hijacking, with an enhancement to invalidate session identifiers at logout."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence documents session-hijacking mechanisms, current misconfiguration risk relevance, mitigation controls, and a PMT_HTTPS publication trend, but it does not supply a direct temporal trend for the threat-state NoP modality or a direct two-sided basis for the Threat-PMT gap direction. Therefore, the strongest evidence available to the Attack Feasibility Critic is not sufficiently directional on the threat trajectory to force +1 or -1.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "No supplied evidence directly reports a temporal increase or decrease in THREAT_SESSION_HIJACKING NoP publication activity for the forecast period, so the threat-state direction cannot be affirmatively validated or refuted.",
+        "No supplied evidence directly reports a temporal change in THREAT_SESSION_HIJACKING NoI incident count or frequency, which limits assessment of any threat trajectory based on incident volume.",
+        "The required exploitation_signal slot is missing, so realized exploitation of session-hijacking mechanisms is not evidenced in the supplied record.",
+        "No comparable temporal publication trend is supplied for THREAT_SESSION_HIJACKING, so the Threat-PMT gap direction cannot be assessed on the threat side from the supplied evidence.",
+        "The payload assigns the threat state to NoP while the historical threat NoP field is unavailable; the evidentiary basis for that threat-state modality is not established by the supplied evidence."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "case_id": "main__session_hijacking__https",
+    "defense_post_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The Crossref cutoff-constrained PMT publication trend record for PMT_HTTPS reports title-term HTTPS security publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year and a first-to-last delta of 6, providing directional publication-activity support for the forecast PMT NoP direction 'increasing'."
+        },
+        {
+          "claim_id": "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The Crossref record for PMT_HTTPS expressly states that the publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness, and its source contract permits only directional_publication_trend claims."
+        },
+        {
+          "claim_id": "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The Crossref record describes the PMT_HTTPS publication trend as an external publication-activity validation axis independent of the Scopus-derived NoP model input."
+        },
+        {
+          "claim_id": "C_SESSION_AUTHENTICITY_CONTROL",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 includes a control to protect the authenticity of communications sessions, stating that such protection addresses man-in-the-middle attacks, session hijacking, and insertion of false information into sessions, and includes an enhancement to invalidate session identifiers upon user logout or other session termination."
+        },
+        {
+          "claim_id": "C_OBSERVED_SESSION_HIJACKING_MISCONFIG",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application risk in its penetration-testing findings and that allowing concurrent user sessions was among the top misconfiguration findings, described as a condition that could weaken MFA through session hijacking."
+        },
+        {
+          "claim_id": "C_CISA_SESSION_HIJACKING_XSS_MITIGATION",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA advisory ICSA-22-286-15 identifies CVE-2022-40631 in affected Siemens SCALANCE products as a cross-site scripting vulnerability that could be used to steal session cookies and perform session hijacking, and it recommends updating affected products along with defensive measures such as minimizing network exposure and using more secure remote-access methods such as VPNs."
+        },
+        {
+          "claim_id": "C_CPG_VOLUNTARY_CONTEXT",
+          "evidence_ids": [
+            "E_23_6C42FC29A05ADCAE"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG guidance describes CPGs as voluntarily adopted, prioritized cybersecurity practices for IT and OT, applicable across critical infrastructure sectors, without the supplied chunk identifying an HTTPS-specific practice or implementation."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The decisive PMT-side directional evidence is E_33_72E874215BF974DE, which directly measures PMT_HTTPS title-term publication activity and supports an increasing NoP publication trend. The other surfaced records document session-hijacking mechanisms, observed misconfiguration risk, control context, and voluntary CPG context, but they are operational/contextual and do not provide a decisive challenge to the PMT NoP direction. The publication-trend record is explicitly limited to publication activity and does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness; therefore the supported PMT trajectory is a NoP publication-activity trend rather than proof of deployed mitigation effectiveness. The absence of exploitation_signal and threat NoP/NoI directional evidence leaves overall sufficiency partial, but it does not negate the PMT-side directional support.",
+        "supporting_claim_ids": [
+          "C_PMT_HTTPS_PUB_TREND_SUPPORT"
+        ]
+      },
+      "unresolved_questions": [
+        "How should the Crossref PMT_HTTPS increasing title-term publication trend be reconciled with the frozen historical PMT NoP recent_direction 'decreasing' for X_PMT_HTTPS_NOP_2024-12?",
+        "Does the 2024 Crossref HTTPS publication count of 10 indicate a sustained 2025-2027 NoP increase, or could it reflect short-term title-term, deposit, or topic-matching effects?",
+        "What deployment, implementation, or adoption evidence, if any, would support PMT_HTTPS as an operational mitigation rather than only a publication-activity trend?",
+        "What direct evidence supports the forecast threat session hijacking NoP direction 'increasing' and the threat-minus-PMT gap direction, given the missing exploitation_signal slot and unavailable threat NoI/NoP historical inputs?",
+        "What causal or operational effectiveness evidence is available for HTTPS specifically against session hijacking within the assessed scope?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_pre_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Crossref cutoff-constrained records for PMT_HTTPS show title-term publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with OLS slope 1.6 works/year and first-to-last delta 6, supporting the forecast PMT state modality NoP with direction increasing."
+        },
+        {
+          "claim_id": "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref HTTPS publication trend record is expressly scoped to publication activity and states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The Crossref HTTPS publication trend is described as an external publication-activity validation axis independent of the Scopus-derived NoP model input."
+        },
+        {
+          "claim_id": "C_SESSION_AUTHENTICITY_CONTROL",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 includes a control to protect the authenticity of communications sessions, which addresses man-in-the-middle attacks and session hijacking, and includes an enhancement to invalidate session identifiers at logout."
+        },
+        {
+          "claim_id": "C_OBSERVED_SESSION_HIJACKING_MISCONFIG",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports security misconfigurations as the most observed OWASP web application risk and reports allowing concurrent user sessions within that category at 15% of findings as a condition that could weaken MFA through session hijacking."
+        },
+        {
+          "claim_id": "C_CISA_SESSION_HIJACKING_XSS_MITIGATION",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A 2022 CISA advisory states that a cross-site scripting vulnerability in Siemens SCALANCE switches could result in stealing session cookies and session hijacking, and lists defensive measures including updating affected products, minimizing network exposure, and using more secure remote-access methods such as VPNs."
+        },
+        {
+          "claim_id": "C_CPG_VOLUNTARY_CONTEXT",
+          "evidence_ids": [
+            "E_23_6C42FC29A05ADCAE"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPGs are characterized as voluntarily adopted, prioritized cybersecurity practices for IT and OT across critical infrastructure, without the supplied chunk identifying an HTTPS-specific practice or implementation."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The only supplied evidence that directly bears on the PMT state's stated NoP modality is the Crossref PMT_HTTPS publication trend, which reports a positive annual trend and supports the forecast direction of increasing NoP. Deployment, implementation, and causal-effectiveness evidence is absent, so the PMT trajectory should be read as publication-activity plausibility rather than deployed mitigation effectiveness.",
+        "supporting_claim_ids": [
+          "C_PMT_HTTPS_PUB_TREND_SUPPORT"
+        ]
+      },
+      "unresolved_questions": [
+        "What deployment, implementation, or adoption evidence, if any, would support PMT_HTTPS as an operational mitigation rather than only a publication-activity trend?",
+        "How should the forecast PMT NoP direction 'increasing' be reconciled with the supplied historical PMT NoP recent_direction 'decreasing' for X_PMT_HTTPS_NOP_2024-12?",
+        "Does the 2024 Crossref HTTPS publication count of 10 indicate a sustained 2025-2027 increase, or could it reflect short-term title-term, deposit, or topic-matching effects?",
+        "What direct evidence supports the forecast threat session hijacking NoP direction 'increasing' and the threat-minus-PMT gap direction, given the missing exploitation_signal slot and unavailable threat NoI/NoP historical inputs?",
+        "What causal or operational effectiveness evidence is available for HTTPS specifically against session hijacking within the assessed scope?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "evidence_conflicts": [],
+    "evidence_gaps": [],
+    "exchanges": [
+      {
+        "claim_id": "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record supplies the stated annual counts, OLS slope, and first-to-last delta, and its source contract permits directional publication-trend claims. It supports the PMT NoP direction only as publication-activity evidence, not as evidence of deployed mitigation effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record explicitly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This scope limit is accurate and materially constrains operational interpretation of the PMT trend.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record explicitly describes the trend as an external publication-activity validation axis independent of the Scopus-derived NoP model input. The opponent claim is supported as written.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_SESSION_AUTHENTICITY_CONTROL",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "note": "The NIST SP 800-53 Rev.5 chunk supports the statement that session-authenticity protection addresses man-in-the-middle attacks and session hijacking, including the enhancement to invalidate session identifiers at logout.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_OBSERVED_SESSION_HIJACKING_MISCONFIG",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "The IBM X-Force 2024 chunk supports the claim that security misconfigurations were the most observed web application risk and that allowing concurrent user sessions at 15% of findings could weaken MFA through session hijacking. This remains operational context rather than direct threat-trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_CISA_SESSION_HIJACKING_XSS_MITIGATION",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "note": "The CISA/Siemens advisory chunk supports the stated XSS-to-session-cookie-theft/session-hijacking mechanism and the listed defensive measures, including updating affected products, minimizing network exposure, and using more secure remote-access methods such as VPNs.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_CPG_VOLUNTARY_CONTEXT",
+        "evidence_ids": [
+          "E_23_6C42FC29A05ADCAE"
+        ],
+        "note": "The CISA CPG chunk supports the characterization of CPGs as voluntarily adopted, prioritized practices applicable to IT and OT across critical infrastructure. The cited chunk does not identify an HTTPS-specific practice or implementation.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "A1",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "note": "The supplied CISA/Siemens advisory record explicitly identifies CVE-2022-40631, affected Siemens SCALANCE products, the XSS-based session cookie theft / session hijacking risk, and Siemens' recommendation to update affected products. The claim is therefore directly grounded in the frozen Stage 0 evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A2",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "The factual core of the claim is supported: IBM X-Force 2024 reports security misconfigurations as the most observed web application risk in its penetration-testing findings and specifically mentions allowing concurrent user sessions as a misconfiguration that could weaken MFA through session hijacking. However, this is operational threat context, not direct temporal evidence for the forecast threat-state NoP modality or trajectory. As written, the SUPPORTS_FORECAST relation is stronger than the evidence permits; it should be treated as neutral operational context rather than direct directional support for the frozen threat forecast.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A3",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref trend record directly reports the stated annual publication counts for PMT_HTTPS (4 in 2021, 3 in 2022, 1 in 2023, 10 in 2024), the OLS slope of 1.6 works/year, and explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. This is a valid directional publication-activity claim for the PMT NoP trajectory, though it remains bounded to publication activity.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A4",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "note": "The cited NIST SP 800-53 Rev.5 control text directly states that session authenticity protection addresses man-in-the-middle attacks and session hijacking, and includes an enhancement to invalidate session identifiers at logout. The claim accurately reflects that operational control context.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record directly supplies the stated PMT_HTTPS title-term annual counts, OLS slope, and first-to-last delta. Its source contract permits directional_publication_trend claims, so it supports the forecast PMT NoP direction only as publication-activity evidence and does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record expressly states that the publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. That scope limit is accurately stated and materially constrains any operational interpretation of the PMT_HTTPS trend.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record expressly describes the PMT_HTTPS trend as an external publication-activity validation axis independent of the Scopus-derived NoP model input. The claim is supported as written.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_SESSION_AUTHENTICITY_CONTROL",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "note": "The cited NIST SP 800-53 Rev.5 chunk directly supports the stated session-authenticity control, its relevance to man-in-the-middle attacks and session hijacking, and the enhancement to invalidate session identifiers at logout.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_OBSERVED_SESSION_HIJACKING_MISCONFIG",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "The cited IBM X-Force 2024 chunk supports the stated factual core about security misconfigurations and concurrent user sessions. This confirms the required Round 1 revision of A2: E_04_B9A3190D9CA152A3 is a static 2024 penetration-testing snapshot and does not provide temporal-trend or directional-trajectory evidence for THREAT_SESSION_HIJACKING NoP over the 2025-2027 forecast window. It should remain neutral operational context, not direct directional support for the threat-state forecast.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_CISA_SESSION_HIJACKING_XSS_MITIGATION",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "note": "The cited CISA/Siemens advisory supports the stated XSS-to-session-cookie-theft/session-hijacking mechanism and the defensive measures listed, including updating affected products, minimizing network exposure, and using more secure remote-access methods such as VPNs.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C_CPG_VOLUNTARY_CONTEXT",
+        "evidence_ids": [
+          "E_23_6C42FC29A05ADCAE"
+        ],
+        "note": "The cited CISA CPG chunk supports the characterization of CPGs as voluntarily adopted, prioritized cybersecurity practices for IT and OT across critical infrastructure. The cited chunk does not identify an HTTPS-specific practice or implementation, so the claim is appropriately bounded.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "A1",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "note": "The frozen Stage 0 evidence directly supports A1: E_10_AC5A58AF5E015229 identifies CVE-2022-40631 in affected Siemens SCALANCE products, describes an XSS-based session-cookie-theft/session-hijacking risk, and recommends updating affected products. The claim is properly bounded as operational context.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A2",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "The factual core of A2 is supported by E_04_B9A3190D9CA152A3: IBM X-Force 2024 reports security misconfigurations as the most observed web-application risk and identifies allowing concurrent user sessions at 15% of misconfiguration findings as a condition that could weaken MFA through session hijacking. However, addressing the Round 2 focus, E_04 is a 2024 penetration-testing snapshot of observed misconfiguration prevalence. It does not report a temporal increase or decrease in THREAT_SESSION_HIJACKING NoP publication activity, NoI incident count/frequency, or any other directional threat-trajectory metric for the 2025-2027 forecast window. It therefore functions solely as static operational context, not direct directional forecast support, and A2's forecast_relation should be changed from SUPPORTS_FORECAST to NEUTRAL_CONTEXT.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A3",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "E_33_72E874215BF974DE directly supports A3 as written: it reports cutoff-constrained PMT_HTTPS title-term publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year, and it expressly states that this does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. The claim is properly limited to publication-activity support for the PMT NoP trajectory.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A4",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "note": "E_25_99857C4681E8FEE5 directly supports A4: NIST SP 800-53 Rev.5 includes a session-authenticity control intended to protect against man-in-the-middle attacks and session hijacking, including an enhancement to invalidate session identifiers at logout. The claim remains properly bounded as operational control context and does not overclaim causal effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      }
+    ],
+    "final_adjudications": [
+      {
+        "adjudication_id": "ADJ_R2_A2_RELATION_CONFIRMED",
+        "attack_claim_ids": [
+          "A2"
+        ],
+        "defense_claim_ids": [
+          "C_OBSERVED_SESSION_HIJACKING_MISCONFIG"
+        ],
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "outcome": "REVISE_ATTACK",
+        "rationale": "E_04_B9A3190D9CA152A3 supports the factual core of both claims: the 2024 IBM X-Force Threat Intelligence Index reports security misconfigurations as the most observed OWASP web application risk and identifies allowing concurrent user sessions, at 15% of misconfiguration findings, as a condition that could weaken MFA through session hijacking. In Round 2, both critics converge on the interpretive limit: E_04 is a 2024 penetration-testing snapshot and does not report a temporal increase or decrease in THREAT_SESSION_HIJACKING NoP publication activity, NoI incident count/frequency, or any other directional threat-trajectory metric for the 2025-2027 forecast window. Therefore the Defense's NEUTRAL_CONTEXT framing is better grounded, and the Attack's frozen Stage 1 A2 forecast_relation of SUPPORTS_FORECAST remains overclaiming and must be downgraded in the final post-assessment.",
+        "required_revision": "In the final post-assessment, change A2's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Retain the factual description of E_04_B9A3190D9CA152A3 as a 2024 IBM X-Force penetration-testing snapshot on misconfiguration prevalence and concurrent-user-session misconfigurations, but do not attribute direct directional support for the 2025-2027 THREAT_SESSION_HIJACKING NoP forecast to this record."
+      },
+      {
+        "adjudication_id": "ADJ_R2_A1_CISA_AGR",
+        "attack_claim_ids": [
+          "A1"
+        ],
+        "defense_claim_ids": [
+          "C_CISA_SESSION_HIJACKING_XSS_MITIGATION"
+        ],
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_10_AC5A58AF5E015229 directly supports the stated facts in both claims: CVE-2022-40631 in affected Siemens SCALANCE products, a cross-site scripting vulnerability that could result in stealing session cookies and session hijacking, Siemens' recommendation to update affected products, and CISA defensive measures including minimizing network exposure and using more secure remote-access methods such as VPNs. Both claims remain properly bounded as operational context and do not overclaim causal effectiveness or future threat trajectory.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_A3_PMT_TREND",
+        "attack_claim_ids": [
+          "A3"
+        ],
+        "defense_claim_ids": [
+          "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+          "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+          "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE"
+        ],
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_33_72E874215BF974DE directly supports the cited PMT_HTTPS publication-trend facts: title-term annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024; OLS slope of 1.6 works per year; first-to-last delta of 6; cutoff constraint to records deposited on or before 2024-12-31; and explicit disclaimers that the record does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. The record is also described as an external publication-activity validation axis independent of the Scopus-derived NoP model input. Both critics correctly limit the claim to directional publication-activity support, not deployed mitigation effectiveness.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_A4_NIST_AGR",
+        "attack_claim_ids": [
+          "A4"
+        ],
+        "defense_claim_ids": [
+          "C_SESSION_AUTHENTICITY_CONTROL"
+        ],
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_25_99857C4681E8FEE5 directly supports the stated NIST SP 800-53 Rev.5 content: a session-authenticity control intended to protect against man-in-the-middle attacks, session hijacking, and insertion of false information into sessions, with an enhancement to invalidate session identifiers at logout. Both claims are accurately bounded as operational control context and do not assert measured causal effectiveness.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_CPG_VOLUNTARY_CONTEXT",
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C_CPG_VOLUNTARY_CONTEXT"
+        ],
+        "evidence_ids": [
+          "E_23_6C42FC29A05ADCAE"
+        ],
+        "outcome": "ACCEPT_DEFENSE",
+        "rationale": "E_23_6C42FC29A05ADCAE supports the one-sided Defense claim that CISA CPGs are voluntarily adopted, prioritized cybersecurity practices for IT and OT, applicable across critical infrastructure sectors, and informed by observed threats. The surfaced chunk does not identify an HTTPS-specific practice or implementation, and the Defense claim is correctly bounded to that extent.",
+        "required_revision": null
+      }
+    ],
+    "resolved_claims": [],
+    "rounds": [
+      {
+        "attack_turn": {
+          "case_id": "main__session_hijacking__https",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record supplies the stated annual counts, OLS slope, and first-to-last delta, and its source contract permits directional publication-trend claims. It supports the PMT NoP direction only as publication-activity evidence, not as evidence of deployed mitigation effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_PMT_HTTPS_PUB_TREND_SUPPORT"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record explicitly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This scope limit is accurate and materially constrains operational interpretation of the PMT trend.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record explicitly describes the trend as an external publication-activity validation axis independent of the Scopus-derived NoP model input. The opponent claim is supported as written.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE"
+            },
+            {
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "note": "The NIST SP 800-53 Rev.5 chunk supports the statement that session-authenticity protection addresses man-in-the-middle attacks and session hijacking, including the enhancement to invalidate session identifiers at logout.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_SESSION_AUTHENTICITY_CONTROL"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "The IBM X-Force 2024 chunk supports the claim that security misconfigurations were the most observed web application risk and that allowing concurrent user sessions at 15% of findings could weaken MFA through session hijacking. This remains operational context rather than direct threat-trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_OBSERVED_SESSION_HIJACKING_MISCONFIG"
+            },
+            {
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "note": "The CISA/Siemens advisory chunk supports the stated XSS-to-session-cookie-theft/session-hijacking mechanism and the listed defensive measures, including updating affected products, minimizing network exposure, and using more secure remote-access methods such as VPNs.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_CISA_SESSION_HIJACKING_XSS_MITIGATION"
+            },
+            {
+              "evidence_ids": [
+                "E_23_6C42FC29A05ADCAE"
+              ],
+              "note": "The CISA CPG chunk supports the characterization of CPGs as voluntarily adopted, prioritized practices applicable to IT and OT across critical infrastructure. The cited chunk does not identify an HTTPS-specific practice or implementation.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_CPG_VOLUNTARY_CONTEXT"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__session_hijacking__https",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "note": "The supplied CISA/Siemens advisory record explicitly identifies CVE-2022-40631, affected Siemens SCALANCE products, the XSS-based session cookie theft / session hijacking risk, and Siemens' recommendation to update affected products. The claim is therefore directly grounded in the frozen Stage 0 evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "A1"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "The factual core of the claim is supported: IBM X-Force 2024 reports security misconfigurations as the most observed web application risk in its penetration-testing findings and specifically mentions allowing concurrent user sessions as a misconfiguration that could weaken MFA through session hijacking. However, this is operational threat context, not direct temporal evidence for the forecast threat-state NoP modality or trajectory. As written, the SUPPORTS_FORECAST relation is stronger than the evidence permits; it should be treated as neutral operational context rather than direct directional support for the frozen threat forecast.",
+              "response_type": "REVISE",
+              "target_claim_id": "A2"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref trend record directly reports the stated annual publication counts for PMT_HTTPS (4 in 2021, 3 in 2022, 1 in 2023, 10 in 2024), the OLS slope of 1.6 works/year, and explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. This is a valid directional publication-activity claim for the PMT NoP trajectory, though it remains bounded to publication activity.",
+              "response_type": "AGREE",
+              "target_claim_id": "A3"
+            },
+            {
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "note": "The cited NIST SP 800-53 Rev.5 control text directly states that session authenticity protection addresses man-in-the-middle attacks and session hijacking, and includes an enhancement to invalidate session identifiers at logout. The claim accurately reflects that operational control context.",
+              "response_type": "AGREE",
+              "target_claim_id": "A4"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_R1_A2_RELATION",
+              "attack_claim_ids": [
+                "A2"
+              ],
+              "defense_claim_ids": [
+                "C_OBSERVED_SESSION_HIJACKING_MISCONFIG"
+              ],
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "The factual content of A2 is accurately supported by E_04_B9A3190D9CA152A3: IBM X-Force 2024 does report security misconfigurations as the most observed OWASP web-application risk (30% of findings) and identifies allowing concurrent user sessions (15% of misconfiguration findings) as a condition that could weaken MFA through session hijacking. Both critics agree on this factual core. However, A2's forecast_relation of SUPPORTS_FORECAST overstates the evidentiary contribution of this record to the forecast. E_04 is a 2024 penetration-testing snapshot describing the prevalence of a misconfiguration class; it does not report a temporal increase or decrease in session-hijacking incidents, NoP publication activity, or any other directional threat-trajectory metric for the 2025–2027 forecast window. The Attack's own Stage 1 stance rationale (NO_DIRECTIONAL_EVIDENCE) concedes the absence of a direct temporal trend for the threat-state NoP modality. The Defense's own counterpart claim C_OBSERVED_SESSION_HIJACKING_MISCONFIG is correctly labeled NEUTRAL_CONTEXT, making the SUPPORTS_FORECAST label on A2 internally inconsistent with the Attack's broader assessment. The revision is therefore warranted.",
+              "required_revision": "In the final post-assessment, change A2's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. The IBM X-Force 2024 penetration-testing record (E_04_B9A3190D9CA152A3) documents the observed prevalence of concurrent-session misconfigurations as a static 2024 snapshot and does not establish a temporal trend, directional change, or causal link to the forecast THREAT_SESSION_HIJACKING NoP direction 'increasing' for 2025–2027. Retain the factual description of the misconfiguration findings but do not attribute directional-forecast support to this record."
+            },
+            {
+              "adjudication_id": "ADJ_R1_A1_CISA_AGR",
+              "attack_claim_ids": [
+                "A1"
+              ],
+              "defense_claim_ids": [
+                "C_CISA_SESSION_HIJACKING_XSS_MITIGATION"
+              ],
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree, and the surfaced evidence E_10_AC5A58AF5E015229 directly supports the stated facts: CVE-2022-40631 in Siemens SCALANCE devices, an XSS vulnerability that could result in stealing session cookies and session hijacking, and Siemens' recommendation to update affected products. The Defense's claim adds the broader CISA defensive measures (minimize network exposure, VPNs), which are also present in the advisory text. Both claims are accurate within the evidence boundary and carry no forecast-relation overclaim (both are NEUTRAL_CONTEXT / OPERATIONAL_INTERPRETATION).",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R1_A3_PMT_TREND",
+              "attack_claim_ids": [
+                "A3"
+              ],
+              "defense_claim_ids": [
+                "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+                "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+                "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE"
+              ],
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree on the Crossref PMT_HTTPS publication trend. E_33_72E874215BF974DE reports annual title-term counts (2021=4, 2022=3, 2023=1, 2024=10), OLS slope 1.6 works/year, first-to-last delta 6, and total_results 18, cutoff-constrained to records deposited on or before 2024-12-31. The record explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness, and is an external publication-activity validation axis independent of the Scopus-derived NoP model input. All three Defense claims and the Attack's A3 are accurately grounded in this record. The scope limitation is properly acknowledged by both sides. The record supports a directional publication-activity trend only; it does not validate deployed mitigation effectiveness. This is consistent across both critics.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R1_A4_NIST_AGR",
+              "attack_claim_ids": [
+                "A4"
+              ],
+              "defense_claim_ids": [
+                "C_SESSION_AUTHENTICITY_CONTROL"
+              ],
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree, and E_25_99857C4681E8FEE5 directly supports the stated content: NIST SP 800-53 Rev.5 includes a session-authenticity control that addresses man-in-the-middle attacks and session hijacking, with a control enhancement to invalidate session identifiers at logout. Both claims are labeled NEUTRAL_CONTEXT / OPERATIONAL_INTERPRETATION and do not overclaim causal effectiveness.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R1_CPG_AGR",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C_CPG_VOLUNTARY_CONTEXT"
+              ],
+              "evidence_ids": [
+                "E_23_6C42FC29A05ADCAE"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "One-sided Defense claim. E_23_6C42FC29A05ADCAE characterizes CISA CPGs as voluntarily adopted, prioritized cybersecurity practices for IT and OT across all critical infrastructure sectors, without identifying an HTTPS-specific practice. The Attack agreed with this claim in Round 1. The claim is accurately bounded to what the evidence states.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "main__session_hijacking__https",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [
+            {
+              "attack_claim_ids": [
+                "A2"
+              ],
+              "defense_claim_ids": [
+                "C_OBSERVED_SESSION_HIJACKING_MISCONFIG"
+              ],
+              "focus_id": "FR1_A2_RELATION",
+              "instruction": "Attack Feasibility: Confirm or contest the downgrade of A2's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Specifically, address whether E_04_B9A3190D9CA152A3 (2024 IBM X-Force penetration-testing findings on concurrent-session misconfigurations) provides any temporal-trend or directional-trajectory evidence for THREAT_SESSION_HIJACKING NoP in the 2025-2027 forecast window, or whether it functions solely as a static operational-context snapshot consistent with NEUTRAL_CONTEXT. Do not introduce new evidence; limit the response to the surfaced record."
+            }
+          ],
+          "overall_rationale": "The Round 1 exchange produced near-complete agreement on all factual content across the five surfaced evidence records. The single substantive dispute is the forecast_relation label on A2: the Defense's REVISE correctly identifies that E_04's 2024 penetration-testing snapshot of misconfiguration prevalence does not constitute direct directional support for the forecast threat-state NoP trajectory. The Attack's own Stage 1 stance (NO_DIRECTIONAL_EVIDENCE) is internally consistent with the revision. All other claims are supported by the surfaced evidence within their stated scope, and both critics acknowledge the publication-trend scope limitation. One focused Round 2 pass to confirm the A2 relation downgrade is sufficient to close the dispute; no additional evidence retrieval or reinterpretation is warranted.",
+          "round_action": "CONTINUE",
+          "round_index": 1
+        },
+        "round_index": 1
+      },
+      {
+        "attack_turn": {
+          "case_id": "main__session_hijacking__https",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record directly supplies the stated PMT_HTTPS title-term annual counts, OLS slope, and first-to-last delta. Its source contract permits directional_publication_trend claims, so it supports the forecast PMT NoP direction only as publication-activity evidence and does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_PMT_HTTPS_PUB_TREND_SUPPORT"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record expressly states that the publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. That scope limit is accurately stated and materially constrains any operational interpretation of the PMT_HTTPS trend.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record expressly describes the PMT_HTTPS trend as an external publication-activity validation axis independent of the Scopus-derived NoP model input. The claim is supported as written.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE"
+            },
+            {
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "note": "The cited NIST SP 800-53 Rev.5 chunk directly supports the stated session-authenticity control, its relevance to man-in-the-middle attacks and session hijacking, and the enhancement to invalidate session identifiers at logout.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_SESSION_AUTHENTICITY_CONTROL"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "The cited IBM X-Force 2024 chunk supports the stated factual core about security misconfigurations and concurrent user sessions. This confirms the required Round 1 revision of A2: E_04_B9A3190D9CA152A3 is a static 2024 penetration-testing snapshot and does not provide temporal-trend or directional-trajectory evidence for THREAT_SESSION_HIJACKING NoP over the 2025-2027 forecast window. It should remain neutral operational context, not direct directional support for the threat-state forecast.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_OBSERVED_SESSION_HIJACKING_MISCONFIG"
+            },
+            {
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "note": "The cited CISA/Siemens advisory supports the stated XSS-to-session-cookie-theft/session-hijacking mechanism and the defensive measures listed, including updating affected products, minimizing network exposure, and using more secure remote-access methods such as VPNs.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_CISA_SESSION_HIJACKING_XSS_MITIGATION"
+            },
+            {
+              "evidence_ids": [
+                "E_23_6C42FC29A05ADCAE"
+              ],
+              "note": "The cited CISA CPG chunk supports the characterization of CPGs as voluntarily adopted, prioritized cybersecurity practices for IT and OT across critical infrastructure. The cited chunk does not identify an HTTPS-specific practice or implementation, so the claim is appropriately bounded.",
+              "response_type": "AGREE",
+              "target_claim_id": "C_CPG_VOLUNTARY_CONTEXT"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__session_hijacking__https",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "note": "The frozen Stage 0 evidence directly supports A1: E_10_AC5A58AF5E015229 identifies CVE-2022-40631 in affected Siemens SCALANCE products, describes an XSS-based session-cookie-theft/session-hijacking risk, and recommends updating affected products. The claim is properly bounded as operational context.",
+              "response_type": "AGREE",
+              "target_claim_id": "A1"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "The factual core of A2 is supported by E_04_B9A3190D9CA152A3: IBM X-Force 2024 reports security misconfigurations as the most observed web-application risk and identifies allowing concurrent user sessions at 15% of misconfiguration findings as a condition that could weaken MFA through session hijacking. However, addressing the Round 2 focus, E_04 is a 2024 penetration-testing snapshot of observed misconfiguration prevalence. It does not report a temporal increase or decrease in THREAT_SESSION_HIJACKING NoP publication activity, NoI incident count/frequency, or any other directional threat-trajectory metric for the 2025-2027 forecast window. It therefore functions solely as static operational context, not direct directional forecast support, and A2's forecast_relation should be changed from SUPPORTS_FORECAST to NEUTRAL_CONTEXT.",
+              "response_type": "REVISE",
+              "target_claim_id": "A2"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "E_33_72E874215BF974DE directly supports A3 as written: it reports cutoff-constrained PMT_HTTPS title-term publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year, and it expressly states that this does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. The claim is properly limited to publication-activity support for the PMT NoP trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "A3"
+            },
+            {
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "note": "E_25_99857C4681E8FEE5 directly supports A4: NIST SP 800-53 Rev.5 includes a session-authenticity control intended to protect against man-in-the-middle attacks and session hijacking, including an enhancement to invalidate session identifiers at logout. The claim remains properly bounded as operational control context and does not overclaim causal effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "A4"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_R2_A2_RELATION_CONFIRMED",
+              "attack_claim_ids": [
+                "A2"
+              ],
+              "defense_claim_ids": [
+                "C_OBSERVED_SESSION_HIJACKING_MISCONFIG"
+              ],
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "E_04_B9A3190D9CA152A3 supports the factual core of both claims: the 2024 IBM X-Force Threat Intelligence Index reports security misconfigurations as the most observed OWASP web application risk and identifies allowing concurrent user sessions, at 15% of misconfiguration findings, as a condition that could weaken MFA through session hijacking. In Round 2, both critics converge on the interpretive limit: E_04 is a 2024 penetration-testing snapshot and does not report a temporal increase or decrease in THREAT_SESSION_HIJACKING NoP publication activity, NoI incident count/frequency, or any other directional threat-trajectory metric for the 2025-2027 forecast window. Therefore the Defense's NEUTRAL_CONTEXT framing is better grounded, and the Attack's frozen Stage 1 A2 forecast_relation of SUPPORTS_FORECAST remains overclaiming and must be downgraded in the final post-assessment.",
+              "required_revision": "In the final post-assessment, change A2's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Retain the factual description of E_04_B9A3190D9CA152A3 as a 2024 IBM X-Force penetration-testing snapshot on misconfiguration prevalence and concurrent-user-session misconfigurations, but do not attribute direct directional support for the 2025-2027 THREAT_SESSION_HIJACKING NoP forecast to this record."
+            },
+            {
+              "adjudication_id": "ADJ_R2_A1_CISA_AGR",
+              "attack_claim_ids": [
+                "A1"
+              ],
+              "defense_claim_ids": [
+                "C_CISA_SESSION_HIJACKING_XSS_MITIGATION"
+              ],
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_10_AC5A58AF5E015229 directly supports the stated facts in both claims: CVE-2022-40631 in affected Siemens SCALANCE products, a cross-site scripting vulnerability that could result in stealing session cookies and session hijacking, Siemens' recommendation to update affected products, and CISA defensive measures including minimizing network exposure and using more secure remote-access methods such as VPNs. Both claims remain properly bounded as operational context and do not overclaim causal effectiveness or future threat trajectory.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_A3_PMT_TREND",
+              "attack_claim_ids": [
+                "A3"
+              ],
+              "defense_claim_ids": [
+                "C_PMT_HTTPS_PUB_TREND_SUPPORT",
+                "C_PMT_HTTPS_PUB_TREND_SCOPE_LIMIT",
+                "C_PMT_HTTPS_PUB_TREND_INDEPENDENCE"
+              ],
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_33_72E874215BF974DE directly supports the cited PMT_HTTPS publication-trend facts: title-term annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024; OLS slope of 1.6 works per year; first-to-last delta of 6; cutoff constraint to records deposited on or before 2024-12-31; and explicit disclaimers that the record does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. The record is also described as an external publication-activity validation axis independent of the Scopus-derived NoP model input. Both critics correctly limit the claim to directional publication-activity support, not deployed mitigation effectiveness.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_A4_NIST_AGR",
+              "attack_claim_ids": [
+                "A4"
+              ],
+              "defense_claim_ids": [
+                "C_SESSION_AUTHENTICITY_CONTROL"
+              ],
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_25_99857C4681E8FEE5 directly supports the stated NIST SP 800-53 Rev.5 content: a session-authenticity control intended to protect against man-in-the-middle attacks, session hijacking, and insertion of false information into sessions, with an enhancement to invalidate session identifiers at logout. Both claims are accurately bounded as operational control context and do not assert measured causal effectiveness.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_CPG_VOLUNTARY_CONTEXT",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C_CPG_VOLUNTARY_CONTEXT"
+              ],
+              "evidence_ids": [
+                "E_23_6C42FC29A05ADCAE"
+              ],
+              "outcome": "ACCEPT_DEFENSE",
+              "rationale": "E_23_6C42FC29A05ADCAE supports the one-sided Defense claim that CISA CPGs are voluntarily adopted, prioritized cybersecurity practices for IT and OT, applicable across critical infrastructure sectors, and informed by observed threats. The surfaced chunk does not identify an HTTPS-specific practice or implementation, and the Defense claim is correctly bounded to that extent.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "main__session_hijacking__https",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [],
+          "overall_rationale": "The only substantive dispute carried into Round 2 was the evidentiary contribution of E_04_B9A3190D9CA152A3 to the threat-state forecast: whether A2's SUPPORTS_FORECAST label was justified. The Attack now explicitly confirms the Round 1 revision, and the Defense continues to require NEUTRAL_CONTEXT because E_04 is a static 2024 penetration-testing snapshot rather than a temporal trend record for THREAT_SESSION_HIJACKING NoP over 2025-2027. Therefore the required revision is retained, but no further debate is useful. All other adjudicated claims are accurately grounded within the surfaced evidence boundary and appropriately scope-limited: E_33 supports only directional publication activity for PMT_HTTPS, not deployment maturity or causal effectiveness; E_10 and E_25 support operational threat and control context; E_23 supports voluntary CPG context without HTTPS-specific implementation. The surfaced record still lacks direct exploitation-signal and threat NoP trend evidence, but that does not change the adjudication of the current claim-level dispute.",
+          "round_action": "STOP",
+          "round_index": 2
+        },
+        "round_index": 2
+      }
+    ],
+    "stance_changes": {
+      "attack_feasibility": 0,
+      "defense_robustness": 0
+    },
+    "unresolved_claims": []
+  },
+  "version": "CORRECTED"
+}

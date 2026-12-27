@@ -1,0 +1,213 @@
+{
+  "artifact_sha256": "f12e119184a8d5b2741ef0ebae02d26ba85e1890e90b15c7020c1abace06f347",
+  "assessments": {
+    "attack_feasibility": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "A1",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA/Siemens advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in affected SCALANCE switches could result in stealing session cookies and session hijacking, and it recommends updating affected products and limiting network exposure."
+        },
+        {
+          "claim_id": "A2",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application risk at 30% of total findings and that allowing concurrent user sessions accounted for 15% of those misconfiguration findings, a condition it says could weaken MFA through session hijacking."
+        },
+        {
+          "claim_id": "A3",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that exploitation of public-facing applications was identified in 29% of incidents, slightly higher than the share observed in 2022."
+        },
+        {
+          "claim_id": "A4",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 states that protecting session authenticity addresses session-level communications protection and includes protection against man-in-the-middle attacks, session hijacking, and insertion of false information, with an enhancement to invalidate session identifiers at logout."
+        },
+        {
+          "claim_id": "A5",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The Crossref cutoff-constrained PMT_HTTPS publication trend reports title-level annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works/year and a first-to-last delta of 6."
+        },
+        {
+          "claim_id": "A6",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref PMT_HTTPS trend is explicitly described as not establishing deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "A7",
+          "evidence_ids": [
+            "E_02_3AE1561299B667F5"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The DBIR 2023 appendix describes a VERIS-to-ATT&CK mapping intended to combine ATT&CK tactical technique detail with VERIS strategic breach coverage."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence contains direct directional evidence for PMT_HTTPS publication activity, but no supplied evidence directly reports a temporal change in the session-hijacking threat state's stated NoP modality, nor a direct two-sided relative movement between threat and PMT states. Therefore, no THREAT_TRAJECTORY or GAP_DIRECTION claim can decisively support or challenge the attack-side forecast.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "No supplied evidence directly reports a temporal change in session-hijacking threat publication activity, so the threat state's NoP increasing direction cannot be independently confirmed.",
+        "The required exploitation_signal evidence slot is missing; no supplied evidence reports realized exploitation of a specific session-hijacking vector close to the 2024-12-31 forecast origin.",
+        "The historical threat NoI and NoP features are unavailable, preventing direct validation of incident-frequency or publication-count trends for the threat state.",
+        "IBM X-Force 2024 reports a slight increase in public-facing application exploitation, but that increase is not specific to session hijacking and is not framed as a NoP publication-count trend.",
+        "The Crossref PMT_HTTPS trend measures title-level publication activity and explicitly excludes deployment maturity, operational effectiveness, and causal mitigation effectiveness, so it cannot be used to establish that HTTPS-related mitigation activity will change session-hijacking feasibility."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_robustness": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "A Crossref cutoff-constrained trend for PMT_HTTPS reports annual HTTPS title-term security publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with total_results 18 and OLS_slope 1.600000 works/year for records first deposited on or before 2024-12-31."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref HTTPS trend record explicitly states that the publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines a communications-session authenticity control that addresses session hijacking and includes an enhancement to invalidate session identifiers upon logout or other session termination."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA ICS advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in Siemens SCALANCE switches could result in session-cookie stealing and session hijacking, and it recommends updating affected products, protecting network access to devices, and using VPNs when remote access is required."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application security risk, accounting for 30% of total penetration-testing findings, and that allowing concurrent user sessions was a top offense within that category at 15%, which could weaken MFA through session hijacking."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The most direct ex-ante evidence for the forecasted PMT_HTTPS NoP direction is a cutoff-constrained HTTPS publication trend with a positive reported slope and a marked 2024 increase. This supports the forecast direction for the PMT NoP modality. The same evidence limits deployment-maturity and effectiveness interpretation, but no stronger contradictory PMT_TRAJECTORY or GAP_DIRECTION evidence is supplied.",
+        "supporting_claim_ids": [
+          "C1"
+        ]
+      },
+      "unresolved_questions": [
+        "Is there direct evidence in the supplied payload that HTTPS or session-authenticity controls were deployed, expanded, or assessed during the 2025-2027 forecast horizon?",
+        "What is the relationship between the Crossref HTTPS title-term publication trend and actual deployment maturity or operational mitigation of session hijacking?",
+        "Is there evidence directly comparing the forecast NoP trajectories of THREAT_SESSION_HIJACKING and PMT_HTTPS to independently validate the threat-minus-PMT gap direction?",
+        "Are there exploitation signals for session hijacking that would directly bear on the PMT forecast but are absent from the supplied payload?"
+      ],
+      "unsupported_specificity_detected": false
+    }
+  },
+  "case_id": "main__session_hijacking__https",
+  "constrained_output_schema_sha256": {
+    "attack_feasibility": "3efda283d0cb11501ecbb8e63979cf67ab7f2c989b4d9323307421488dd82627",
+    "defense_robustness": "ab1822289f22ca8b2e3e00a2152f87164e5c72df9d5795186aa0095ec08f418e"
+  },
+  "created_at": "2026-12-24T08:20:04.166426+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "input_fingerprint": "b8b451ae8782878b1d25024ea176b96ce5ae406b6f5924e7fb45391539efd2c1",
+  "output_schema_sha256": "178543c2e5a6753427c6effb6c69990e298f93c3f0a1aa11722d0f6380408ab9",
+  "prompt_hashes": {
+    "attack_feasibility_system_prompt_sha256": "49ec516d07355d1939571df13a9809c3da768d37bb2a09e00b3250dbea8371ae",
+    "defense_robustness_system_prompt_sha256": "aa9daa39d565b348267acbc5e87919d2949842f681597d5cb50e82629c80805f",
+    "stage1_user_prompt_sha256": "9a3058bf0340fe8b3346e7410195f297d60731817473b481bbd8e7a5640d1b55"
+  },
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 43,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage1-artifact-v4",
+  "semantic_validation_version": "stage1-semantic-validation-v4",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "a2723456f88aedf08deab141f8223a307725eeb98666e823c361c50bb8c48c36",
+  "stage1_output_sha256": "5c1ee7b05d4f130a5ad392691c3a1679458ee78e122175450b5f9d9625acf3dc"
+}

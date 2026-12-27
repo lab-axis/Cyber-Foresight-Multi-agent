@@ -1,0 +1,77 @@
+{
+  "assessment": {
+    "case_id": "main__session_hijacking__https",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_13A684B424C1D15B"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The supplied Crossref cutoff-constrained record for PMT=HTTPS reports annual HTTPS security publication counts of 14 in 2021, 8 in 2022, 8 in 2023, and 15 in 2024, with OLS slope 0.300000 works/year and first-to-last delta 1."
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53 Rev.5 describes a session-authenticity control for protecting communications sessions against man-in-the-middle attacks, session hijacking, and insertion of false information, including invalidating session identifiers at logout."
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force 2024 reports security misconfigurations as the most observed OWASP web application risk, and identifies allowing concurrent user sessions at 15% of findings as a top misconfiguration offense that could weaken MFA through session hijacking."
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA advisory ICSA-22-286-15 reports an XSS vulnerability in affected Siemens SCALANCE switch products that could result in stealing session cookies and session hijacking, and recommends updating affected products and minimizing network exposure."
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_23_6C42FC29A05ADCAE"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA CPG materials describe the CPGs as voluntarily adopted, prioritized cybersecurity practices for IT and OT intended to reduce risk."
+      }
+    ],
+    "critic_type": "defense_robustness",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 1,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "SUPPORT_DOMINATES",
+      "rationale": "The only direct PMT-trajectory evidence in the payload is the Crossref HTTPS publication-activity trend, which reports a positive OLS slope and a higher 2024 count than the prior two years. This supports the forecast PMT NoP direction of increasing, while remaining limited because the record is publication activity and does not establish deployment maturity or operational effectiveness.",
+      "supporting_claim_ids": [
+        "C1"
+      ]
+    },
+    "unresolved_questions": [
+      "Does the small positive Crossref HTTPS publication trend, with 45 total records and OLS slope 0.3 works/year, sufficiently support the forecast PMT NoP direction reversal from decreasing to increasing over 2025-2027?",
+      "What direct implementation, adoption, or deployment evidence for HTTPS as a session-hijacking mitigation is absent before the 2024-12-31 cutoff?",
+      "What threat-side NoP publication-activity evidence would be needed to validate the forecast gap direction of threat_minus_pmt decreasing?",
+      "What exploitation-signal evidence for session hijacking is missing from the supplied payload?"
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "assessment_sha256": "c610227b7d500472a804a90276ea57d4c4e37f0c7675f3075789bdb61ed1a44b",
+  "case_id": "main__session_hijacking__https",
+  "checkpoint_sha256": "7e742a39161e8ee2b0cea417ef553f6c5ce6ea0a974f1de0f5f7ea3b56cd51c1",
+  "created_at": "2026-12-24T10:17:37.088679+00:00",
+  "critic_type": "defense_robustness",
+  "input_fingerprint": "8240bbe50a1e431e878a164b5a8d810e306ce13b9cba59c4de7637ba2cc0fa96",
+  "schema_version": "stage1-critic-checkpoint-v4"
+}

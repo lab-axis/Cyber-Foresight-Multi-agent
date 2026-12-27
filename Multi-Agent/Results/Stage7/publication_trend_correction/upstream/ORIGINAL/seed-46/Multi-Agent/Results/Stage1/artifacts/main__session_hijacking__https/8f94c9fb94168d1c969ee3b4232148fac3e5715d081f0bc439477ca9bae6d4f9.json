@@ -1,0 +1,187 @@
+{
+  "artifact_sha256": "4b84f6a4d26ef146934083c55e7218a362206e774bb8abad92eee502d1e0f564",
+  "assessments": {
+    "attack_feasibility": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "A1",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA/Siemens CSAF ICSA-22-286-15 reports CVE-2022-40631, a cross-site scripting vulnerability in affected SCALANCE products, that a threat actor could use to steal session cookies and perform session hijacking."
+        },
+        {
+          "claim_id": "A2",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports security misconfigurations as the most observed OWASP web application risk globally, accounting for 30% of total findings, with allowing concurrent user sessions in 15% of misconfiguration findings described as able to weaken MFA through session hijacking; it also reports exploitation of public-facing applications in 29% of 2024 incidents, slightly higher than 2022."
+        },
+        {
+          "claim_id": "A3",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev. 5 defines a session authenticity control intended to protect against man-in-the-middle attacks, session hijacking, and insertion of false information into sessions, with an enhancement to invalidate session identifiers upon user logout or other session termination."
+        },
+        {
+          "claim_id": "A4",
+          "evidence_ids": [
+            "E_33_13A684B424C1D15B"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Crossref cutoff-constrained publication trend for PMT HTTPS reports annual publication counts of 14 in 2021, 8 in 2022, 8 in 2023, and 15 in 2024, with OLS slope 0.3 works/year, first-to-last delta 1, and total 45 records, while stating that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence documents session-hijacking mechanisms, observed web-application weaknesses, and mitigation guidance, but it does not provide a direct temporal trend for the threat-state modality stated in the payload, which is NoP. There is no supplied temporal session-hijacking publication trend or incident-frequency trend for the threat side, and the only directional publication-trend record is for PMT_HTTPS. Because the attack stance must be based on THREAT_TRAJECTORY or GAP_DIRECTION evidence, no decisive directional evidence is available.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "What direct temporal evidence exists for an increase or decrease in session-hijacking threat NoP publication activity or NoI incident frequency, given that the historical threat NoI and NoP fields are unavailable in the forecast input?",
+        "How many of the 2024 concurrent-user-session misconfiguration findings reported by IBM X-Force were actually exploited for session hijacking or resulted in successful session takeover?",
+        "What evidence directly measures the relative movement between the session-hijacking threat NoP state and the PMT_HTTPS NoP state needed to evaluate the forecasted negative, widening threat-minus-PMT gap?",
+        "What evidence demonstrates deployment maturity or operational effectiveness of HTTPS/secure-session controls corresponding to PMT_HTTPS beyond publication-activity counts?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_robustness": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "evidence_ids": [
+            "E_33_13A684B424C1D15B"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The cutoff-constrained Crossref record for PMT_HTTPS reports HTTPS security publication counts of 14 in 2021, 8 in 2022, 8 in 2023, and 15 in 2024, with an OLS slope of 0.300 works per year and a first-to-last delta of 1."
+        },
+        {
+          "claim_id": "D2",
+          "evidence_ids": [
+            "E_33_13A684B424C1D15B"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied Crossref publication-trend record states that the HTTPS publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "D3",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 specifies a control to protect the authenticity of communications sessions, identifies protection against man-in-the-middle attacks, session hijacking, and insertion of false information, and includes invalidating session identifiers at logout or other session termination."
+        },
+        {
+          "claim_id": "D4",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application risk, and that concurrent user sessions could weaken MFA through session hijacking while excessive session timeouts were also observed."
+        },
+        {
+          "claim_id": "D5",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA ICS advisory ICSA-22-286-15 describes a cross-site scripting vulnerability in Siemens SCALANCE switches that could result in stealing of session cookies and session hijacking, and recommends updating affected products and protecting network access to control-system devices."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The only direct PMT-specific directional evidence in the payload is the Crossref HTTPS publication-trend record, which shows a small positive temporal publication-activity trend and supports the forecasted PMT NoP increasing direction without establishing deployment maturity or mitigation effectiveness.",
+        "supporting_claim_ids": [
+          "D1"
+        ]
+      },
+      "unresolved_questions": [
+        "The payload identifies exploitation_signal as a missing evidence slot; no supplied evidence directly observes exploitation of session hijacking in the forecast horizon.",
+        "No supplied evidence directly reports HTTPS deployment maturity, implementation prevalence, or operational effectiveness for 2025-2027.",
+        "The supplied threat records describe observed session hijacking but do not provide a directional NoP threat trend for 2025-2027, so direct support for the yearly gap values is absent.",
+        "The historical PMT_HTTPS NoP input shows recent_direction decreasing with latest z -0.194 for 2024-12, while pmt_state direction is increasing; no supplied evidence explains this reversal.",
+        "The Crossref HTTPS publication trend is small and non-monotonic; whether it is sufficient to support a positive PMT NoP trajectory beyond publication activity is unresolved.",
+        "The NIST session-authenticity control evidence does not explicitly name HTTPS, so its direct mapping to PMT_HTTPS deployment is unresolved."
+      ],
+      "unsupported_specificity_detected": false
+    }
+  },
+  "case_id": "main__session_hijacking__https",
+  "constrained_output_schema_sha256": {
+    "attack_feasibility": "ddb2991b98aba74822531b7643edcd0cd5163b2cd88cfecdbfcd0d58b79aabd0",
+    "defense_robustness": "36a6c2e64346b399d94a371212a8a47d80254e02a476f4f82cbbe387af767b25"
+  },
+  "created_at": "2026-12-24T13:20:12.453509+00:00",
+  "forecast_data_sha256": "eebdff04a3bcb6f57bb4759c5f98440bf42938efab274022b5e3ac2cd868f833",
+  "input_fingerprint": "8f94c9fb94168d1c969ee3b4232148fac3e5715d081f0bc439477ca9bae6d4f9",
+  "output_schema_sha256": "178543c2e5a6753427c6effb6c69990e298f93c3f0a1aa11722d0f6380408ab9",
+  "prompt_hashes": {
+    "attack_feasibility_system_prompt_sha256": "49ec516d07355d1939571df13a9809c3da768d37bb2a09e00b3250dbea8371ae",
+    "defense_robustness_system_prompt_sha256": "aa9daa39d565b348267acbc5e87919d2949842f681597d5cb50e82629c80805f",
+    "stage1_user_prompt_sha256": "9a3058bf0340fe8b3346e7410195f297d60731817473b481bbd8e7a5640d1b55"
+  },
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 46,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage1-artifact-v4",
+  "semantic_validation_version": "stage1-semantic-validation-v4",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "6a4b7cb10d09f6b120e2783bf1bb0957dd7cd53c66243135af329756876c5170",
+  "stage1_output_sha256": "a8e6940d126d995a51b64a9b92ba58ff007d48777d14f1ecb8448058e2997e5a"
+}

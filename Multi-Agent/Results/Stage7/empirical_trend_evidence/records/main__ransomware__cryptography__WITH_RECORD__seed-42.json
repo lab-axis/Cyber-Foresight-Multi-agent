@@ -1,0 +1,168 @@
+{
+  "added_evidence": [
+    {
+      "allowed_claim_types": [
+        "observed_threat_pattern",
+        "directional_threat_trend"
+      ],
+      "available_at": "2024-03-06",
+      "content": "The number of ransomware incidents reported to the FBI Internet Crime Complaint Center decreased from 3,729 in 2021 to 2,385 in 2022 and increased to 2,825 in 2023. The figures count complaints received by IC3 and can include duplicates; most IC3 complaints come from the United States and the United Kingdom. They do not measure attack size, severity or loss, and a change in reporting behavior can affect them.",
+      "content_hash": "217b40d5412d56e60211c1ce9abbdcff951b4129a00a4f83494990df9ab1636b",
+      "evidence_chain_id": null,
+      "evidence_date": "2023-12-31",
+      "evidence_id": "E_R2I_217B40D5412D56E6",
+      "evidence_type": "annual_report_count",
+      "pmt_ids": [],
+      "prohibited_claim_types": [
+        "exact_future_probability",
+        "attack_magnitude",
+        "attack_severity"
+      ],
+      "publication_date": "2024-03-06",
+      "retrieval_role": "neutral_candidate",
+      "source": "FBI Internet Crime Complaint Center (IC3), 2023 Internet Crime Report",
+      "source_document_id": "fbi-ic3-2023",
+      "source_family": "B",
+      "source_locator": "page:22",
+      "source_registry_id": "R2I",
+      "source_snapshot_id": "round2-threat-trends-v1",
+      "threat_ids": [
+        "THREAT_RANSOMWARE"
+      ]
+    }
+  ],
+  "assessment": {
+    "case_id": "main__ransomware__cryptography",
+    "claims": [
+      {
+        "claim_id": "ATTACK_CLAIM_001",
+        "evidence_ids": [
+          "E_R2I_217B40D5412D56E6"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "FBI IC3 reported ransomware incidents increased from 2,385 in 2022 to 2,825 in 2023, providing a direct recent increase in reported ransomware incident count relevant to the NoI threat modality."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_002",
+        "evidence_ids": [
+          "E_R2I_217B40D5412D56E6"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "FBI IC3 reported ransomware incidents decreased from 3,729 in 2021 to 2,385 in 2022, providing a direct prior-year decrease in the same reported ransomware incident count series."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_003",
+        "evidence_ids": [
+          "E_R2I_217B40D5412D56E6"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The FBI IC3 ransomware figures count complaints received by IC3, can include duplicates, and can be affected by changes in reporting behavior."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_004",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force reported that ransomware accounted for 17% of incidents remediated in 2022, had held the top spot since at least 2020, and that extortion was the most common attack impact at 27%."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_005",
+        "evidence_ids": [
+          "E_08_510579F0D776F3BE"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA KEV records CVE-2022-27593 in QNAP Photo Station as observed being utilized in a Deadbolt ransomware campaign, indicating a realized ransomware exploitation signal."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_006",
+        "evidence_ids": [
+          "E_03_0BAA7B22596028F4"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends reports a global median dwell time of 16 days in 2022, down from 21 days in the prior report, and reports ransomware intrusions with a median dwell time of 9 days in 2022 compared with 5 days reported in M-Trends 2022."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_007",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "A Crossref cutoff-constrained publication trend for PMT_CRYPTOGRAPHY reports annual publication counts of 210 in 2021, 254 in 2022, 272 in 2023, and 330 in 2024, with an OLS slope of 37.8 works per year."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_008",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The Crossref PMT publication trend explicitly does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness for the cryptography PMT."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_009",
+        "evidence_ids": [
+          "E_31_6C5988FD2D0D8867"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "EU NIS2 recitals state that the Union has faced an exponential increase in ransomware attacks in recent years and identify ransomware-as-a-service, cryptocurrencies, and supply-chain attacks as contributing drivers."
+      },
+      {
+        "claim_id": "ATTACK_CLAIM_010",
+        "evidence_ids": [
+          "E_23_AC2A498B747552DF",
+          "E_24_223CAC714FDE427B"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA CPG and NIST CSF 2.0 frame ransomware as a significant organizational cyber risk and describe scoping organizational profiles to countering ransomware threats."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [
+        "ATTACK_CLAIM_002"
+      ],
+      "decision": "BALANCED",
+      "rationale": "The strongest direct NoI evidence is mixed: the same FBI IC3 count series shows a recent increase from 2022 to 2023, supporting an increasing threat trajectory, but also shows a prior decrease from 2021 to 2022, challenging a sustained increase. Capability, persistence, and regulatory context make ransomware operationally plausible but do not independently establish future NoI growth, and no supplied evidence directly measures the 2025-2027 Threat minus PMT gap trajectory.",
+      "supporting_claim_ids": [
+        "ATTACK_CLAIM_001"
+      ]
+    },
+    "unresolved_questions": [
+      "No supplied evidence provides a post-2023, cutoff-consistent observed ransomware incident count or frequency that would directly validate the forecasted 2025-2027 NoI increase.",
+      "No supplied evidence directly measures the relative movement of Threat NoI and PMT NoP needed to validate the forecasted Threat-minus-PMT gap direction or gap slope for 2025-2027.",
+      "It is unresolved whether the FBI IC3 count changes reflect true changes in ransomware incident frequency or changes in reporting behavior, duplication, or complaint volume.",
+      "It is unresolved whether the Mandiant dwell-time changes reflect improved detection, changed adversary behavior, or differences in incident population, and therefore what effect they have on future ransomware incident frequency."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__ransomware__cryptography",
+  "condition": "WITH_RECORD",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T00:30:46+00:00",
+  "forecast_data_sha256": "f0c6a9381d8d56402d5a2ef3f887207ccdc08bb9290815c07f18cd6101b88e51",
+  "forecast_direction": "increasing",
+  "modality": "NoI",
+  "record_direction": "mixed",
+  "seconds_last_attempt": 210.1,
+  "seed": 42,
+  "sha256": "fe87334c867fc71c3f195fc12b64edc7a1de136046efa75a6ee088b0485268c3",
+  "threat": "Ransomware"
+}

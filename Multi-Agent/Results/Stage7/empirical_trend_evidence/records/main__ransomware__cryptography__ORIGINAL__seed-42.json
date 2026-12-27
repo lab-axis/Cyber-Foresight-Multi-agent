@@ -1,0 +1,124 @@
+{
+  "added_evidence": [],
+  "assessment": {
+    "case_id": "main__ransomware__cryptography",
+    "claims": [
+      {
+        "claim_id": "A_1",
+        "evidence_ids": [
+          "E_31_6C5988FD2D0D8867"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The EU NIS2 recital states that in recent years the Union has faced an exponential increase in ransomware attacks, with increasing frequency and severity associated with ransomware-as-a-service, cryptocurrencies, and the rise of supply-chain attacks."
+      },
+      {
+        "claim_id": "A_2",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "IBM X-Force reported that ransomware constituted a large share of 2022 remediated incidents at 17% and had held the top spot since at least 2020."
+      },
+      {
+        "claim_id": "A_3",
+        "evidence_ids": [
+          "E_03_0BAA7B22596028F4"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends reported that intrusions involving ransomware had a median dwell time of 9 days in 2022, compared with 5 days in the prior M-Trends report, while the global median dwell time decreased from 21 to 16 days."
+      },
+      {
+        "claim_id": "A_4",
+        "evidence_ids": [
+          "E_08_510579F0D776F3BE"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "CISA KEV records that CVE-2022-27593, a QNAP Photo Station vulnerability, was observed being utilized in a Deadbolt ransomware campaign."
+      },
+      {
+        "claim_id": "A_5",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The Crossref cutoff-constrained publication trend reports that security-cryptography annual publication counts increased from 210 in 2021 to 330 in 2024, with an OLS slope of 37.8 works per year."
+      },
+      {
+        "claim_id": "A_6",
+        "evidence_ids": [
+          "E_16_E7BB108A85B71262"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST AI 100-4 discusses cryptographic hashes, perceptual hashes, and digital signatures as provenance and authentication approaches for linking content to metadata."
+      },
+      {
+        "claim_id": "A_7",
+        "evidence_ids": [
+          "E_26_A710FE8084614182"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53A provides assessment objectives for cryptographic protection and cryptographic key establishment and management controls."
+      },
+      {
+        "claim_id": "A_8",
+        "evidence_ids": [
+          "E_24_223CAC714FDE427B"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST CSF 2.0 gives an example of scoping an Organizational Profile to countering ransomware threats and handling ransomware incidents involving financial systems."
+      },
+      {
+        "claim_id": "A_9",
+        "evidence_ids": [
+          "E_23_AC2A498B747552DF"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The CISA CPG letter identifies ransomware as part of the cybersecurity risk context motivating prioritized investment in impactful protections."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "NO_DIRECTIONAL_EVIDENCE",
+      "rationale": "No supplied evidence record both explicitly reports a temporal change in ransomware incident count or frequency and carries a source contract that permits directional_threat_trend for the Threat state. The EU NIS2 recital reports increasing ransomware frequency, but its allowed claim types are legal/regulatory and it is therefore reclassified as contextual background and excluded from stance determination. X-Force share and persistence evidence, Mandiant dwell-time evidence, and KEV exploitation evidence bear on operational interpretation rather than directly on the Threat NoI trajectory. The Crossref publication trend supports the PMT NoP trajectory but cannot determine the Attack stance. No GAP_DIRECTION claim is available because the relative movement of the Threat and PMT forecast-state modalities is not affirmatively grounded by a permitted directional Threat trend together with a directional PMT trend in a form usable for this Critic.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "Whether the supplied historical NoI direction, which is decreasing as of 2024-12, reflects a genuine deceleration in ransomware incident count or a reporting, modeling, or scope artifact.",
+      "Whether the EU-scoped 2022 recital of increasing ransomware frequency can be used as direct support for the broader forecasted threat trajectory without a source contract that permits directional_threat_trend.",
+      "Whether the confirmed ransomware exploitation record and enduring prevalence evidence are sufficient to indicate 2025-2027 incident-count growth rather than persistence at an elevated level.",
+      "Whether the Crossref cryptography publication trend indicates deployment maturity or operational effectiveness of cryptographic mitigations, or only publication activity.",
+      "Whether there is any direct comparative evidence linking the ransomware NoI trajectory to the cryptography NoP trajectory to validate the forecasted increasing threat-minus-PMT gap."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__ransomware__cryptography",
+  "condition": "ORIGINAL",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T00:27:16+00:00",
+  "forecast_data_sha256": "b5d98e4027c30257f82b3f1f518ce67b84d008b938bb7d077631c01505034b5e",
+  "forecast_direction": "increasing",
+  "modality": "NoI",
+  "record_direction": null,
+  "seconds_last_attempt": 251.4,
+  "seed": 42,
+  "sha256": "3e087a87d7b7fd67e3c3682728d7bf1c3241cd02b038b3d3a8f04ce741f5c915",
+  "threat": "Ransomware"
+}

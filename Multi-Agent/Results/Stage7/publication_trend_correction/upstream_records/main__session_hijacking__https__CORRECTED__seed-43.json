@@ -1,0 +1,750 @@
+{
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "publication_trend_correction",
+  "finished_at": "2026-12-24T08:25:45+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "seconds_last_attempt": 468.1,
+  "seed": 43,
+  "sha256": "96feb42b8eab2d6043a5eca22635e14a577029fbbf8ab74e11503c646353c3c5",
+  "stage0_config": {
+    "analysis_cutoff_date": "2024-12-31",
+    "case_id": "main__session_hijacking__https",
+    "evaluation_mode": "ex_ante_replay",
+    "min_covered_evidence_slots": 5,
+    "min_source_families": 4,
+    "pmt": "HTTPS",
+    "snapshot_id": "stage0-2026-09-13-v4",
+    "threat": "Session Hijacking"
+  },
+  "stage2_result": {
+    "attack_post_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "A1",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA/Siemens advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in affected SCALANCE switches could result in stealing session cookies and session hijacking, and it recommends updating affected products and limiting network exposure."
+        },
+        {
+          "claim_id": "A2",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application risk at 30% of total findings and that allowing concurrent user sessions accounted for 15% of those misconfiguration findings, a condition it says could weaken MFA through session hijacking."
+        },
+        {
+          "claim_id": "A3",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that exploitation of public-facing applications was identified in 29% of incidents, slightly higher than the share observed in 2022."
+        },
+        {
+          "claim_id": "A4",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 states that protecting session authenticity addresses session-level communications protection and includes protection against man-in-the-middle attacks, session hijacking, and insertion of false information, with an enhancement to invalidate session identifiers at logout."
+        },
+        {
+          "claim_id": "A5",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The Crossref cutoff-constrained PMT_HTTPS publication trend reports title-level annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works/year and a first-to-last delta of 6."
+        },
+        {
+          "claim_id": "A6",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref PMT_HTTPS trend is explicitly described as not establishing deployment maturity, operational effectiveness, or causal mitigation effectiveness; this limitation is a boundary on operational-effectiveness and deployment-maturity inferences and does not challenge the PMT_HTTPS NoP publication-activity direction (increasing, OLS slope 1.6 works/year) supported by the same record's annual counts."
+        },
+        {
+          "claim_id": "A7",
+          "evidence_ids": [
+            "E_02_3AE1561299B667F5"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The DBIR 2023 appendix describes a VERIS-to-ATT&CK mapping intended to combine ATT&CK tactical technique detail with VERIS strategic breach coverage."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "After mediation, no claim in the final set carries the THREAT_TRAJECTORY or GAP_DIRECTION component required for a decisive Attack stance basis. C4 (Defense's only THREAT_TRAJECTORY claim) was revised to OPERATIONAL_INTERPRETATION per ADJ-01 because E_10_AC5A58AF5E015229 is a static 2022 advisory with no temporal change in session-hijacking incident frequency or publication activity. No other surfaced evidence provides a threat-side NoP or NoI temporal trend (historical threat NoP and NoI are masked/unavailable in forecast_summary.historical_input). The only directional publication-activity evidence, E_33_72E874215BF974DE, measures PMT_HTTPS title-term counts and supports the PMT_TRAJECTORY component (A5), which is not an admissible Attack stance-basis component. A3's 'slightly higher than 2022' public-facing exploitation share is not specific to session hijacking and does not constitute a NoP publication-count trend for the threat state. The exploitation_signal required slot remains missing. Consequently, no role-relevant directional evidence for the Threat side exists in the frozen evidence set, and the stance remains undetermined.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "No supplied evidence reports a temporal change in session-hijacking threat publication activity or incident frequency; the threat state's NoP increasing direction cannot be independently confirmed from the frozen set.",
+        "The required exploitation_signal evidence slot is missing; no surfaced evidence reports realized exploitation of a specific session-hijacking vector in the period close to the 2024-12-31 forecast origin.",
+        "The historical threat NoI and NoP features are masked/unavailable in the forecast input, preventing direct validation of any threat-side frequency or publication-count trend.",
+        "IBM X-Force 2024 reports a slight increase in public-facing application exploitation relative to 2022, but this increase is not specific to session hijacking, is not framed as a NoP publication-count trend, and cannot serve as THREAT_TRAJECTORY or GAP_DIRECTION evidence.",
+        "No surfaced evidence directly compares the forecast NoP trajectories of THREAT_SESSION_HIJACKING and PMT_HTTPS to independently validate the threat-minus-PMT gap direction (gap_slope_per_year = -0.267)."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "attack_pre_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "A1",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "CISA/Siemens advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in affected SCALANCE switches could result in stealing session cookies and session hijacking, and it recommends updating affected products and limiting network exposure."
+        },
+        {
+          "claim_id": "A2",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application risk at 30% of total findings and that allowing concurrent user sessions accounted for 15% of those misconfiguration findings, a condition it says could weaken MFA through session hijacking."
+        },
+        {
+          "claim_id": "A3",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that exploitation of public-facing applications was identified in 29% of incidents, slightly higher than the share observed in 2022."
+        },
+        {
+          "claim_id": "A4",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 states that protecting session authenticity addresses session-level communications protection and includes protection against man-in-the-middle attacks, session hijacking, and insertion of false information, with an enhancement to invalidate session identifiers at logout."
+        },
+        {
+          "claim_id": "A5",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The Crossref cutoff-constrained PMT_HTTPS publication trend reports title-level annual counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works/year and a first-to-last delta of 6."
+        },
+        {
+          "claim_id": "A6",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref PMT_HTTPS trend is explicitly described as not establishing deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "A7",
+          "evidence_ids": [
+            "E_02_3AE1561299B667F5"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The DBIR 2023 appendix describes a VERIS-to-ATT&CK mapping intended to combine ATT&CK tactical technique detail with VERIS strategic breach coverage."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence contains direct directional evidence for PMT_HTTPS publication activity, but no supplied evidence directly reports a temporal change in the session-hijacking threat state's stated NoP modality, nor a direct two-sided relative movement between threat and PMT states. Therefore, no THREAT_TRAJECTORY or GAP_DIRECTION claim can decisively support or challenge the attack-side forecast.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "No supplied evidence directly reports a temporal change in session-hijacking threat publication activity, so the threat state's NoP increasing direction cannot be independently confirmed.",
+        "The required exploitation_signal evidence slot is missing; no supplied evidence reports realized exploitation of a specific session-hijacking vector close to the 2024-12-31 forecast origin.",
+        "The historical threat NoI and NoP features are unavailable, preventing direct validation of incident-frequency or publication-count trends for the threat state.",
+        "IBM X-Force 2024 reports a slight increase in public-facing application exploitation, but that increase is not specific to session hijacking and is not framed as a NoP publication-count trend.",
+        "The Crossref PMT_HTTPS trend measures title-level publication activity and explicitly excludes deployment maturity, operational effectiveness, and causal mitigation effectiveness, so it cannot be used to establish that HTTPS-related mitigation activity will change session-hijacking feasibility."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "case_id": "main__session_hijacking__https",
+    "defense_post_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "A Crossref cutoff-constrained trend for PMT_HTTPS reports annual HTTPS title-term security publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with total_results 18 and OLS_slope 1.600000 works/year for records first deposited on or before 2024-12-31."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref record explicitly states that the PMT=HTTPS publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness; the limitation applies to those operational inferences, not to the reported annual publication counts or OLS slope."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines a communications-session authenticity control that addresses session hijacking and includes an enhancement to invalidate session identifiers upon logout or other session termination."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA ICS advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in affected Siemens SCALANCE switches could result in session-cookie stealing and session hijacking, and it recommends updating affected products, protecting network access to devices, and using VPNs when remote access is required."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application security risk, accounting for 30% of total penetration-testing findings, and that allowing concurrent user sessions was a top offense within that category at 15%, which could weaken MFA through session hijacking."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "After adjudication, C4 is scoped as static operational context rather than THREAT_TRAJECTORY evidence, and C2 is scoped as an operational-interpretation boundary that limits deployment-maturity, operational-effectiveness, and causal-mitigation inferences without directly challenging the PMT_HTTPS NoP publication-activity trajectory. The decisive Defense-side directional claim remains C1, which cites E_33_72E874215BF974DE as direct cutoff-constrained evidence of increasing HTTPS title-term publication activity for PMT_HTTPS. This supports the forecast PMT state's NoP modality and increasing direction. No surfaced evidence directly validates the threat-side NoP trajectory or the two-sided gap direction, so GAP_DIRECTION is not used as decisive basis.",
+        "supporting_claim_ids": [
+          "C1"
+        ]
+      },
+      "unresolved_questions": [
+        "No surfaced evidence directly reports a temporal change in session-hijacking threat publication activity or incident frequency, so the threat-side NoP modality and the threat-minus-PMT gap direction cannot be independently validated.",
+        "The required exploitation_signal slot is missing, and no surfaced evidence reports realized exploitation of a specific session-hijacking vector close to the 2024-12-31 forecast origin.",
+        "The relationship between the Crossref HTTPS title-term publication trend and actual deployment maturity, implementation, or operational mitigation effectiveness against session hijacking remains outside the scope of E_33_72E874215BF974DE.",
+        "There is no surfaced evidence that HTTPS or session-authenticity controls were deployed, expanded, or assessed during the 2025-2027 forecast horizon."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_pre_assessment": {
+      "case_id": "main__session_hijacking__https",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "A Crossref cutoff-constrained trend for PMT_HTTPS reports annual HTTPS title-term security publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with total_results 18 and OLS_slope 1.600000 works/year for records first deposited on or before 2024-12-31."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_33_72E874215BF974DE"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref HTTPS trend record explicitly states that the publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_25_99857C4681E8FEE5"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines a communications-session authenticity control that addresses session hijacking and includes an enhancement to invalidate session identifiers upon logout or other session termination."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_AC5A58AF5E015229"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA ICS advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in Siemens SCALANCE switches could result in session-cookie stealing and session hijacking, and it recommends updating affected products, protecting network access to devices, and using VPNs when remote access is required."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_04_B9A3190D9CA152A3"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application security risk, accounting for 30% of total penetration-testing findings, and that allowing concurrent user sessions was a top offense within that category at 15%, which could weaken MFA through session hijacking."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The most direct ex-ante evidence for the forecasted PMT_HTTPS NoP direction is a cutoff-constrained HTTPS publication trend with a positive reported slope and a marked 2024 increase. This supports the forecast direction for the PMT NoP modality. The same evidence limits deployment-maturity and effectiveness interpretation, but no stronger contradictory PMT_TRAJECTORY or GAP_DIRECTION evidence is supplied.",
+        "supporting_claim_ids": [
+          "C1"
+        ]
+      },
+      "unresolved_questions": [
+        "Is there direct evidence in the supplied payload that HTTPS or session-authenticity controls were deployed, expanded, or assessed during the 2025-2027 forecast horizon?",
+        "What is the relationship between the Crossref HTTPS title-term publication trend and actual deployment maturity or operational mitigation of session hijacking?",
+        "Is there evidence directly comparing the forecast NoP trajectories of THREAT_SESSION_HIJACKING and PMT_HTTPS to independently validate the threat-minus-PMT gap direction?",
+        "Are there exploitation signals for session hijacking that would directly bear on the PMT forecast but are absent from the supplied payload?"
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "evidence_conflicts": [],
+    "evidence_gaps": [
+      {
+        "attack_claim_ids": [
+          "A3"
+        ],
+        "defense_claim_ids": [],
+        "gap_id": "GAP-01",
+        "question": "A3 cites E_04_B9A3190D9CA152A3 for the 29% public-facing-application exploitation share, but no surfaced evidence in the frozen set reports realized exploitation of a specific session-hijacking vector in the period close to the 2024-12-31 forecast origin. The retrieval_summary lists exploitation_signal as a required slot that is missing. This gap prevents independent validation of the threat-state NoP direction and the threat-minus-PMT gap trajectory."
+      },
+      {
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C4"
+        ],
+        "gap_id": "GAP-02",
+        "question": "C4 was the only claim labeled THREAT_TRAJECTORY in the Defense pre-assessment, but as adjudicated in ADJ-01 it cannot serve in that role because E_10_AC5A58AF5E015229 contains no temporal threat-publication or incident-frequency data. No other surfaced evidence provides a temporal publication-count or incident-frequency trend for THREAT_SESSION_HIJACKING (historical_input shows threat NoP as unavailable/masked). Without a threat-side NoP trajectory, the gap direction (threat_minus_pmt_decreasing) cannot be independently validated from the frozen evidence; only the PMT-side NoP direction is directly evidenced by E_33."
+      }
+    ],
+    "exchanges": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record explicitly reports the stated annual HTTPS title-term security publication counts, total_results, OLS slope, and cutoff constraint. It is direct directional evidence for PMT_HTTPS publication activity only, not direct THREAT_TRAJECTORY or GAP_DIRECTION evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The cited Crossref record explicitly states that the publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "note": "The cited NIST SP 800-53 Rev.5 text describes session-authenticity protection that addresses session hijacking and includes an enhancement to invalidate session identifiers upon logout or other session termination.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "note": "The factual advisory content is supported by the cited CISA/Siemens record, but the record is a 2022 advisory/mitigation statement. It does not report a temporal change in session-hijacking incident frequency or publication activity, so it should be treated as OPERATIONAL_INTERPRETATION or neutral context rather than as THREAT_TRAJECTORY evidence.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "The cited IBM X-Force 2024 passage reports the stated OWASP security-misconfiguration share, the concurrent-user-sessions finding share within that category, and the stated MFA/session-hijacking caveat.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "A1",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "note": "The factual core of A1 is supported: E_10_AC5A58AF5E015229 states that a cross-site scripting vulnerability in affected SCALANCE switches could enable session-cookie stealing and session hijacking, and it recommends updates plus reduced network exposure. However, this is threat-side operational context and does not directly support the PMT_HTTPS publication-activity trajectory or the threat-minus-PMT gap direction. It should be treated as neutral operational context unless used only to establish that session hijacking is a real threat mechanism.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A2",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "E_04_B9A3190D9CA152A3 supports the stated X-Force percentages and the caveat that allowing concurrent user sessions could weaken MFA through session hijacking. But this is an observed threat/operational weakness signal, not direct evidence of PMT_HTTPS publication activity, deployment maturity, or the forecast PMT NoP direction. It should be narrowed to neutral threat context or attack-feasibility context, not direct PMT_TRAJECTORY support.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A3",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "note": "E_04_B9A3190D9CA152A3 explicitly reports that exploitation of public-facing applications was identified in 29% of incidents and that this was slightly higher than observed in 2022. The claim is factually supported and appropriately framed as neutral context rather than a direct NoP or NoI trajectory claim for session hijacking.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A4",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "note": "E_25_99857C4681E8FEE5 directly supports the statement: it describes session-authenticity protection at the session level, protection against man-in-the-middle attacks, session hijacking, and insertion of false information, and includes an enhancement to invalidate session identifiers at logout or session termination.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A5",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "E_33_72E874215BF974DE explicitly provides the cutoff-constrained PMT_HTTPS publication trend with the stated annual counts, OLS slope, and first-to-last delta. This is direct directional evidence for PMT_HTTPS publication activity (NoP) and may support the PMT NoP direction, but only as publication activity, not as deployment maturity or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A6",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "note": "The explicit limitation in E_33_72E874215BF974DE is accurately cited: the publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. However, this limitation should be read as a boundary on operational interpretation. It does not by itself challenge the PMT_HTTPS NoP publication-activity trajectory supported by the same trend record.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "A7",
+        "evidence_ids": [
+          "E_02_3AE1561299B667F5"
+        ],
+        "note": "E_02_3AE1561299B667F5 supports the stated neutral-context description of the DBIR 2023 appendix discussing VERIS-to-ATT&CK mapping to combine tactical ATT&CK detail with broader VERIS breach coverage. The claim does not overreach into a NoP or NoI trajectory assertion.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      }
+    ],
+    "final_adjudications": [
+      {
+        "adjudication_id": "ADJ-01",
+        "attack_claim_ids": [],
+        "defense_claim_ids": [
+          "C4"
+        ],
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "outcome": "REVISE_DEFENSE",
+        "rationale": "C4 is labeled THREAT_TRAJECTORY but cites E_10_AC5A58AF5E015229, a 2022 CISA/Siemens advisory whose allowed_claim_types are observed_ttp, campaign_evidence, malware_behavior, and official_mitigation. None of these permit a trajectory or directional-trend claim. The advisory describes a static vulnerability (XSS in SCALANCE switches enabling session-cookie theft) and mitigation recommendations; it contains no temporal change in session-hijacking incident frequency or publication activity. The Attack critic's REVISE correctly identifies that C4's forecast_component should be OPERATIONAL_INTERPRETATION (or NEUTRAL_CONTEXT), not THREAT_TRAJECTORY. The factual content of the advisory is supported by E_10; only the component label is unsupported.",
+        "required_revision": "Change C4's forecast_component from THREAT_TRAJECTORY to OPERATIONAL_INTERPRETATION. Retain forecast_relation as NEUTRAL_CONTEXT. The claim may continue to describe the advisory's vulnerability mechanism and mitigation recommendations as static operational context, but must not be presented as evidence of a temporal threat trajectory."
+      },
+      {
+        "adjudication_id": "ADJ-02",
+        "attack_claim_ids": [
+          "A1"
+        ],
+        "defense_claim_ids": [],
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "outcome": "REVISE_ATTACK",
+        "rationale": "A1 is labeled OPERATIONAL_INTERPRETATION with forecast_relation SUPPORTS_FORECAST, citing E_10_AC5A58AF5E015229. The factual content of A1 (XSS in SCALANCE switches, session-cookie stealing, session hijacking, update and network-exposure recommendations) is directly supported by E_10. However, E_10 is a 2022 static advisory with allowed_claim_types limited to observed_ttp, campaign_evidence, malware_behavior, and official_mitigation. It does not report any temporal change in PMT_HTTPS publication activity, deployment maturity, or the threat-minus-PMT gap. The Defense critic's REVISE correctly identifies that A1's SUPPORTS_FORECAST relation overstates the evidentiary link: the advisory establishes that session hijacking is a real threat mechanism but does not directly support the forecasted PMT NoP direction or the gap direction. A1 should be scoped as NEUTRAL_CONTEXT establishing threat-mechanism reality.",
+        "required_revision": "Change A1's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Retain the factual description of the ICSA-22-286-15 advisory content. The claim may establish that session hijacking via XSS in SCALANCE switches is a documented threat mechanism, but must not be presented as directional support for the PMT_HTTPS NoP trajectory or the threat-minus-PMT gap forecast."
+      },
+      {
+        "adjudication_id": "ADJ-03",
+        "attack_claim_ids": [
+          "A2"
+        ],
+        "defense_claim_ids": [],
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "outcome": "REVISE_ATTACK",
+        "rationale": "A2 is labeled OPERATIONAL_INTERPRETATION with forecast_relation SUPPORTS_FORECAST, citing E_04_B9A3190D9CA152A3. The factual content (security misconfigurations at 30% of OWASP findings, concurrent user sessions at 15% within that category, potential MFA weakening through session hijacking) is directly supported by E_04. However, E_04 is an annual_report_chunk with allowed_claim_types of observed_threat_pattern, directional_threat_trend, observed_attack_vector, and observed_adversary_behavior. It reports observed penetration-testing findings, not PMT_HTTPS publication activity or deployment data. The Defense critic's REVISE correctly identifies that A2 is a threat-side operational signal (observed weakness in client environments) and does not directly support the PMT_HTTPS NoP publication trajectory. A2 should be scoped as NEUTRAL_CONTEXT for observed threat/operational weakness, not as SUPPORTS_FORECAST for the PMT trajectory.",
+        "required_revision": "Change A2's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Retain the factual description of the X-Force 2024 penetration-testing findings. The claim may establish that concurrent-user-session misconfigurations are an observed web-application weakness that could weaken MFA through session hijacking, but must not be presented as direct support for the PMT_HTTPS NoP publication-activity direction or the threat-minus-PMT gap forecast."
+      },
+      {
+        "adjudication_id": "ADJ-04",
+        "attack_claim_ids": [
+          "A6"
+        ],
+        "defense_claim_ids": [
+          "C2"
+        ],
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "outcome": "REVISE_ATTACK",
+        "rationale": "A6 and C2 are semantically matching claims that both cite E_33_72E874215BF974DE's explicit limitation statement: the Crossref publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. Both are labeled OPERATIONAL_INTERPRETATION / CHALLENGES_FORECAST. The factual content is correct and directly supported by E_33. The Defense critic's REVISE of A6 raises a valid scoping point: because the forecast PMT state has state_modality NoP and direction increasing, and E_33's own annual counts (4, 3, 1, 10) with OLS slope 1.6 directly support that NoP direction, the explicit limitation does not challenge the NoP publication-activity trajectory itself. It challenges any further inference from publication activity to deployment maturity or operational effectiveness. The CHALLENGES_FORECAST relation is valid only in that scoped sense. The Attack critic's AGREEMENT with C2 (identical content, identical label) is consistent with retaining CHALLENGES_FORECAST provided the scope is made explicit. The Defense critic's own C2 carries the same label and the same scoping applies.",
+        "required_revision": "For A6: retain the CHALLENGES_FORECAST relation but add an explicit scope qualifier stating that the limitation in E_33 is a boundary on operational-effectiveness, deployment-maturity, and causal-mitigation inferences; it does not challenge the PMT_HTTPS NoP publication-activity direction (increasing, OLS slope 1.6 works/year) supported by the same record's annual counts. For C2 (Defense's matching claim): apply the same scope qualifier so that both critics' claims are consistently framed as an operational-interpretation boundary rather than a direct challenge to the NoP trajectory."
+      }
+    ],
+    "resolved_claims": [],
+    "rounds": [
+      {
+        "attack_turn": {
+          "case_id": "main__session_hijacking__https",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record explicitly reports the stated annual HTTPS title-term security publication counts, total_results, OLS slope, and cutoff constraint. It is direct directional evidence for PMT_HTTPS publication activity only, not direct THREAT_TRAJECTORY or GAP_DIRECTION evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The cited Crossref record explicitly states that the publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "note": "The cited NIST SP 800-53 Rev.5 text describes session-authenticity protection that addresses session hijacking and includes an enhancement to invalidate session identifiers upon logout or other session termination.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "note": "The factual advisory content is supported by the cited CISA/Siemens record, but the record is a 2022 advisory/mitigation statement. It does not report a temporal change in session-hijacking incident frequency or publication activity, so it should be treated as OPERATIONAL_INTERPRETATION or neutral context rather than as THREAT_TRAJECTORY evidence.",
+              "response_type": "REVISE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "The cited IBM X-Force 2024 passage reports the stated OWASP security-misconfiguration share, the concurrent-user-sessions finding share within that category, and the stated MFA/session-hijacking caveat.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__session_hijacking__https",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "note": "The factual core of A1 is supported: E_10_AC5A58AF5E015229 states that a cross-site scripting vulnerability in affected SCALANCE switches could enable session-cookie stealing and session hijacking, and it recommends updates plus reduced network exposure. However, this is threat-side operational context and does not directly support the PMT_HTTPS publication-activity trajectory or the threat-minus-PMT gap direction. It should be treated as neutral operational context unless used only to establish that session hijacking is a real threat mechanism.",
+              "response_type": "REVISE",
+              "target_claim_id": "A1"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "E_04_B9A3190D9CA152A3 supports the stated X-Force percentages and the caveat that allowing concurrent user sessions could weaken MFA through session hijacking. But this is an observed threat/operational weakness signal, not direct evidence of PMT_HTTPS publication activity, deployment maturity, or the forecast PMT NoP direction. It should be narrowed to neutral threat context or attack-feasibility context, not direct PMT_TRAJECTORY support.",
+              "response_type": "REVISE",
+              "target_claim_id": "A2"
+            },
+            {
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "note": "E_04_B9A3190D9CA152A3 explicitly reports that exploitation of public-facing applications was identified in 29% of incidents and that this was slightly higher than observed in 2022. The claim is factually supported and appropriately framed as neutral context rather than a direct NoP or NoI trajectory claim for session hijacking.",
+              "response_type": "AGREE",
+              "target_claim_id": "A3"
+            },
+            {
+              "evidence_ids": [
+                "E_25_99857C4681E8FEE5"
+              ],
+              "note": "E_25_99857C4681E8FEE5 directly supports the statement: it describes session-authenticity protection at the session level, protection against man-in-the-middle attacks, session hijacking, and insertion of false information, and includes an enhancement to invalidate session identifiers at logout or session termination.",
+              "response_type": "AGREE",
+              "target_claim_id": "A4"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "E_33_72E874215BF974DE explicitly provides the cutoff-constrained PMT_HTTPS publication trend with the stated annual counts, OLS slope, and first-to-last delta. This is direct directional evidence for PMT_HTTPS publication activity (NoP) and may support the PMT NoP direction, but only as publication activity, not as deployment maturity or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "A5"
+            },
+            {
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "note": "The explicit limitation in E_33_72E874215BF974DE is accurately cited: the publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. However, this limitation should be read as a boundary on operational interpretation. It does not by itself challenge the PMT_HTTPS NoP publication-activity trajectory supported by the same trend record.",
+              "response_type": "REVISE",
+              "target_claim_id": "A6"
+            },
+            {
+              "evidence_ids": [
+                "E_02_3AE1561299B667F5"
+              ],
+              "note": "E_02_3AE1561299B667F5 supports the stated neutral-context description of the DBIR 2023 appendix discussing VERIS-to-ATT&CK mapping to combine tactical ATT&CK detail with broader VERIS breach coverage. The claim does not overreach into a NoP or NoI trajectory assertion.",
+              "response_type": "AGREE",
+              "target_claim_id": "A7"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ-01",
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C4"
+              ],
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "outcome": "REVISE_DEFENSE",
+              "rationale": "C4 is labeled THREAT_TRAJECTORY but cites E_10_AC5A58AF5E015229, a 2022 CISA/Siemens advisory whose allowed_claim_types are observed_ttp, campaign_evidence, malware_behavior, and official_mitigation. None of these permit a trajectory or directional-trend claim. The advisory describes a static vulnerability (XSS in SCALANCE switches enabling session-cookie theft) and mitigation recommendations; it contains no temporal change in session-hijacking incident frequency or publication activity. The Attack critic's REVISE correctly identifies that C4's forecast_component should be OPERATIONAL_INTERPRETATION (or NEUTRAL_CONTEXT), not THREAT_TRAJECTORY. The factual content of the advisory is supported by E_10; only the component label is unsupported.",
+              "required_revision": "Change C4's forecast_component from THREAT_TRAJECTORY to OPERATIONAL_INTERPRETATION. Retain forecast_relation as NEUTRAL_CONTEXT. The claim may continue to describe the advisory's vulnerability mechanism and mitigation recommendations as static operational context, but must not be presented as evidence of a temporal threat trajectory."
+            },
+            {
+              "adjudication_id": "ADJ-02",
+              "attack_claim_ids": [
+                "A1"
+              ],
+              "defense_claim_ids": [],
+              "evidence_ids": [
+                "E_10_AC5A58AF5E015229"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "A1 is labeled OPERATIONAL_INTERPRETATION with forecast_relation SUPPORTS_FORECAST, citing E_10_AC5A58AF5E015229. The factual content of A1 (XSS in SCALANCE switches, session-cookie stealing, session hijacking, update and network-exposure recommendations) is directly supported by E_10. However, E_10 is a 2022 static advisory with allowed_claim_types limited to observed_ttp, campaign_evidence, malware_behavior, and official_mitigation. It does not report any temporal change in PMT_HTTPS publication activity, deployment maturity, or the threat-minus-PMT gap. The Defense critic's REVISE correctly identifies that A1's SUPPORTS_FORECAST relation overstates the evidentiary link: the advisory establishes that session hijacking is a real threat mechanism but does not directly support the forecasted PMT NoP direction or the gap direction. A1 should be scoped as NEUTRAL_CONTEXT establishing threat-mechanism reality.",
+              "required_revision": "Change A1's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Retain the factual description of the ICSA-22-286-15 advisory content. The claim may establish that session hijacking via XSS in SCALANCE switches is a documented threat mechanism, but must not be presented as directional support for the PMT_HTTPS NoP trajectory or the threat-minus-PMT gap forecast."
+            },
+            {
+              "adjudication_id": "ADJ-03",
+              "attack_claim_ids": [
+                "A2"
+              ],
+              "defense_claim_ids": [],
+              "evidence_ids": [
+                "E_04_B9A3190D9CA152A3"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "A2 is labeled OPERATIONAL_INTERPRETATION with forecast_relation SUPPORTS_FORECAST, citing E_04_B9A3190D9CA152A3. The factual content (security misconfigurations at 30% of OWASP findings, concurrent user sessions at 15% within that category, potential MFA weakening through session hijacking) is directly supported by E_04. However, E_04 is an annual_report_chunk with allowed_claim_types of observed_threat_pattern, directional_threat_trend, observed_attack_vector, and observed_adversary_behavior. It reports observed penetration-testing findings, not PMT_HTTPS publication activity or deployment data. The Defense critic's REVISE correctly identifies that A2 is a threat-side operational signal (observed weakness in client environments) and does not directly support the PMT_HTTPS NoP publication trajectory. A2 should be scoped as NEUTRAL_CONTEXT for observed threat/operational weakness, not as SUPPORTS_FORECAST for the PMT trajectory.",
+              "required_revision": "Change A2's forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. Retain the factual description of the X-Force 2024 penetration-testing findings. The claim may establish that concurrent-user-session misconfigurations are an observed web-application weakness that could weaken MFA through session hijacking, but must not be presented as direct support for the PMT_HTTPS NoP publication-activity direction or the threat-minus-PMT gap forecast."
+            },
+            {
+              "adjudication_id": "ADJ-04",
+              "attack_claim_ids": [
+                "A6"
+              ],
+              "defense_claim_ids": [
+                "C2"
+              ],
+              "evidence_ids": [
+                "E_33_72E874215BF974DE"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "A6 and C2 are semantically matching claims that both cite E_33_72E874215BF974DE's explicit limitation statement: the Crossref publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. Both are labeled OPERATIONAL_INTERPRETATION / CHALLENGES_FORECAST. The factual content is correct and directly supported by E_33. The Defense critic's REVISE of A6 raises a valid scoping point: because the forecast PMT state has state_modality NoP and direction increasing, and E_33's own annual counts (4, 3, 1, 10) with OLS slope 1.6 directly support that NoP direction, the explicit limitation does not challenge the NoP publication-activity trajectory itself. It challenges any further inference from publication activity to deployment maturity or operational effectiveness. The CHALLENGES_FORECAST relation is valid only in that scoped sense. The Attack critic's AGREEMENT with C2 (identical content, identical label) is consistent with retaining CHALLENGES_FORECAST provided the scope is made explicit. The Defense critic's own C2 carries the same label and the same scoping applies.",
+              "required_revision": "For A6: retain the CHALLENGES_FORECAST relation but add an explicit scope qualifier stating that the limitation in E_33 is a boundary on operational-effectiveness, deployment-maturity, and causal-mitigation inferences; it does not challenge the PMT_HTTPS NoP publication-activity direction (increasing, OLS slope 1.6 works/year) supported by the same record's annual counts. For C2 (Defense's matching claim): apply the same scope qualifier so that both critics' claims are consistently framed as an operational-interpretation boundary rather than a direct challenge to the NoP trajectory."
+            }
+          ],
+          "case_id": "main__session_hijacking__https",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [
+            {
+              "attack_claim_ids": [
+                "A3"
+              ],
+              "defense_claim_ids": [],
+              "gap_id": "GAP-01",
+              "question": "A3 cites E_04_B9A3190D9CA152A3 for the 29% public-facing-application exploitation share, but no surfaced evidence in the frozen set reports realized exploitation of a specific session-hijacking vector in the period close to the 2024-12-31 forecast origin. The retrieval_summary lists exploitation_signal as a required slot that is missing. This gap prevents independent validation of the threat-state NoP direction and the threat-minus-PMT gap trajectory."
+            },
+            {
+              "attack_claim_ids": [],
+              "defense_claim_ids": [
+                "C4"
+              ],
+              "gap_id": "GAP-02",
+              "question": "C4 was the only claim labeled THREAT_TRAJECTORY in the Defense pre-assessment, but as adjudicated in ADJ-01 it cannot serve in that role because E_10_AC5A58AF5E015229 contains no temporal threat-publication or incident-frequency data. No other surfaced evidence provides a temporal publication-count or incident-frequency trend for THREAT_SESSION_HIJACKING (historical_input shows threat NoP as unavailable/masked). Without a threat-side NoP trajectory, the gap direction (threat_minus_pmt_decreasing) cannot be independently validated from the frozen evidence; only the PMT-side NoP direction is directly evidenced by E_33."
+            }
+          ],
+          "next_round_focus": [],
+          "overall_rationale": "All four REVISE targets from Round 1 are resolved by the adjudications above. The substantive disputes are about claim labeling (forecast_component and forecast_relation) rather than about factual content; every critic agrees on the factual accuracy of each cited evidence record. The evidence boundary is stable: E_33 provides direct PMT_HTTPS NoP directional support (A5/C1), E_10 and E_04 provide static threat-context and observed-weakness context (A1/A2, C4/C5), E_25 provides control-framework context (A4/C3), and E_02 provides neutral mapping context (A7). No surfaced evidence provides a temporal threat-NoP trajectory, an exploitation signal, or a direct two-sided gap-direction validation. A second round over the same frozen evidence would not materially clarify these labeling corrections, which are fully specified by the required_revision fields above.",
+          "round_action": "STOP",
+          "round_index": 1
+        },
+        "round_index": 1
+      }
+    ],
+    "stance_changes": {
+      "attack_feasibility": 0,
+      "defense_robustness": 0
+    },
+    "unresolved_claims": []
+  },
+  "version": "CORRECTED"
+}

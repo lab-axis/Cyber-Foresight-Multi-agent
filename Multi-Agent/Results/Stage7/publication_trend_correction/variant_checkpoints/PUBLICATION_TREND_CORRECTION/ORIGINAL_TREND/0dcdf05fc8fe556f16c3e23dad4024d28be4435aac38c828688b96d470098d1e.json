@@ -1,0 +1,197 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-SUPPORT-1",
+        "evidence_ids": [
+          "AE06S_407DDF87C86BB41B"
+        ],
+        "scope": "GENERAL",
+        "statement": "An ATT&CK-informed zero-trust risk model for APTs can be integrated with centralized access-control decisions and is reported to improve response to sophisticated multi-stage threats, supporting adaptive access control as a technical defense pathway for targeted attacks.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CHALLENGE-1",
+        "evidence_ids": [
+          "AE06C_8C41709C0D8EE834"
+        ],
+        "scope": "GENERAL",
+        "statement": "Conventional perimeter and static access-control assumptions are insufficient for evolving APT behavior, and existing risk assessment can miss dynamic attack progression; effective access control depends on continuously updated threat/risk context rather than the control category alone.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CONTEXT-AD",
+        "evidence_ids": [
+          "E_12_F6120325C44B5EA9"
+        ],
+        "scope": "GENERAL",
+        "statement": "MITRE ATT&CK M1015 describes Active Directory configuration as an access-control mitigation domain, including account configuration, interactive logon restrictions, RDP limits, dedicated administrative accounts, and authentication silos, and names GPMC, PowerShell, and AD Administrative Center as implementation tools.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CONTEXT-ZTA-COMPONENTS",
+        "evidence_ids": [
+          "DE_DE12_E6F93E4AB8722379"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST Zero Trust Architecture describes policy admin and policy enforcement point components, and data sources such as continuous diagnostics and mitigation, industry compliance systems, and threat intelligence feeds that inform access decisions.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CONTEXT-ZTA-DEPLOYMENT",
+        "evidence_ids": [
+          "DE_DE12_6509E7A6D8467E38"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST Zero Trust candidate-solution guidance identifies practical deployment factors including client-asset installation, resource location on-premises versus cloud, logging for analysis, support for applications/services/protocols, subject-behavior changes, and pilot programs before transitioning from legacy processes.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CONTEXT-ZTMM-INCREMENTAL",
+        "evidence_ids": [
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA Zero Trust Maturity Model v2.0 states the path to zero trust is incremental, may take years, and that initially implementing required capabilities and services often leads to additional costs, while long-term it may enable more prudent allocation of security investments.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CONTEXT-ABAC",
+        "evidence_ids": [
+          "DE_DE11_1ECA9795EEF89DFA"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-162 notes that development, deployment, and maintenance of ABAC may exceed its benefits in the long term; retrofitting applications to use ABAC is separate from procuring, setting up, and maintaining an authorization infrastructure; ABAC is not the right solution for every access-control problem but can be viable where subjects and objects carry rich attributes and access decisions involve complex relationships.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CONTEXT-AC-DEFINITION",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying specific requests for obtaining and using information and related information processing services, and to enter specific physical facilities.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CONTEXT-CIS-IG2",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles; IG2 safeguards address increased operational complexity and some depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific support conclusion would require evidence that the environment can host or integrate an adaptive centralized access-control decision point or Zero Trust PEP/PA that consumes continuously updated threat/risk context.",
+      "The selected access-control design would need to address client-asset requirements, resource location (cloud vs on-premises), supported applications/services/protocols, logging, and impact on subject behavior.",
+      "A pilot or incremental migration plan would be needed to evaluate access-control deployment before full transition from legacy processes.",
+      "If Active Directory techniques are used, evidence would be required that AD is present and that GPMC, PowerShell, or AD Administrative Center configurations can be applied across relevant accounts and zones.",
+      "If ABAC is used, evidence would be required that subjects/objects carry sufficient attributes and that access decisions involve the complex relationships for which ABAC is considered viable.",
+      "Evidence of sufficient technical and operational capacity for enterprise-grade technology and specialized expertise would be required to close the CIS IG2 deployment-specific gap."
+    ],
+    "constraints": [
+      "Technical feasibility is qualified by the need for adaptive, continuously threat/risk-informed access decisions rather than reliance on static perimeter or static access-control assumptions.",
+      "The supported enablement is specific to an ATT&CK-informed zero-trust risk model integrated with centralized access-control decisions; the payload does not identify a local product, version, or architecture.",
+      "Deployment-specific feasibility would depend on local resource location, client-asset requirements, protocol/application support, logging, subject-behavior changes, and pilot/transition design.",
+      "Zero-trust/access-control implementation may be incremental and initially add costs; no numeric budget, staffing, or procurement ceiling is assumed.",
+      "ABAC-specific access control may add development, deployment, maintenance, retrofitting, and attribute-management considerations and is not appropriate for every access-control problem.",
+      "AD-based techniques require an Active Directory environment and GPMC/PowerShell/AD Administrative Center tooling; no local AD deployment detail is supplied.",
+      "The CIS IG2 reference profile indicates multi-department enterprise IT and increased operational complexity, with some safeguards depending on enterprise-grade technology and specialized expertise."
+    ],
+    "decision_object_id": "contextual__decision__main__targeted_attack__access_control__pmt_access_control__027bffd011da05ae__kr__cis_ig2__288327c53ca856b3",
+    "evidence_gaps": [
+      "No supplied evidence identifies the local identity, directory, application, cloud/on-premises, or enforcement architecture needed for a deployment-specific technical compatibility judgment.",
+      "No supplied evidence reports existing Zero Trust policy administration, policy enforcement, continuous diagnostics and mitigation, threat-intelligence feeds, logging, or protocol/application support in the reference deployment.",
+      "No supplied 2025-2027 local implementation, integration, adoption, or operational-maturity metrics for access control are available; the support record is a curated study rather than a local deployment outcome.",
+      "No supplied evidence measures realized reduction in targeted attacks from access-control implementation, so threat-mitigation fit remains conditional.",
+      "No supplied evidence confirms whether the reference enterprise has the specific enterprise-grade technology or specialized expertise needed for the safeguards under consideration.",
+      "No supplied evidence directly compares the forecast threat state and PMT state to validate the 2025-2027 technical effectiveness trajectory."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The direction-eligible technical records are mixed for the frozen Targeted Attack × Access Control action. AE06S_407DDF87C86BB41B provides technical enablement by describing an ATT&CK-informed zero-trust risk model integrated with centralized access-control decisions and reporting improved response to sophisticated multi-stage threats. AE06C_8C41709C0D8EE834 provides a technical limitation by stating that conventional perimeter/static access-control assumptions are insufficient for evolving APT behavior and that effective access control depends on continuously updated threat/risk context rather than the control category alone. Supplementary records describe implementation domains, deployment factors, and the CIS IG2 reference profile, but they do not establish local deployment maturity or realized mitigation effectiveness. Because the action is a broad access-control category and the payload lacks local architecture, identity/directory, zero-trust components, protocol/application support, telemetry, and 2025-2027 implementation metrics, a deployment-specific direction cannot be grounded. On balance, general technical feasibility is mixed: supported as an adaptive threat-informed access-control pathway and challenged as a static or unqualified access-control implementation.",
+    "stance": 0
+  },
+  "assessment_sha256": "8b7abce5227512bc7cbe30897f4c31d73ea96f970fcb5cbad5f72663ccb59417",
+  "checkpoint_sha256": "89808fd2a76bdc1e5868c1721e61a9d05452e3e6ce0ec438f313c5f382bff6de",
+  "created_at": "2026-12-24T20:34:28.064719+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__targeted_attack__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE06C_8C41709C0D8EE834",
+        "AE06S_407DDF87C86BB41B",
+        "DE_DE12_6509E7A6D8467E38",
+        "DE_DE17_429D17A4E11A72C3"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "0dcdf05fc8fe556f16c3e23dad4024d28be4435aac38c828688b96d470098d1e",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__027bffd011da05ae__kr__cis_ig2__288327c53ca856b3",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__027bffd011da05ae__eu__cis_ig2__ec5f8f2d0ad1690a",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__027bffd011da05ae__us__cis_ig2__1b589379870dbe0d"
+    ],
+    "payload_sha256": "bf4b2ceec886effa3b2ef7f188dfa342abecc5d156ebf7bce6bd3bfa3c4428cb",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "5a46c5f5a8f8d4547fc6f879c11e124f4f5ef241d741a0ab9bec7ceba7d8ca10",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "4574918c527474bcea334433e07254957244362c520497fbfaa63b42e405c362",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "43ef5891b117190297efe5f30fa1bad684bf8e7a023a5d9e519902bcfe756ac4",
+    "variant_id": "ORIGINAL_TREND"
+  }
+}

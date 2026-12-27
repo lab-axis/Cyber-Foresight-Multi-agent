@@ -1,0 +1,105 @@
+{
+  "added_evidence": [],
+  "assessment": {
+    "case_id": "main__session_hijacking__https",
+    "claims": [
+      {
+        "claim_id": "A1",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "CISA/Siemens advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in affected SCALANCE switches could result in stealing session cookies and session hijacking, and it recommends updating affected products and limiting network exposure."
+      },
+      {
+        "claim_id": "A2",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application risk at 30% of total findings and that allowing concurrent user sessions accounted for 15% of those misconfiguration findings, a condition it says could weaken MFA through session hijacking."
+      },
+      {
+        "claim_id": "A3",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force 2024 reports that exploitation of public-facing applications was identified in 29% of incidents, slightly higher than the share observed in 2022."
+      },
+      {
+        "claim_id": "A4",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53 Rev.5 states that protecting session authenticity addresses session-level communications protection and includes protection against man-in-the-middle attacks, session hijacking, and insertion of false information, with an enhancement to invalidate session identifiers at logout."
+      },
+      {
+        "claim_id": "A5",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The Crossref cutoff-constrained PMT_HTTPS publication trend reports title-level annual publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year and a first-to-last delta of 6."
+      },
+      {
+        "claim_id": "A6",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The Crossref PMT_HTTPS trend is described as an external publication-activity validation axis that does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+      },
+      {
+        "claim_id": "A7",
+        "evidence_ids": [
+          "E_02_3AE1561299B667F5"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "DBIR 2023 describes a VERIS-to-ATT&CK mapping intended to combine ATT&CK tactical technique detail with VERIS strategic breach coverage, including mappings for mobile and ICS."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "NO_DIRECTIONAL_EVIDENCE",
+      "rationale": "No supplied evidence directly reports a temporal change in the threat-side NoP modality for session hijacking, and no supplied evidence directly reports the relative movement required for the threat-minus-PMT gap. The strongest directional evidence is a PMT_HTTPS publication trend, which is a PMT_TRAJECTORY signal and cannot determine the Attack stance.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "No supplied evidence reports a temporal change in threat-specific NoP for session hijacking, and the threat-side NoP historical feature is unavailable.",
+      "The required exploitation_signal slot is missing; no supplied evidence directly confirms realized exploitation of session hijacking in the forecast period or immediately before it.",
+      "The IBM X-Force public-facing application exploitation trend is adjacent to, but not identical with, session-hijacking NoP trajectory.",
+      "The Crossref HTTPS publication trend shows publication activity only and does not establish HTTPS deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "condition": "ORIGINAL",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T01:46:20+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "forecast_direction": "increasing",
+  "modality": "NoP",
+  "record_direction": null,
+  "seconds_last_attempt": 129.6,
+  "seed": 43,
+  "sha256": "cec6600a07073f6cd271f19eb571407013f5d869446292b7d1165a0f01d704e2",
+  "threat": "Session Hijacking"
+}

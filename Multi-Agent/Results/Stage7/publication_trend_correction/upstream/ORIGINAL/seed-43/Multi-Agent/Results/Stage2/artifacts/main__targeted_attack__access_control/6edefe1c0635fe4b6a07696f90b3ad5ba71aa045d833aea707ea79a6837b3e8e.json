@@ -1,0 +1,1913 @@
+{
+  "artifact_sha256": "d7fc94cef468d6caa1c4182ed47fd6645171884077a63f796b7b614da3266562",
+  "case_id": "main__targeted_attack__access_control",
+  "constrained_output_schema_hashes": {
+    "post_attack_base_sha256": "2343f3936280a14ae1146e476efe188ca5b47f03ec8c7d976bd17ae272bc7f9a",
+    "post_defense_base_sha256": "51a6060840afc3d30d00777f8029ce0f4f929a859de9426a580a7f8c0357017b",
+    "round1_attack_sha256": "c8d11f07b9481a2c4cceb219eb2b1d82b94ee0d622028ddaf6a8742619b1936c",
+    "round1_defense_sha256": "7a34156435166da98c6d0be9653f3d093bed75fd8ecc70fa33631de950c853a0",
+    "round1_mediator_base_sha256": "ea7b082266e78ad6b32af43d01e8cb08fb40232bb570cf434a73c9d8515ee765",
+    "round2_attack_base_sha256": "ba470a06eef476314abbdff261e36b201bc50dd85f13420ab65e8b671f9df3d2",
+    "round2_defense_base_sha256": "f163b8a8028c19db55c108ddea95f9689b978967c66a9d0504a21c4a5112d2eb",
+    "round2_mediator_base_sha256": "77ce5ef6c4acdee0af68cce4d5d0da3499f67cce7a69826bcd650aa6a6d612f4"
+  },
+  "created_at": "2026-12-24T07:42:13.262605+00:00",
+  "debate_result": {
+    "attack_post_assessment": {
+      "case_id": "main__targeted_attack__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_03_B4E8A797813EC72F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023, whose reported metrics are based on targeted-attack investigations, states that in 2022 Mandiant observed a general increase in the number of organizations that were alerted by an external entity of historic or ongoing compromise."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_03_B4E8A797813EC72F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The same M-Trends 2023 report states that the increase in external notification observed in 2022 is likely impacted by Mandiant's investigative support of cyber threat activity which targeted Ukraine and an increase in proactive notification efforts."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_F0CD4F1DE74CC7AD"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that opportunistic compromise leveraged as a source of targeted attack activity was identified in 6% of intrusions in 2022, compared with 4% in 2021 and 3% in 2020."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_5C0B9AC35F2420B3",
+            "E_10_CEB460BC4092B2D3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA/Siemens advisories for Mendix Workflow Commons and Mendix Email Connector describe improper access control handling that could allow authenticated remote attackers to read or delete sensitive information, or to read and manipulate sensitive information."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A CISA advisory for Kastle Systems Access Control System Firmware states that successful exploitation of the listed vulnerabilities could allow an attacker to access sensitive information on the affected product, while also stating that no known public exploitation specifically targeting these vulnerabilities have been reported to CISA at this time."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2023 reports that organizations most commonly face the System Intrusion pattern, and that in IG1 the controls most commonly mapped to that pattern are Security Awareness and Skills Training (89%), Data Recovery (80%), and Access Control Management (67%)."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for ACCESS CONTROL reports annual publication counts of 1040 in 2021, 1005 in 2022, 1115 in 2023, and 1070 in 2024, with an OLS slope of 20 works/year."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying specific requests for obtaining and using information and related information processing services, and to enter specific physical facilities."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "EU Directive NIS2 recitals state that cybersecurity risk-management measures for essential and important entities should include appropriate access control policies."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "Following the mediation adjudications and full convergence in Round 2, no claim provides direct THREAT_TRAJECTORY or GAP_DIRECTION evidence that supports or challenges the forecast's threat state. Attack C1 (M-Trends external-notification increase) and C3 (M-Trends opportunistic-compromise investigation share) have been reclassified to NEUTRAL_CONTEXT: the external-notification metric measures detection-by-source patterns and the 6%/4%/3% figures represent investigation modus-operandi shares; neither is a direct measure of targeted-attack incident count or frequency (Threat NoI trajectory). Attack C5 (Kastle no-exploitation advisory) has been reclassified to NEUTRAL_CONTEXT as a point-in-time, single-product advisory limitation that does not constitute a decisive challenge to the multi-year, cross-product forecast gap trajectory. Attack C2 identifies a confounding factor in the external-notification detection metric, but it remains an operational interpretation rather than a direct THREAT_TRAJECTORY or GAP_DIRECTION basis claim, so it is not decisive for stance. The Crossref publication trend (C7) is PMT-side NoP publication-activity evidence and cannot serve as decisive Attack stance basis under the role-relevant component constraint (THREAT_TRAJECTORY or GAP_DIRECTION only). The remaining claims (C4, C6, C8, C9) provide vulnerability capability, threat-pattern relevance, definitional, and EU-regulatory context without direct threat-trajectory direction. The required exploitation_signal evidence slot is absent from the surfaced set, and no surfaced record provides a direct temporal series of targeted-attack incident counts or frequency suitable for grounding or challenging the Threat NoI trajectory or the signed threat-minus-PMT gap movement.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "The required exploitation_signal evidence slot is missing from the surfaced set; no record reports realized exploitation frequency, active exploitation in the wild, or KEV listing status for access-control vulnerabilities in the forecast horizon, limiting direct verification of whether access-control vulnerabilities are being actively exploited at a rate that would affect the Threat trajectory or the signed gap movement.",
+        "No surfaced record provides a direct temporal series of targeted-attack incident counts or frequency (Threat NoI) suitable for grounding or challenging the forecast's Threat_NoI trajectory; the M-Trends records report detection-by-source shares (E_03_B4E8A797813EC72F) and investigation modus-operandi shares (E_03_F0CD4F1DE74CC7AD), which are operational and detection-related signals, not direct incident-count or frequency measures.",
+        "The M-Trends 2023 external-notification increase is confounded by Ukraine-related investigative support and increased proactive notification efforts (C2), further limiting the metric's utility as a threat-trajectory indicator even in a broader operational context.",
+        "The forecast's signed threat-minus-PMT gap movement (gap_direction: threat_minus_pmt_increasing) is not directly measured by any surfaced evidence; the threat detection metric and the PMT publication metric are different modalities, and no direct evidence addresses both forecast-state modalities simultaneously.",
+        "The threat NoP feature and PMT NoI feature are masked in the supplied forecast state, limiting cross-modal validation of the forecast's internal consistency."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "attack_pre_assessment": {
+      "case_id": "main__targeted_attack__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_03_B4E8A797813EC72F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Mandiant M-Trends 2023, whose reported metrics are based on targeted-attack investigations, states that in 2022 Mandiant observed a general increase in the number of organizations that were alerted by an external entity of historic or ongoing compromise."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_03_B4E8A797813EC72F"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The same M-Trends 2023 report states that the increase in external notification observed in 2022 is likely impacted by Mandiant's investigative support of cyber threat activity which targeted Ukraine and an increase in proactive notification efforts."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_F0CD4F1DE74CC7AD"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Mandiant M-Trends 2023 reports that opportunistic compromise leveraged as a source of targeted attack activity was identified in 6% of intrusions in 2022, compared with 4% in 2021 and 3% in 2020."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_5C0B9AC35F2420B3",
+            "E_10_CEB460BC4092B2D3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA/Siemens advisories for Mendix Workflow Commons and Mendix Email Connector describe improper access control handling that could allow authenticated remote attackers to read or delete sensitive information, or to read and manipulate sensitive information."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "A CISA advisory for Kastle Systems Access Control System Firmware states that successful exploitation of the listed vulnerabilities could allow an attacker to access sensitive information on the affected product, while also stating that no known public exploitation specifically targeting these vulnerabilities have been reported to CISA at this time."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR 2023 reports that organizations most commonly face the System Intrusion pattern, and that in IG1 the controls most commonly mapped to that pattern are Security Awareness and Skills Training (89%), Data Recovery (80%), and Access Control Management (67%)."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for ACCESS CONTROL reports annual publication counts of 1040 in 2021, 1005 in 2022, 1115 in 2023, and 1070 in 2024, with an OLS slope of 20 works/year."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying specific requests for obtaining and using information and related information processing services, and to enter specific physical facilities."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "EU Directive NIS2 recitals state that cybersecurity risk-management measures for essential and important entities should include appropriate access control policies."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "After reclassification, the supplied records do not directly report a temporal increase or decrease in targeted-attack incident count or frequency for the Threat NoI state. The M-Trends records report external-notification changes and a share of intrusions associated with opportunistic compromise, which are operational or detection-related signals rather than direct NoI trajectory observations. The Crossref record provides directional publication activity for the PMT NoP state, which cannot determine the Attack stance. The remaining records establish vulnerability capability, control relevance, or regulatory context without directly grounding Threat NoI trajectory or Threat-PMT gap direction.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "The required exploitation_signal evidence slot is missing, so realized exploitation frequency for access-control vulnerabilities in the forecast horizon cannot be directly verified.",
+        "The M-Trends 2023 external-notification increase may reflect detection, reporting, or proactive notification changes rather than a pure underlying increase in targeted-attack incident count.",
+        "No supplied record directly reports a temporal change in targeted-attack incident count or frequency suitable for a Threat NoI trajectory claim.",
+        "The forecast's signed threat-minus-PMT gap movement is not directly measured by supplied evidence; the threat alert metric and PMT publication metric are different modalities.",
+        "The threat NoP feature and PMT NoI feature are masked in the supplied forecast state, limiting cross-modal validation of the forecast."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "case_id": "main__targeted_attack__access_control",
+    "defense_post_assessment": {
+      "case_id": "main__targeted_attack__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_ACCESS_CONTROL reports annual publication counts of 1040 in 2021, 1005 in 2022, 1115 in 2023, and 1070 in 2024, with an OLS slope of 20.000000 works per year, indicating a mild positive directional publication trend."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The same Crossref annual publication counts are not monotonically increasing, because the 2022 count of 1005 is below the 2021 count of 1040 and the 2024 count of 1070 is below the 2023 count of 1115."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref publication trend explicitly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_5C0B9AC35F2420B3",
+            "E_10_CEB460BC4092B2D3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Siemens/CISA advisories state that Mendix Workflow Commons and Mendix Email Connector modules improperly handle access control for some module entities, could allow authenticated remote attackers to read, delete, or manipulate sensitive information, and that vendor updates are recommended."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A 2024 CISA advisory for Kastle Systems Access Control System Firmware states that successful exploitation of the described vulnerabilities could allow access to sensitive information, but that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316",
+            "E_26_22D6C8ED91C81D37"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying requests for information and related services and entry to physical facilities, and NIST SP 800-53A describes testing access control mechanisms as a typical assessor action."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "EU NIS2 recital 79 states that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_29_4ED97777A686537A",
+            "E_29_951AF8A7281A822E",
+            "E_29_A8790308F8A745BD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records show static publication existence for access-control titles such as 'Access Control Design' and 'Access Control Panels and Networks'."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_03_F0CD4F1DE74CC7AD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that compromised architecture was identified in 6% of intrusions in 2022, compared with 4% in 2021 and 3% in 2020."
+        },
+        {
+          "claim_id": "C10",
+          "evidence_ids": [
+            "E_03_B4E8A797813EC72F"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that organizations were notified of breaches by external entities in 63% of incidents in 2022."
+        },
+        {
+          "claim_id": "C11",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR states that, regardless of an organization's size, organizations are most commonly going to face the System Intrusion pattern."
+        },
+        {
+          "claim_id": "C12",
+          "evidence_ids": [
+            "E_20_4D81D3799E4826F0"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-161 Rev.1 defines Operational Technology to include physical access control mechanisms."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [
+          "C2"
+        ],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The only direct PMT_TRAJECTORY directional evidence in the surfaced set is the Crossref publication trend for ACCESS CONTROL (E_33_F4FC25CE90264812), which reports a positive OLS slope of 20.000000 works per year. This supports the forecast's PMT_NoP 'increasing' direction. The non-monotonicity in annual counts (C2: 2022 below 2021; 2024 below 2023) is a valid caveat that limits the strength of the increasing reading but does not reverse the positive OLS slope. The effectiveness disclaimer (C3) limits inference from NoP publication activity to deployment maturity or operational mitigation effectiveness, but does not challenge the NoP publication-activity direction itself. The Mendix advisories (C4, reclassified to NEUTRAL_CONTEXT per adjudication) document product-specific vulnerability capability and do not provide opposing PMT_TRAJECTORY directional evidence. All remaining claims are contextual and do not bear on the PMT_NoP trajectory. The Round 1 and Round 2 adjudications (ACCEPT_BOTH on the Crossref readings) confirmed that the positive slope and its caveats are mutually consistent valid readings of the same evidence record. No opposing PMT_TRAJECTORY or GAP_DIRECTION directional signal exists in the surfaced set to counterbalance the positive OLS slope.",
+        "supporting_claim_ids": [
+          "C1"
+        ]
+      },
+      "unresolved_questions": [
+        "Whether the positive NoP publication trend for access control translates into deployment maturity, implementation rate, or operational mitigation effectiveness in 2025-2027; the surfaced set contains standards, guidance, and advisories but no direct deployment or effectiveness trend, and the Crossref record (E_33_F4FC25CE90264812) explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness.",
+        "Whether the access-control vulnerabilities described in the Mendix advisories (E_10_5C0B9AC35F2420B3, E_10_CEB460BC4092B2D3) and the Kastle Systems advisory (E_10_B4F773BEC65685CC) are being actively exploited; the required exploitation_signal slot is missing from the surfaced set, and the Kastle advisory's no-exploitation statement is a single-product, single-date (2024-09-19) observation that cannot substitute for a systematic exploitation-signal record.",
+        "How to reconcile the forecast's PMT NoP model input (recent_direction 'increasing', latest_value_z 1.3652515434559287) with the independent Crossref trend where the 2024 count (1070) is below the 2023 count (1115); the positive OLS slope of 20 works/year is consistent with an overall mild increasing trend across the 2021-2024 window, but the year-over-year dip in 2024 introduces uncertainty about the short-term trajectory within the 2025-2027 forecast horizon.",
+        "What direct evidence exists for the threat NoI incident count/frequency direction; the surfaced threat evidence reports detection-by-source shares (E_03_B4E8A797813EC72F), investigation modus-operandi shares (E_03_F0CD4F1DE74CC7AD), and the most-common threat pattern (E_02_BE48A23ABD77A19C) rather than a direct temporal series of targeted-attack incident counts or frequency.",
+        "Whether the EU NIS2 access-control policy requirement (E_31_96F42990F3AEAC86) or the NIST/CISA control guidance (E_25_8F4D567857A97316, E_26_22D6C8ED91C81D37) is being implemented at scale by the covered population; the surfaced set contains definitional and legal text but no implementation-trend or adoption-rate evidence."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_pre_assessment": {
+      "case_id": "main__targeted_attack__access_control",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The cutoff-constrained Crossref publication trend for PMT_ACCESS_CONTROL reports annual publication counts of 1040 in 2021, 1005 in 2022, 1115 in 2023, and 1070 in 2024, with an OLS slope of 20.000000 works per year, indicating a mild positive directional publication trend."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The same Crossref annual publication counts are not monotonically increasing, because the 2022 count of 1005 is below the 2021 count of 1040 and the 2024 count of 1070 is below the 2023 count of 1115."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_33_F4FC25CE90264812"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The Crossref publication trend explicitly states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_10_5C0B9AC35F2420B3",
+            "E_10_CEB460BC4092B2D3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "Siemens/CISA advisories state that Mendix Workflow Commons and Mendix Email Connector modules improperly handle access control for some module entities, could allow authenticated remote attackers to read, delete, or manipulate sensitive information, and that vendor updates are recommended."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_10_B4F773BEC65685CC"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "A 2024 CISA advisory for Kastle Systems Access Control System Firmware states that successful exploitation of the described vulnerabilities could allow access to sensitive information, but that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_25_8F4D567857A97316",
+            "E_26_22D6C8ED91C81D37"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-53 Rev.5 defines access control as the process of granting or denying requests for information and related services and entry to physical facilities, and NIST SP 800-53A describes testing access control mechanisms as a typical assessor action."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_31_96F42990F3AEAC86"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "EU NIS2 recital 79 states that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_29_4ED97777A686537A",
+            "E_29_951AF8A7281A822E",
+            "E_29_A8790308F8A745BD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records show static publication existence for access-control titles such as 'Access Control Design' and 'Access Control Panels and Networks'."
+        },
+        {
+          "claim_id": "C9",
+          "evidence_ids": [
+            "E_03_F0CD4F1DE74CC7AD"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that compromised architecture was identified in 6% of intrusions in 2022, compared with 4% in 2021 and 3% in 2020."
+        },
+        {
+          "claim_id": "C10",
+          "evidence_ids": [
+            "E_03_B4E8A797813EC72F"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant M-Trends 2023 reports that organizations were notified of breaches by external entities in 63% of incidents in 2022."
+        },
+        {
+          "claim_id": "C11",
+          "evidence_ids": [
+            "E_02_BE48A23ABD77A19C"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Verizon DBIR states that, regardless of an organization's size, organizations are most commonly going to face the System Intrusion pattern."
+        },
+        {
+          "claim_id": "C12",
+          "evidence_ids": [
+            "E_20_4D81D3799E4826F0"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "NIST SP 800-161 Rev.1 defines Operational Technology to include physical access control mechanisms."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The decisive PMT_TRAJECTORY evidence is a PMT-specific, cutoff-constrained positive publication trend for access control. The main challenges are non-monotonic annual counts and the explicit lack of deployment/effectiveness inference, which weaken operational interpretation but do not outweigh the positive NoP directional signal.",
+        "supporting_claim_ids": [
+          "C1"
+        ]
+      },
+      "unresolved_questions": [
+        "Whether the positive NoP publication trend for access control translates into deployment maturity, implementation rate, or operational mitigation effectiveness in 2025-2027; the payload contains standards, guidance, and advisories but no direct deployment trend.",
+        "Whether the access-control vulnerabilities described in the Mendix and Kastle advisories are being actively exploited; the required exploitation_signal slot is missing, and only the Kastle advisory states that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time.",
+        "How to reconcile the payload's PMT NoP input, which reports recent_direction increasing and a latest value z of 1.3652515434559287, with the independent Crossref trend where the 2024 count of 1070 is below the 2023 count of 1115.",
+        "What direct evidence exists for the threat NoI incident count/frequency direction, because the supplied threat evidence reports patterns, detection sources, or investigation shares rather than direct NoI counts.",
+        "Whether the EU NIS2 access-control policy requirement or the NIST/CISA control guidance is being implemented at scale by the covered population; the payload contains guidance and legal text but no implementation-trend evidence."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "evidence_conflicts": [],
+    "evidence_gaps": [
+      {
+        "attack_claim_ids": [
+          "C5"
+        ],
+        "defense_claim_ids": [
+          "C5"
+        ],
+        "gap_id": "GAP_MISSING_EXPLOITATION_SIGNAL",
+        "question": "The required exploitation_signal evidence slot is absent from the surfaced set. No record reports realized exploitation frequency, active exploitation in the wild, or CISA KEV listing status for access-control vulnerabilities in the forecast horizon. The Kastle advisory's point-in-time no-exploitation statement (E_10_B4F773BEC65685CC) is a single-product, single-date observation and cannot substitute for a systematic exploitation-signal record. This gap limits direct verification of whether access-control vulnerabilities are being actively exploited at a rate that would affect the Threat trajectory or the signed gap movement."
+      },
+      {
+        "attack_claim_ids": [
+          "C1",
+          "C3"
+        ],
+        "defense_claim_ids": [
+          "C9",
+          "C10",
+          "C11"
+        ],
+        "gap_id": "GAP_NO_DIRECT_THREAT_NOI_TRAJECTORY",
+        "question": "No surfaced record provides a direct temporal series of targeted-attack incident counts or frequency (Threat NoI) suitable for grounding the forecast's Threat_NoI trajectory. The M-Trends records report detection-by-source shares (E_03_B4E8A797813EC72F) and investigation modus-operandi shares (E_03_F0CD4F1DE74CC7AD), which are operational and detection-related signals, not direct incident-count or frequency measures. The DBIR record (E_02_BE48A23ABD77A19C) identifies the System Intrusion pattern as most common but does not provide a directional NoI count series. The forecast's Threat_NoI recent_direction 'increasing' (latest_value_z 1.290148908035874) is therefore not independently verifiable from the surfaced evidence."
+      },
+      {
+        "attack_claim_ids": [
+          "C7"
+        ],
+        "defense_claim_ids": [
+          "C1",
+          "C2",
+          "C3",
+          "C7"
+        ],
+        "gap_id": "GAP_NO_DEPLOYMENT_EFFECTIVENESS_TREND",
+        "question": "No surfaced record provides deployment-maturity, implementation-rate, or operational-mitigation-effectiveness trend data for access control. The Crossref publication trend (E_33_F4FC25CE90264812) explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. The NIST and NIS2 records define controls and requirements but do not report implementation trends. The Mendix and Kastle advisories document specific vulnerability capabilities but not population-level deployment changes. The forecast's PMT_NoP recent_direction 'increasing' (latest_value_z 1.3652515434559287) rests on a Scopus-derived model input that is not independently corroborated by deployment or effectiveness evidence in the surfaced set."
+      }
+    ],
+    "exchanges": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The cited Crossref trend record directly reports the stated annual counts and a positive OLS slope of 20 works/year, which supports a positive PMT publication-trend reading. This remains PMT_NoP directional context and does not establish Threat_NoI trajectory, realized exploitation, or operational mitigation effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The same Crossref record shows the annual counts 1040, 1005, 1115, and 1070, so the counts are not monotonically increasing as stated.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The Crossref record explicitly disclaims inference to deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_5C0B9AC35F2420B3",
+          "E_10_CEB460BC4092B2D3"
+        ],
+        "note": "The two Siemens/CISA advisories support the described improper access-control handling in Mendix Workflow Commons and Mendix Email Connector, the associated authenticated-remote-attacker impact, and the vendor update recommendation. This is vulnerability capability context, not direct Threat_NoI or PMT effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "The Kastle Systems advisory directly states the possible access-to-sensitive-information impact and that no known public exploitation specifically targeting the listed vulnerabilities had been reported to CISA at that time.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316",
+          "E_26_22D6C8ED91C81D37"
+        ],
+        "note": "NIST SP 800-53 Rev.5 supplies the access-control definition cited, and NIST SP 800-53A Rev.5 lists testing access control among typical assessor actions.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "The cited EU NIS2 recital directly states that essential and important entities should have appropriate access-control policies as part of cybersecurity risk-management measures.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_29_4ED97777A686537A",
+          "E_29_951AF8A7281A822E",
+          "E_29_A8790308F8A745BD"
+        ],
+        "note": "The three Crossref records support static publication metadata for the cited access-control titles. They do not provide directional publication trend or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_03_F0CD4F1DE74CC7AD"
+        ],
+        "note": "The Mandiant M-Trends record reports the stated 6% versus 4% versus 3% comparison in the compromised-architecture context. It remains an investigation-share observation, not a direct Threat_NoI incident-count trajectory.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C10",
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "note": "The Mandiant M-Trends record directly reports that organizations were notified of breaches by external entities in 63% of incidents in the 2022 reporting period.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C11",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "The DBIR passage directly states that, regardless of organization size, the System Intrusion pattern is most commonly faced.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C12",
+        "evidence_ids": [
+          "E_20_4D81D3799E4826F0"
+        ],
+        "note": "The cited NIST SP 800-161 Rev.1 footnote defines Operational Technology with examples that include physical access control mechanisms.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "note": "The cited Mandiant M-Trends record does state that in 2022 there was a general increase in organizations alerted by an external entity of historic or ongoing compromise. However, this measures external notification/alerting, not direct targeted-attack incident count or frequency (NoI). The same record also ties part of the increase to Ukraine-related investigative support and proactive notification efforts, so the defensible reading is operational/detection context rather than direct Threat NoI forecast support.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "note": "The cited Mandiant M-Trends record explicitly states that the 2022 increase in external notification was likely impacted by Mandiant's investigative support of cyber threat activity targeting Ukraine and an increase in proactive notification efforts. This supports the stated challenge to treating the external-notification increase as a pure underlying threat increase.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_03_F0CD4F1DE74CC7AD"
+        ],
+        "note": "The cited Mandiant M-Trends record supports the 6% versus 4% versus 3% figures for opportunistic/compromised-architecture-related intrusion share. However, these are shares of intrusions, not direct counts or frequency of targeted-attack incidents (NoI). They remain operational context and do not by themselves establish Threat NoI trajectory or direct gap direction.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_5C0B9AC35F2420B3",
+          "E_10_CEB460BC4092B2D3"
+        ],
+        "note": "The cited Siemens/CISA advisories support the stated Mendix Workflow Commons and Mendix Email Connector descriptions: improper access-control handling that could allow authenticated remote attackers to read or delete sensitive information, or to read and manipulate sensitive information. This is grounded vulnerability/operational context, not a direct NoI or NoP trajectory claim.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "The cited Kastle Systems CISA advisory supports both parts of the statement: successful exploitation could allow access to sensitive information on the affected product, and no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time. The defensible reading is a point-in-time advisory limitation, not a direct exploitation trend or decisive forecast challenge.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "The cited Verizon DBIR record supports that organizations most commonly face the System Intrusion pattern and that the IG1 result shows Controls 14, 11, and 5 at 89%, 80%, and 67%, respectively. The control names in the same chunk identify these as Security Awareness and Skills Training, Data Recovery, and Access Control Management. This should be read as contextual control relevance, not universal control effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The cited Crossref cutoff-constrained publication trend supports the exact annual publication counts and OLS slope for ACCESS CONTROL. This is valid NoP publication-activity evidence. The same record also shows non-monotonic annual counts and explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness, but those limits do not contradict the stated publication-activity figures.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316"
+        ],
+        "note": "The cited NIST SP 800-53 Rev.5 glossary supports the definition of access control as the process of granting or denying specific requests for obtaining and using information and related information processing services, and for entering specific physical facilities.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "The cited EU NIS2 recital supports that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies. This is EU legal context only and does not establish implementation, deployment maturity, or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The cited Crossref record supports the cited annual counts and positive OLS slope, so the stated PMT publication-activity direction is grounded. It remains a PMT_NoP signal only and does not establish Threat_NoI trajectory, deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The same Crossref record contains the cited annual counts, so the non-monotonicity observation is accurate. It appropriately limits any overly strong monotonic publication-trend reading while the positive OLS slope remains grounded.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "The cited Crossref record explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. That limits operational inference from the PMT publication trend.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_5C0B9AC35F2420B3",
+          "E_10_CEB460BC4092B2D3"
+        ],
+        "note": "Addressing F4: the cited Mendix advisories support the factual description of improper access-control handling and vendor update recommendation, but they are product-specific capability context. The evidence does not support treating them as a direct CHALLENGES_FORECAST signal to the signed threat-minus-PMT gap; the defensible reading is NEUTRAL_CONTEXT, so the claim's forecast_relation should be revised.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "The cited Kastle advisory supports both the possible sensitive-information impact and the point-in-time statement that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA. This is neutral operational context, not a direct Threat_NoI or PMT_NoP trajectory measurement.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316",
+          "E_26_22D6C8ED91C81D37"
+        ],
+        "note": "The cited NIST records support the access-control definition and the description of testing access control mechanisms as a typical assessor action.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "The cited EU NIS2 recital supports the statement about appropriate access control policies for essential and important entities. It is EU legal context only and does not establish implementation or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_29_4ED97777A686537A",
+          "E_29_951AF8A7281A822E",
+          "E_29_A8790308F8A745BD"
+        ],
+        "note": "The cited Crossref metadata records support static publication existence for the cited access-control titles. They do not provide directional publication trend or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_03_F0CD4F1DE74CC7AD"
+        ],
+        "note": "The cited M-Trends record supports the 6%, 4%, and 3% investigation-share figures for compromised-architecture-related activity. These are operational context, not direct Threat_NoI incident-count or frequency evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C10",
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "note": "The cited M-Trends record supports the 63% external-notification figure. It is a detection-by-source observation, not direct Threat_NoI trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C11",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "The cited DBIR passage supports the statement that organizations most commonly face the System Intrusion pattern. It is contextual threat-pattern relevance.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C12",
+        "evidence_ids": [
+          "E_20_4D81D3799E4826F0"
+        ],
+        "note": "The cited NIST SP 800-161 footnote defines Operational Technology with examples that include physical access control mechanisms. This is definitional context.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "note": "Per F1, the factual M-Trends statement is supported by E_03_B4E8A797813EC72F, but the metric is external detection/notification of compromise, not targeted-attack incident count or frequency (Threat NoI). The forecast_relation should be reclassified from SUPPORTS_FORECAST to NEUTRAL_CONTEXT as operational/detection context; it does not directly ground Threat NoI trajectory or gap direction.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "note": "E_03_B4E8A797813EC72F supports the stated attribution of the 2022 external-notification increase to Ukraine-related investigative support and proactive notification efforts. This appropriately limits treating the external-notification increase as a pure underlying threat increase, but it remains operational/detection context rather than direct NoI trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_03_F0CD4F1DE74CC7AD"
+        ],
+        "note": "Per F2, E_03_F0CD4F1DE74CC7AD supports the 6%/4%/3% figures, but they are the share of Mandiant investigations in which opportunistic/compromised-architecture-related activity was observed, not direct targeted-attack incident counts or frequency. The forecast_relation should be reclassified from SUPPORTS_FORECAST to NEUTRAL_CONTEXT; the figures do not independently establish Threat NoI trajectory or gap direction.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_5C0B9AC35F2420B3",
+          "E_10_CEB460BC4092B2D3"
+        ],
+        "note": "E_10_5C0B9AC35F2420B3 and E_10_CEB460BC4092B2D3 support the described Mendix access-control vulnerability capability, but only as product-specific context. I accept the NEUTRAL_CONTEXT characterization and, per F4, confirm that my frozen Defense C4 CHALLENGES_FORECAST label will be revised to NEUTRAL_CONTEXT in the post-assessment; this debate turn does not rewrite the frozen claim.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "note": "Per F3, E_10_B4F773BEC65685CC supports both the possible access-to-sensitive-information impact and the point-in-time statement that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time. The no-exploitation limitation is product-specific and time-specific; it does not decisively challenge the multi-year gap forecast. The forecast_relation should be reclassified from CHALLENGES_FORECAST to NEUTRAL_CONTEXT.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_02_BE48A23ABD77A19C"
+        ],
+        "note": "E_02_BE48A23ABD77A19C supports that organizations most commonly face the System Intrusion pattern and that IG1 mapping shows Controls 14, 11, and 5 at 89%, 80%, and 67%, respectively. This is contextual control relevance, not universal control effectiveness and not direct Threat NoI or PMT effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "note": "E_33_F4FC25CE90264812 supports the exact annual publication counts and OLS slope for ACCESS CONTROL. This is valid PMT_NoP directional publication-activity evidence. The same record shows non-monotonic annual counts and explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness, so it supports a PMT publication-activity reading only, not deployment or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_25_8F4D567857A97316"
+        ],
+        "note": "E_25_8F4D567857A97316 supports the NIST SP 800-53 Rev.5 definition of access control as granting or denying specific requests for information and related services and entry to physical facilities. This is definitional context only.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "note": "E_31_96F42990F3AEAC86 supports that EU NIS2 recitals require essential and important entities to have appropriate access-control policies as part of cybersecurity risk-management measures. This is EU legal context only and does not establish implementation, deployment maturity, or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      }
+    ],
+    "final_adjudications": [
+      {
+        "adjudication_id": "ADJ_R2_MTRENDS_EXT_NOTIFICATION",
+        "attack_claim_ids": [
+          "C1"
+        ],
+        "defense_claim_ids": [
+          "C10"
+        ],
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_03_B4E8A797813EC72F reports a general increase in organizations alerted by an external entity of historic or ongoing compromise in 2022, with 63% of incidents involving external notification, and attributes the increase partly to Ukraine-related investigative support and proactive notification efforts. In Round 1 this was adjudicated REVISE_ATTACK. In Round 2 both critics converge: Defense issues a final REVISE confirming the forecast_relation should be NEUTRAL_CONTEXT (detection-by-source, not Threat_NoI trajectory); Attack agrees with Defense C10's NEUTRAL_CONTEXT characterization, stating explicitly that the data is 'a detection-by-source observation, not direct Threat_NoI trajectory evidence.' The factual content of both claims is accurate per the evidence; the only dispute was forecast_relation classification, and it is now fully resolved at NEUTRAL_CONTEXT.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_MTRENDS_OPPORTUNISTIC_SHARE",
+        "attack_claim_ids": [
+          "C3"
+        ],
+        "defense_claim_ids": [
+          "C9"
+        ],
+        "evidence_ids": [
+          "E_03_F0CD4F1DE74CC7AD"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_03_F0CD4F1DE74CC7AD reports that opportunistic compromise leveraged as a source of targeted attack activity was identified in 6% of intrusions in 2022, 4% in 2021, and 3% in 2020, with roughly 60% of those resulting in crypto-mining and the remaining ~40% leveraged for spam, phishing, or botnet distribution. In Round 1 this was adjudicated REVISE_ATTACK. In Round 2 both critics converge: Defense issues a final REVISE confirming the forecast_relation should be NEUTRAL_CONTEXT (investigation-share metric, not direct incident-count or frequency); Attack agrees with Defense C9's NEUTRAL_CONTEXT characterization, stating the figures are 'operational context, not direct Threat_NoI incident-count or frequency evidence.' The 6%/4%/3% figures are accurate per the evidence; the forecast_relation dispute is fully resolved.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_KASTLE_NOEXPLOIT",
+        "attack_claim_ids": [
+          "C5"
+        ],
+        "defense_claim_ids": [
+          "C5"
+        ],
+        "evidence_ids": [
+          "E_10_B4F773BEC65685CC"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_10_B4F773BEC65685CC states that successful exploitation of Kastle Systems Access Control System Firmware vulnerabilities could allow access to sensitive information, and that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time (2024-09-19). In Round 1 this was adjudicated REVISE_ATTACK. In Round 2 both critics converge: Defense issues a final REVISE confirming the forecast_relation should be NEUTRAL_CONTEXT (point-in-time, product-specific advisory limitation); Attack agrees with Defense C5's characterization, stating it is 'neutral operational context, not a direct Threat_NoI or PMT_NoP trajectory measurement.' The factual content of both claims is accurate; the forecast_relation dispute is fully resolved.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_MENDIX_ADVISORIES",
+        "attack_claim_ids": [
+          "C4"
+        ],
+        "defense_claim_ids": [
+          "C4"
+        ],
+        "evidence_ids": [
+          "E_10_5C0B9AC35F2420B3",
+          "E_10_CEB460BC4092B2D3"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_10_5C0B9AC35F2420B3 (ICSA-22-349-13) and E_10_CEB460BC4092B2D3 (ICSA-22-349-17) document that Mendix Workflow Commons and Mendix Email Connector modules improperly handle access control for some module entities, potentially allowing authenticated remote attackers to read or delete (Workflow Commons) or read and manipulate (Email Connector) sensitive information, with vendor updates recommended. In Round 1 this was adjudicated REVISE_DEFENSE. In Round 2 both critics converge: Attack issues a final REVISE on Defense C4, stating the advisories are 'product-specific capability context' and do not support CHALLENGES_FORECAST; Defense explicitly confirms acceptance of the NEUTRAL_CONTEXT characterization and states the frozen Defense C4 label will be revised in the post-assessment. The factual content is accurate; the forecast_relation dispute is fully resolved at NEUTRAL_CONTEXT.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_CROSSREF_PMT_TREND",
+        "attack_claim_ids": [
+          "C7"
+        ],
+        "defense_claim_ids": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "evidence_ids": [
+          "E_33_F4FC25CE90264812"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "E_33_F4FC25CE90264812 reports annual publication counts (2021=1040, 2022=1005, 2023=1115, 2024=1070), OLS slope 20.000000 works/year, first_to_last_delta=30, total_results=4230, and explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. It is described as an external publication-activity validation axis independent of the Scopus-derived NoP model input. Attack C7 correctly reports the counts and positive slope as a PMT publication-activity signal. Defense C1 correctly identifies the mild positive directional trend. Defense C2 correctly notes the non-monotonicity (2022 below 2021; 2024 below 2023). Defense C3 correctly highlights the explicit effectiveness disclaimer. All four readings are grounded in the same evidence record and are mutually consistent. Both critics agree on all readings in Round 2. No dispute remains.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ_R2_AGREED_CONTEXTUAL_CLAIMS",
+        "attack_claim_ids": [
+          "C2",
+          "C6",
+          "C8",
+          "C9"
+        ],
+        "defense_claim_ids": [
+          "C6",
+          "C7",
+          "C8",
+          "C11",
+          "C12"
+        ],
+        "evidence_ids": [
+          "E_03_B4E8A797813EC72F",
+          "E_02_BE48A23ABD77A19C",
+          "E_25_8F4D567857A97316",
+          "E_26_22D6C8ED91C81D37",
+          "E_31_96F42990F3AEAC86",
+          "E_29_4ED97777A686537A",
+          "E_29_951AF8A7281A822E",
+          "E_29_A8790308F8A745BD",
+          "E_20_4D81D3799E4826F0"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "The remaining claims are factually grounded and carry consistent characterizations across both critics. Attack C2 (M-Trends Ukraine attribution, E_03_B4E8A797813EC72F, CHALLENGES_FORECAST) is a valid challenge to reading the external-notification increase as a pure underlying threat increase, and Defense explicitly agrees in Round 2. Attack C6 / Defense C11 (DBIR System Intrusion pattern and IG1 control mapping, E_02_BE48A23ABD77A19C) are both NEUTRAL_CONTEXT and agreed. Attack C8 / Defense C6 (NIST SP 800-53 Rev.5 access-control definition and SP 800-53A assessor testing, E_25_8F4D567857A97316, E_26_22D6C8ED91C81D37) are both NEUTRAL_CONTEXT and agreed. Attack C9 / Defense C7 (EU NIS2 recital 79 access-control policy requirement, E_31_96F42990F3AEAC86) are both NEUTRAL_CONTEXT and agreed, with both critics noting this is EU legal context only without implementation-trend evidence. Defense C8 (Crossref static publication metadata, E_29_4ED97777A686537A, E_29_951AF8A7281A822E, E_29_A8790308F8A745BD) and Defense C12 (NIST SP 800-161 OT definition including physical access control mechanisms, E_20_4D81D3799E4826F0) are factually accurate and appropriately characterized as NEUTRAL_CONTEXT. Attack agrees with all of these in Round 2. No substantive dispute remains on any of these items.",
+        "required_revision": null
+      }
+    ],
+    "resolved_claims": [],
+    "rounds": [
+      {
+        "attack_turn": {
+          "case_id": "main__targeted_attack__access_control",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The cited Crossref trend record directly reports the stated annual counts and a positive OLS slope of 20 works/year, which supports a positive PMT publication-trend reading. This remains PMT_NoP directional context and does not establish Threat_NoI trajectory, realized exploitation, or operational mitigation effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The same Crossref record shows the annual counts 1040, 1005, 1115, and 1070, so the counts are not monotonically increasing as stated.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The Crossref record explicitly disclaims inference to deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "note": "The two Siemens/CISA advisories support the described improper access-control handling in Mendix Workflow Commons and Mendix Email Connector, the associated authenticated-remote-attacker impact, and the vendor update recommendation. This is vulnerability capability context, not direct Threat_NoI or PMT effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "The Kastle Systems advisory directly states the possible access-to-sensitive-information impact and that no known public exploitation specifically targeting the listed vulnerabilities had been reported to CISA at that time.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_25_8F4D567857A97316",
+                "E_26_22D6C8ED91C81D37"
+              ],
+              "note": "NIST SP 800-53 Rev.5 supplies the access-control definition cited, and NIST SP 800-53A Rev.5 lists testing access control among typical assessor actions.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "The cited EU NIS2 recital directly states that essential and important entities should have appropriate access-control policies as part of cybersecurity risk-management measures.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD"
+              ],
+              "note": "The three Crossref records support static publication metadata for the cited access-control titles. They do not provide directional publication trend or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_03_F0CD4F1DE74CC7AD"
+              ],
+              "note": "The Mandiant M-Trends record reports the stated 6% versus 4% versus 3% comparison in the compromised-architecture context. It remains an investigation-share observation, not a direct Threat_NoI incident-count trajectory.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            },
+            {
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "note": "The Mandiant M-Trends record directly reports that organizations were notified of breaches by external entities in 63% of incidents in the 2022 reporting period.",
+              "response_type": "AGREE",
+              "target_claim_id": "C10"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "The DBIR passage directly states that, regardless of organization size, the System Intrusion pattern is most commonly faced.",
+              "response_type": "AGREE",
+              "target_claim_id": "C11"
+            },
+            {
+              "evidence_ids": [
+                "E_20_4D81D3799E4826F0"
+              ],
+              "note": "The cited NIST SP 800-161 Rev.1 footnote defines Operational Technology with examples that include physical access control mechanisms.",
+              "response_type": "AGREE",
+              "target_claim_id": "C12"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__targeted_attack__access_control",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "note": "The cited Mandiant M-Trends record does state that in 2022 there was a general increase in organizations alerted by an external entity of historic or ongoing compromise. However, this measures external notification/alerting, not direct targeted-attack incident count or frequency (NoI). The same record also ties part of the increase to Ukraine-related investigative support and proactive notification efforts, so the defensible reading is operational/detection context rather than direct Threat NoI forecast support.",
+              "response_type": "REVISE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "note": "The cited Mandiant M-Trends record explicitly states that the 2022 increase in external notification was likely impacted by Mandiant's investigative support of cyber threat activity targeting Ukraine and an increase in proactive notification efforts. This supports the stated challenge to treating the external-notification increase as a pure underlying threat increase.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_03_F0CD4F1DE74CC7AD"
+              ],
+              "note": "The cited Mandiant M-Trends record supports the 6% versus 4% versus 3% figures for opportunistic/compromised-architecture-related intrusion share. However, these are shares of intrusions, not direct counts or frequency of targeted-attack incidents (NoI). They remain operational context and do not by themselves establish Threat NoI trajectory or direct gap direction.",
+              "response_type": "REVISE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "note": "The cited Siemens/CISA advisories support the stated Mendix Workflow Commons and Mendix Email Connector descriptions: improper access-control handling that could allow authenticated remote attackers to read or delete sensitive information, or to read and manipulate sensitive information. This is grounded vulnerability/operational context, not a direct NoI or NoP trajectory claim.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "The cited Kastle Systems CISA advisory supports both parts of the statement: successful exploitation could allow access to sensitive information on the affected product, and no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time. The defensible reading is a point-in-time advisory limitation, not a direct exploitation trend or decisive forecast challenge.",
+              "response_type": "REVISE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "The cited Verizon DBIR record supports that organizations most commonly face the System Intrusion pattern and that the IG1 result shows Controls 14, 11, and 5 at 89%, 80%, and 67%, respectively. The control names in the same chunk identify these as Security Awareness and Skills Training, Data Recovery, and Access Control Management. This should be read as contextual control relevance, not universal control effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The cited Crossref cutoff-constrained publication trend supports the exact annual publication counts and OLS slope for ACCESS CONTROL. This is valid NoP publication-activity evidence. The same record also shows non-monotonic annual counts and explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness, but those limits do not contradict the stated publication-activity figures.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_25_8F4D567857A97316"
+              ],
+              "note": "The cited NIST SP 800-53 Rev.5 glossary supports the definition of access control as the process of granting or denying specific requests for obtaining and using information and related information processing services, and for entering specific physical facilities.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "The cited EU NIS2 recital supports that essential and important entities should, as part of cybersecurity risk-management measures, have in place appropriate access control policies. This is EU legal context only and does not establish implementation, deployment maturity, or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_R1_ATTACK_C1_MTRENDS_DETECTION",
+              "attack_claim_ids": [
+                "C1"
+              ],
+              "defense_claim_ids": [
+                "C10"
+              ],
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "E_03_B4E8A797813EC72F reports that Mandiant observed a general increase in organizations alerted by an external entity and that 63% of incidents involved external notification. This is a detection-by-source metric describing how breaches are discovered, not a measure of targeted-attack incident count or frequency (Threat NoI trajectory). Attack C1 labels this SUPPORTS_FORECAST for the threat trajectory, which overstates the evidentiary relationship. Defense C10 correctly classifies the same data as NEUTRAL_CONTEXT. The forecast_relation on Attack C1 should be reclassified to NEUTRAL_CONTEXT (operational/detection context). The factual statement about what the M-Trends report says is accurate; only the forecast_relation is misapplied.",
+              "required_revision": "Reclassify Attack C1 forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. The M-Trends external-notification data measures breach detection patterns (external vs. internal), not targeted-attack incident count or frequency. State explicitly that this is operational/detection context and does not directly ground the Threat NoI trajectory."
+            },
+            {
+              "adjudication_id": "ADJ_R1_ATTACK_C3_MTRENDS_SHARE",
+              "attack_claim_ids": [
+                "C3"
+              ],
+              "defense_claim_ids": [
+                "C9"
+              ],
+              "evidence_ids": [
+                "E_03_F0CD4F1DE74CC7AD"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "E_03_F0CD4F1DE74CC7AD reports that Mandiant identified opportunistic compromise leveraged as a source of targeted attack activity in 6% of intrusions in 2022, 4% in 2021, and 3% in 2020. This is a share of Mandiant investigations where a specific modus operandi was observed, not a direct count or frequency of targeted-attack incidents. Attack C3 labels this SUPPORTS_FORECAST for the threat trajectory. Defense C9 correctly classifies the same figures as NEUTRAL_CONTEXT (investigation-share observation). The factual figures are accurate; the forecast_relation is overstated.",
+              "required_revision": "Reclassify Attack C3 forecast_relation from SUPPORTS_FORECAST to NEUTRAL_CONTEXT. The 6%/4%/3% figures represent the share of Mandiant investigations where opportunistic/compromised-architecture activity was observed. They are an investigation-share metric, not a direct measure of targeted-attack incident count or frequency, and do not independently establish Threat NoI trajectory or gap direction."
+            },
+            {
+              "adjudication_id": "ADJ_R1_ATTACK_C5_KASTLE_NOEXPLOIT",
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "C5"
+              ],
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "outcome": "REVISE_ATTACK",
+              "rationale": "E_10_B4F773BEC65685CC states that successful exploitation of Kastle Systems Access Control System Firmware vulnerabilities could allow access to sensitive information, and that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time. Attack C5 labels this CHALLENGES_FORECAST, implying it materially challenges the forecast trajectory. However, this is a point-in-time limitation statement for a single product family. It does not constitute a decisive challenge to the signed threat-minus-PMT gap movement, which spans multiple products, threat actors, and years. Defense C5 correctly classifies this as NEUTRAL_CONTEXT.",
+              "required_revision": "Reclassify Attack C5 forecast_relation from CHALLENGES_FORECAST to NEUTRAL_CONTEXT. The Kastle advisory's 'no known public exploitation' statement is a point-in-time limitation for one specific product and does not constitute a direct or decisive challenge to the forecast's signed gap trajectory. State explicitly that this is a point-in-time advisory observation."
+            },
+            {
+              "adjudication_id": "ADJ_R1_CROSSREF_PMT_TREND",
+              "attack_claim_ids": [
+                "C7"
+              ],
+              "defense_claim_ids": [
+                "C1",
+                "C2",
+                "C3"
+              ],
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_33_F4FC25CE90264812 directly reports annual publication counts (2021=1040, 2022=1005, 2023=1115, 2024=1070), an OLS slope of 20.000000 works/year, and first_to_last_delta=30, and explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. Attack C7 correctly reports the counts and positive OLS slope as a PMT publication-activity signal. Defense C1 correctly identifies the mild positive directional trend. Defense C2 correctly notes the non-monotonicity (2022 below 2021; 2024 below 2023). Defense C3 correctly highlights the explicit disclaimer. All three Defense readings and the Attack reading are grounded in the same evidence record and are mutually consistent: the OLS slope is positive but small relative to the ~1000 base, the annual counts fluctuate, and the evidence explicitly limits the inferential scope to publication activity. Both the positive-trend reading and the caveats are valid within the evidence boundary.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R1_DEFENSE_C4_MENDIX_LABEL",
+              "attack_claim_ids": [
+                "C4"
+              ],
+              "defense_claim_ids": [
+                "C4"
+              ],
+              "evidence_ids": [
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "outcome": "REVISE_DEFENSE",
+              "rationale": "E_10_5C0B9AC35F2420B3 and E_10_CEB460BC4092B2D3 document that Mendix Workflow Commons and Mendix Email Connector modules improperly handle access control, potentially allowing authenticated remote attackers to read, delete, or manipulate sensitive information. Attack C4 labels this NEUTRAL_CONTEXT (vulnerability capability context). Defense C4 labels this CHALLENGES_FORECAST. The advisories describe specific product vulnerability capabilities; they do not directly challenge the forecast's signed threat-minus-PMT gap movement. While the existence of access-control vulnerabilities is relevant to the threat landscape, labeling a two-product advisory as a direct challenge to a multi-year, cross-product forecast gap trajectory overstates the evidentiary relationship. The NEUTRAL_CONTEXT characterization is more faithful to what the evidence shows.",
+              "required_revision": "Reclassify Defense C4 forecast_relation from CHALLENGES_FORECAST to NEUTRAL_CONTEXT. The Mendix advisories document vulnerability capability in two specific products and are context for the access-control threat landscape. They do not directly challenge the forecast's signed threat-minus-PMT gap movement."
+            },
+            {
+              "adjudication_id": "ADJ_R1_ATTACK_C2_MTRENDS_UKRAINE",
+              "attack_claim_ids": [
+                "C2"
+              ],
+              "defense_claim_ids": [],
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "outcome": "ACCEPT_ATTACK",
+              "rationale": "E_03_B4E8A797813EC72F explicitly states that the 2022 increase in external notification is 'likely impacted by Mandiant's investigative support of cyber threat activity which targeted Ukraine and an increase in proactive notification efforts.' This is a valid challenge to reading the external-notification increase as a pure underlying threat increase. Defense agrees with this claim in the current round. The claim is factually accurate and properly characterized as CHALLENGES_FORECAST (challenging the naive reading of the detection metric as threat trajectory).",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R1_AGREED_CONTEXTUAL_CLAIMS",
+              "attack_claim_ids": [
+                "C4",
+                "C6",
+                "C8",
+                "C9"
+              ],
+              "defense_claim_ids": [
+                "C4",
+                "C6",
+                "C7",
+                "C8",
+                "C11",
+                "C12"
+              ],
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C",
+                "E_25_8F4D567857A97316",
+                "E_26_22D6C8ED91C81D37",
+                "E_31_96F42990F3AEAC86",
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD",
+                "E_20_4D81D3799E4826F0",
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "The remaining cross-critic claim pairs on Mendix advisories (Attack C4/Defense C4, pending Defense revision per ADJ_R1_DEFENSE_C4_MENDIX_LABEL), DBIR System Intrusion (Attack C6/Defense C11, both NEUTRAL_CONTEXT, E_02_BE48A23ABD77A19C), NIST SP 800-53 definition (Attack C8/Defense C6, both NEUTRAL_CONTEXT, E_25_8F4D567857A97316 and E_26_22D6C8ED91C81D37), and EU NIS2 recital (Attack C9/Defense C7, both NEUTRAL_CONTEXT, E_31_96F42990F3AEAC86) are factually grounded in the cited evidence and carry consistent NEUTRAL_CONTEXT characterizations. Defense C8 (Crossref static metadata, E_29_4ED97777A686537A/E_29_951AF8A7281A822E/E_29_A8790308F8A745BD) and Defense C12 (NIST SP 800-161 OT definition, E_20_4D81D3799E4826F0) are also factually accurate and appropriately characterized as NEUTRAL_CONTEXT. No substantive dispute remains on these items beyond the Mendix labeling addressed in ADJ_R1_DEFENSE_C4_MENDIX_LABEL.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "main__targeted_attack__access_control",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [
+            {
+              "attack_claim_ids": [
+                "C1"
+              ],
+              "defense_claim_ids": [
+                "C10"
+              ],
+              "focus_id": "F1_ATTACK_C1_RECLASSIFY",
+              "instruction": "Attack reviewer: In response to the Defense REVISE and this adjudication (REVISE_ATTACK), confirm that Attack C1 will be reclassified from SUPPORTS_FORECAST to NEUTRAL_CONTEXT in the post-assessment. The M-Trends external-notification data (E_03_B4E8A797813EC72F) measures breach detection-by-source patterns, not targeted-attack incident count or frequency. Ensure the post-assessment does not rely on this metric as direct Threat NoI trajectory support."
+            },
+            {
+              "attack_claim_ids": [
+                "C3"
+              ],
+              "defense_claim_ids": [
+                "C9"
+              ],
+              "focus_id": "F2_ATTACK_C3_RECLASSIFY",
+              "instruction": "Attack reviewer: In response to the Defense REVISE and this adjudication (REVISE_ATTACK), confirm that Attack C3 will be reclassified from SUPPORTS_FORECAST to NEUTRAL_CONTEXT in the post-assessment. The 6%/4%/3% figures (E_03_F0CD4F1DE74CC7AD) represent the share of Mandiant investigations where opportunistic/compromised-architecture activity was observed, not a direct measure of targeted-attack incident count or frequency. Ensure the post-assessment does not rely on this share metric as direct Threat NoI trajectory support."
+            },
+            {
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "C5"
+              ],
+              "focus_id": "F3_ATTACK_C5_RECLASSIFY",
+              "instruction": "Attack reviewer: In response to the Defense REVISE and this adjudication (REVISE_ATTACK), confirm that Attack C5 will be reclassified from CHALLENGES_FORECAST to NEUTRAL_CONTEXT in the post-assessment. The Kastle advisory's 'no known public exploitation' statement (E_10_B4F773BEC65685CC) is a point-in-time limitation for a single product family and does not constitute a decisive challenge to the multi-year, cross-product forecast gap trajectory. Ensure the post-assessment does not rely on this statement as a direct forecast challenge."
+            },
+            {
+              "attack_claim_ids": [
+                "C4"
+              ],
+              "defense_claim_ids": [
+                "C4"
+              ],
+              "focus_id": "F4_DEFENSE_C4_RECLASSIFY",
+              "instruction": "Defense reviewer: In response to this adjudication (REVISE_DEFENSE), confirm that Defense C4 will be reclassified from CHALLENGES_FORECAST to NEUTRAL_CONTEXT in the post-assessment. The Mendix advisories (E_10_5C0B9AC35F2420B3, E_10_CEB460BC4092B2D3) document vulnerability capability in two specific products and are context for the access-control threat landscape. They do not directly challenge the forecast's signed threat-minus-PMT gap movement. Ensure the post-assessment does not rely on these advisories as a direct forecast challenge."
+            }
+          ],
+          "overall_rationale": "The core substantive disputes in Round 1 center on three Attack claims (C1, C3, C5) that overstate the forecast significance of operational/detection data, and one Defense claim (C4) that overstates the challenge significance of product-specific vulnerability advisories. All factual content is agreed; the disputes are about forecast_relation classification. The Crossref PMT publication-trend evidence (E_33) is the only direct PMT_TRAJECTORY signal, and both critics' readings of it (positive OLS slope with non-monotonicity caveats and explicit effectiveness disclaimer) are grounded and mutually consistent. No direct Threat NoI count/frequency data, deployment/effectiveness trend, or exploitation-signal evidence exists in the surfaced set, consistent with both critics' PARTIAL evidence_sufficiency assessments. A focused Round 2 will allow the owning critics to confirm the four reclassifications before final post-assessment.",
+          "round_action": "CONTINUE",
+          "round_index": 1
+        },
+        "round_index": 1
+      },
+      {
+        "attack_turn": {
+          "case_id": "main__targeted_attack__access_control",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The cited Crossref record supports the cited annual counts and positive OLS slope, so the stated PMT publication-activity direction is grounded. It remains a PMT_NoP signal only and does not establish Threat_NoI trajectory, deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The same Crossref record contains the cited annual counts, so the non-monotonicity observation is accurate. It appropriately limits any overly strong monotonic publication-trend reading while the positive OLS slope remains grounded.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "The cited Crossref record explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. That limits operational inference from the PMT publication trend.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "note": "Addressing F4: the cited Mendix advisories support the factual description of improper access-control handling and vendor update recommendation, but they are product-specific capability context. The evidence does not support treating them as a direct CHALLENGES_FORECAST signal to the signed threat-minus-PMT gap; the defensible reading is NEUTRAL_CONTEXT, so the claim's forecast_relation should be revised.",
+              "response_type": "REVISE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "The cited Kastle advisory supports both the possible sensitive-information impact and the point-in-time statement that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA. This is neutral operational context, not a direct Threat_NoI or PMT_NoP trajectory measurement.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_25_8F4D567857A97316",
+                "E_26_22D6C8ED91C81D37"
+              ],
+              "note": "The cited NIST records support the access-control definition and the description of testing access control mechanisms as a typical assessor action.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "The cited EU NIS2 recital supports the statement about appropriate access control policies for essential and important entities. It is EU legal context only and does not establish implementation or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD"
+              ],
+              "note": "The cited Crossref metadata records support static publication existence for the cited access-control titles. They do not provide directional publication trend or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_03_F0CD4F1DE74CC7AD"
+              ],
+              "note": "The cited M-Trends record supports the 6%, 4%, and 3% investigation-share figures for compromised-architecture-related activity. These are operational context, not direct Threat_NoI incident-count or frequency evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            },
+            {
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "note": "The cited M-Trends record supports the 63% external-notification figure. It is a detection-by-source observation, not direct Threat_NoI trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C10"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "The cited DBIR passage supports the statement that organizations most commonly face the System Intrusion pattern. It is contextual threat-pattern relevance.",
+              "response_type": "AGREE",
+              "target_claim_id": "C11"
+            },
+            {
+              "evidence_ids": [
+                "E_20_4D81D3799E4826F0"
+              ],
+              "note": "The cited NIST SP 800-161 footnote defines Operational Technology with examples that include physical access control mechanisms. This is definitional context.",
+              "response_type": "AGREE",
+              "target_claim_id": "C12"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__targeted_attack__access_control",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "note": "Per F1, the factual M-Trends statement is supported by E_03_B4E8A797813EC72F, but the metric is external detection/notification of compromise, not targeted-attack incident count or frequency (Threat NoI). The forecast_relation should be reclassified from SUPPORTS_FORECAST to NEUTRAL_CONTEXT as operational/detection context; it does not directly ground Threat NoI trajectory or gap direction.",
+              "response_type": "REVISE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "note": "E_03_B4E8A797813EC72F supports the stated attribution of the 2022 external-notification increase to Ukraine-related investigative support and proactive notification efforts. This appropriately limits treating the external-notification increase as a pure underlying threat increase, but it remains operational/detection context rather than direct NoI trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_03_F0CD4F1DE74CC7AD"
+              ],
+              "note": "Per F2, E_03_F0CD4F1DE74CC7AD supports the 6%/4%/3% figures, but they are the share of Mandiant investigations in which opportunistic/compromised-architecture-related activity was observed, not direct targeted-attack incident counts or frequency. The forecast_relation should be reclassified from SUPPORTS_FORECAST to NEUTRAL_CONTEXT; the figures do not independently establish Threat NoI trajectory or gap direction.",
+              "response_type": "REVISE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "note": "E_10_5C0B9AC35F2420B3 and E_10_CEB460BC4092B2D3 support the described Mendix access-control vulnerability capability, but only as product-specific context. I accept the NEUTRAL_CONTEXT characterization and, per F4, confirm that my frozen Defense C4 CHALLENGES_FORECAST label will be revised to NEUTRAL_CONTEXT in the post-assessment; this debate turn does not rewrite the frozen claim.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "note": "Per F3, E_10_B4F773BEC65685CC supports both the possible access-to-sensitive-information impact and the point-in-time statement that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time. The no-exploitation limitation is product-specific and time-specific; it does not decisively challenge the multi-year gap forecast. The forecast_relation should be reclassified from CHALLENGES_FORECAST to NEUTRAL_CONTEXT.",
+              "response_type": "REVISE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_02_BE48A23ABD77A19C"
+              ],
+              "note": "E_02_BE48A23ABD77A19C supports that organizations most commonly face the System Intrusion pattern and that IG1 mapping shows Controls 14, 11, and 5 at 89%, 80%, and 67%, respectively. This is contextual control relevance, not universal control effectiveness and not direct Threat NoI or PMT effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "note": "E_33_F4FC25CE90264812 supports the exact annual publication counts and OLS slope for ACCESS CONTROL. This is valid PMT_NoP directional publication-activity evidence. The same record shows non-monotonic annual counts and explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness, so it supports a PMT publication-activity reading only, not deployment or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_25_8F4D567857A97316"
+              ],
+              "note": "E_25_8F4D567857A97316 supports the NIST SP 800-53 Rev.5 definition of access control as granting or denying specific requests for information and related services and entry to physical facilities. This is definitional context only.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            },
+            {
+              "evidence_ids": [
+                "E_31_96F42990F3AEAC86"
+              ],
+              "note": "E_31_96F42990F3AEAC86 supports that EU NIS2 recitals require essential and important entities to have appropriate access-control policies as part of cybersecurity risk-management measures. This is EU legal context only and does not establish implementation, deployment maturity, or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "C9"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ_R2_MTRENDS_EXT_NOTIFICATION",
+              "attack_claim_ids": [
+                "C1"
+              ],
+              "defense_claim_ids": [
+                "C10"
+              ],
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_03_B4E8A797813EC72F reports a general increase in organizations alerted by an external entity of historic or ongoing compromise in 2022, with 63% of incidents involving external notification, and attributes the increase partly to Ukraine-related investigative support and proactive notification efforts. In Round 1 this was adjudicated REVISE_ATTACK. In Round 2 both critics converge: Defense issues a final REVISE confirming the forecast_relation should be NEUTRAL_CONTEXT (detection-by-source, not Threat_NoI trajectory); Attack agrees with Defense C10's NEUTRAL_CONTEXT characterization, stating explicitly that the data is 'a detection-by-source observation, not direct Threat_NoI trajectory evidence.' The factual content of both claims is accurate per the evidence; the only dispute was forecast_relation classification, and it is now fully resolved at NEUTRAL_CONTEXT.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_MTRENDS_OPPORTUNISTIC_SHARE",
+              "attack_claim_ids": [
+                "C3"
+              ],
+              "defense_claim_ids": [
+                "C9"
+              ],
+              "evidence_ids": [
+                "E_03_F0CD4F1DE74CC7AD"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_03_F0CD4F1DE74CC7AD reports that opportunistic compromise leveraged as a source of targeted attack activity was identified in 6% of intrusions in 2022, 4% in 2021, and 3% in 2020, with roughly 60% of those resulting in crypto-mining and the remaining ~40% leveraged for spam, phishing, or botnet distribution. In Round 1 this was adjudicated REVISE_ATTACK. In Round 2 both critics converge: Defense issues a final REVISE confirming the forecast_relation should be NEUTRAL_CONTEXT (investigation-share metric, not direct incident-count or frequency); Attack agrees with Defense C9's NEUTRAL_CONTEXT characterization, stating the figures are 'operational context, not direct Threat_NoI incident-count or frequency evidence.' The 6%/4%/3% figures are accurate per the evidence; the forecast_relation dispute is fully resolved.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_KASTLE_NOEXPLOIT",
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "C5"
+              ],
+              "evidence_ids": [
+                "E_10_B4F773BEC65685CC"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_10_B4F773BEC65685CC states that successful exploitation of Kastle Systems Access Control System Firmware vulnerabilities could allow access to sensitive information, and that no known public exploitation specifically targeting those vulnerabilities had been reported to CISA at that time (2024-09-19). In Round 1 this was adjudicated REVISE_ATTACK. In Round 2 both critics converge: Defense issues a final REVISE confirming the forecast_relation should be NEUTRAL_CONTEXT (point-in-time, product-specific advisory limitation); Attack agrees with Defense C5's characterization, stating it is 'neutral operational context, not a direct Threat_NoI or PMT_NoP trajectory measurement.' The factual content of both claims is accurate; the forecast_relation dispute is fully resolved.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_MENDIX_ADVISORIES",
+              "attack_claim_ids": [
+                "C4"
+              ],
+              "defense_claim_ids": [
+                "C4"
+              ],
+              "evidence_ids": [
+                "E_10_5C0B9AC35F2420B3",
+                "E_10_CEB460BC4092B2D3"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_10_5C0B9AC35F2420B3 (ICSA-22-349-13) and E_10_CEB460BC4092B2D3 (ICSA-22-349-17) document that Mendix Workflow Commons and Mendix Email Connector modules improperly handle access control for some module entities, potentially allowing authenticated remote attackers to read or delete (Workflow Commons) or read and manipulate (Email Connector) sensitive information, with vendor updates recommended. In Round 1 this was adjudicated REVISE_DEFENSE. In Round 2 both critics converge: Attack issues a final REVISE on Defense C4, stating the advisories are 'product-specific capability context' and do not support CHALLENGES_FORECAST; Defense explicitly confirms acceptance of the NEUTRAL_CONTEXT characterization and states the frozen Defense C4 label will be revised in the post-assessment. The factual content is accurate; the forecast_relation dispute is fully resolved at NEUTRAL_CONTEXT.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_CROSSREF_PMT_TREND",
+              "attack_claim_ids": [
+                "C7"
+              ],
+              "defense_claim_ids": [
+                "C1",
+                "C2",
+                "C3"
+              ],
+              "evidence_ids": [
+                "E_33_F4FC25CE90264812"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "E_33_F4FC25CE90264812 reports annual publication counts (2021=1040, 2022=1005, 2023=1115, 2024=1070), OLS slope 20.000000 works/year, first_to_last_delta=30, total_results=4230, and explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. It is described as an external publication-activity validation axis independent of the Scopus-derived NoP model input. Attack C7 correctly reports the counts and positive slope as a PMT publication-activity signal. Defense C1 correctly identifies the mild positive directional trend. Defense C2 correctly notes the non-monotonicity (2022 below 2021; 2024 below 2023). Defense C3 correctly highlights the explicit effectiveness disclaimer. All four readings are grounded in the same evidence record and are mutually consistent. Both critics agree on all readings in Round 2. No dispute remains.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ_R2_AGREED_CONTEXTUAL_CLAIMS",
+              "attack_claim_ids": [
+                "C2",
+                "C6",
+                "C8",
+                "C9"
+              ],
+              "defense_claim_ids": [
+                "C6",
+                "C7",
+                "C8",
+                "C11",
+                "C12"
+              ],
+              "evidence_ids": [
+                "E_03_B4E8A797813EC72F",
+                "E_02_BE48A23ABD77A19C",
+                "E_25_8F4D567857A97316",
+                "E_26_22D6C8ED91C81D37",
+                "E_31_96F42990F3AEAC86",
+                "E_29_4ED97777A686537A",
+                "E_29_951AF8A7281A822E",
+                "E_29_A8790308F8A745BD",
+                "E_20_4D81D3799E4826F0"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "The remaining claims are factually grounded and carry consistent characterizations across both critics. Attack C2 (M-Trends Ukraine attribution, E_03_B4E8A797813EC72F, CHALLENGES_FORECAST) is a valid challenge to reading the external-notification increase as a pure underlying threat increase, and Defense explicitly agrees in Round 2. Attack C6 / Defense C11 (DBIR System Intrusion pattern and IG1 control mapping, E_02_BE48A23ABD77A19C) are both NEUTRAL_CONTEXT and agreed. Attack C8 / Defense C6 (NIST SP 800-53 Rev.5 access-control definition and SP 800-53A assessor testing, E_25_8F4D567857A97316, E_26_22D6C8ED91C81D37) are both NEUTRAL_CONTEXT and agreed. Attack C9 / Defense C7 (EU NIS2 recital 79 access-control policy requirement, E_31_96F42990F3AEAC86) are both NEUTRAL_CONTEXT and agreed, with both critics noting this is EU legal context only without implementation-trend evidence. Defense C8 (Crossref static publication metadata, E_29_4ED97777A686537A, E_29_951AF8A7281A822E, E_29_A8790308F8A745BD) and Defense C12 (NIST SP 800-161 OT definition including physical access control mechanisms, E_20_4D81D3799E4826F0) are factually accurate and appropriately characterized as NEUTRAL_CONTEXT. Attack agrees with all of these in Round 2. No substantive dispute remains on any of these items.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "main__targeted_attack__access_control",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [
+            {
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "C5"
+              ],
+              "gap_id": "GAP_MISSING_EXPLOITATION_SIGNAL",
+              "question": "The required exploitation_signal evidence slot is absent from the surfaced set. No record reports realized exploitation frequency, active exploitation in the wild, or CISA KEV listing status for access-control vulnerabilities in the forecast horizon. The Kastle advisory's point-in-time no-exploitation statement (E_10_B4F773BEC65685CC) is a single-product, single-date observation and cannot substitute for a systematic exploitation-signal record. This gap limits direct verification of whether access-control vulnerabilities are being actively exploited at a rate that would affect the Threat trajectory or the signed gap movement."
+            },
+            {
+              "attack_claim_ids": [
+                "C1",
+                "C3"
+              ],
+              "defense_claim_ids": [
+                "C9",
+                "C10",
+                "C11"
+              ],
+              "gap_id": "GAP_NO_DIRECT_THREAT_NOI_TRAJECTORY",
+              "question": "No surfaced record provides a direct temporal series of targeted-attack incident counts or frequency (Threat NoI) suitable for grounding the forecast's Threat_NoI trajectory. The M-Trends records report detection-by-source shares (E_03_B4E8A797813EC72F) and investigation modus-operandi shares (E_03_F0CD4F1DE74CC7AD), which are operational and detection-related signals, not direct incident-count or frequency measures. The DBIR record (E_02_BE48A23ABD77A19C) identifies the System Intrusion pattern as most common but does not provide a directional NoI count series. The forecast's Threat_NoI recent_direction 'increasing' (latest_value_z 1.290148908035874) is therefore not independently verifiable from the surfaced evidence."
+            },
+            {
+              "attack_claim_ids": [
+                "C7"
+              ],
+              "defense_claim_ids": [
+                "C1",
+                "C2",
+                "C3",
+                "C7"
+              ],
+              "gap_id": "GAP_NO_DEPLOYMENT_EFFECTIVENESS_TREND",
+              "question": "No surfaced record provides deployment-maturity, implementation-rate, or operational-mitigation-effectiveness trend data for access control. The Crossref publication trend (E_33_F4FC25CE90264812) explicitly disclaims deployment maturity, operational effectiveness, and causal mitigation effectiveness. The NIST and NIS2 records define controls and requirements but do not report implementation trends. The Mendix and Kastle advisories document specific vulnerability capabilities but not population-level deployment changes. The forecast's PMT_NoP recent_direction 'increasing' (latest_value_z 1.3652515434559287) rests on a Scopus-derived model input that is not independently corroborated by deployment or effectiveness evidence in the surfaced set."
+            }
+          ],
+          "next_round_focus": [],
+          "overall_rationale": "All four Round 1 focus items (F1 through F4) have been fully addressed in Round 2 with explicit convergence from both critics. The M-Trends external-notification metric (Attack C1/Defense C10), the M-Trends opportunistic-compromise share metric (Attack C3/Defense C9), the Kastle no-exploitation advisory (Attack C5/Defense C5), and the Mendix advisories (Attack C4/Defense C4) have all converged on NEUTRAL_CONTEXT. The Crossref PMT publication-trend readings (Attack C7; Defense C1, C2, C3) were already accepted in Round 1 and are reconfirmed. All remaining contextual claims are agreed. No REVISE, CHALLENGE, or INSUFFICIENT_EVIDENCE target remains unresolved. The evidence boundary is unchanged: the surfaced set contains no direct Threat_NoI incident-count/frequency trajectory data, no deployment-maturity or operational-effectiveness trend, and the required exploitation_signal slot is absent. A further debate round over the same frozen evidence would not materially clarify the dispute or fill these structural gaps. The round is concluded.",
+          "round_action": "STOP",
+          "round_index": 2
+        },
+        "round_index": 2
+      }
+    ],
+    "stance_changes": {
+      "attack_feasibility": 0,
+      "defense_robustness": 0
+    },
+    "unresolved_claims": []
+  },
+  "execution_order_version": "parallel-attack-defense-mediator-parallel-post-v2",
+  "followup_rule_version": "mediator-adjudication-routes-round2-v1",
+  "forecast_data_sha256": "06676e6718b8f5bc1f16d9ce0f39cbc63a750b45d444146c8c48361a2d2f08d7",
+  "input_fingerprint": "6edefe1c0635fe4b6a07696f90b3ad5ba71aa045d833aea707ea79a6837b3e8e",
+  "max_rounds": 2,
+  "output_schema_hashes": {
+    "critic_debate_turn_sha256": "cfeff667e1e2404b1a65de1d5b854c2436a3ae52f6f67010474638a813f12760",
+    "mediator_summary_sha256": "ccc54c2be82dfc86a61d35c60a4fed7acc93854fa8339520828a291e07b4d550",
+    "stage2_result_sha256": "67173d52fa6bde8dd367e131809d34a218d209e2e778771ec0c05981260b9a80"
+  },
+  "prompt_hashes": {
+    "debate_appendix_sha256": "bed650d112e9246cb612f05735d8f1bcd3b1e0cac81452dfefaa18841063347f",
+    "debate_user_prompt_sha256": "0f71384c4d2663f44231aac78961d15ec66aee761fa0f15f6bba7e49a05aa168",
+    "mediator_system_prompt_sha256": "9a8540efcc67868e45e2288c8293853f4714c47fcc2e9da729f21366b2c4f7b2",
+    "mediator_user_prompt_sha256": "a79719c372de805daa710f4be29681f4115cf4e9edf4bf927f2ee4d7b4ec91cd",
+    "post_appendix_sha256": "dbafcf3212623902892def956e19af67053f33fd2f258bcb348d91df777a0a7b",
+    "post_user_prompt_sha256": "64b2a02b322884c7dd8700bfa6aa5d5725f9ae06459207eb221d9dcc757d7673",
+    "stage2_attack_role_context_sha256": "728c94692c122e34eba32fad0dfa9f8a63a52c667d412b3ce44d05542f8c94e1",
+    "stage2_defense_role_context_sha256": "7a4501539002af93df15a454fbba90082cc0e234febf3306db4dde8c464b4a3b"
+  },
+  "prompt_visibility_rule_version": "mediator-round2-post-surfaced-evidence-view-v2",
+  "round2_evidence_rule_version": "round2-surfaced-evidence-only-v1",
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 43,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage2-artifact-v9",
+  "semantic_validation_version": "stage2-semantic-validation-v9",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "8c4c754ecb9a4dc21d899f6904a24d4b4e1c3f0dbe5ec6ff112d496110b9b29b",
+  "stage1_artifact_sha256": "a3f18b369ae5ab01e9708c1caaa4d28b0a5d56ac04080960dc6857b3b19ea931",
+  "stage1_input_fingerprint": "a99da0b64527db04cb5661d62a7c1835aec4e09b379079a3a599aec155a1f01e",
+  "stage2_output_sha256": "a2102f77a2d435cc88b6cd998b2d8b7cf489222171f62c34157fbce852b386b3"
+}

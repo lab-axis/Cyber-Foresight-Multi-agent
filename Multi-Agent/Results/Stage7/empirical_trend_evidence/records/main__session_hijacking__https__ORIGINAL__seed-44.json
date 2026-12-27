@@ -1,0 +1,87 @@
+{
+  "added_evidence": [],
+  "assessment": {
+    "case_id": "main__session_hijacking__https",
+    "claims": [
+      {
+        "claim_id": "AC_1",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "E_10_AC5A58AF5E015229 describes a 2022 CISA/Siemens advisory in which a cross-site scripting vulnerability in certain Siemens SCALANCE products could, if used by a threat actor, result in stealing session cookies and session hijacking."
+      },
+      {
+        "claim_id": "AC_2",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "E_04_B9A3190D9CA152A3 reports 2024 X-Force penetration-testing findings that security misconfigurations were the most observed web application risk, with allowing concurrent user sessions identified as a finding that could weaken MFA through session hijacking."
+      },
+      {
+        "claim_id": "AC_3",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "E_33_72E874215BF974DE reports a cutoff-constrained Crossref publication trend for PMT_HTTPS with annual publication counts of 2021=4, 2022=3, 2023=1, and 2024=10, and an OLS slope of 1.6 works per year."
+      },
+      {
+        "claim_id": "AC_4",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "E_25_99857C4681E8FEE5 describes NIST SP 800-53 session-authenticity controls, including invalidating session identifiers at logout, as protections against session hijacking and man-in-the-middle attacks."
+      },
+      {
+        "claim_id": "AC_5",
+        "evidence_ids": [
+          "E_12_9B8ECD82AD844621",
+          "E_12_CFEC6517865F0563"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "E_12_9B8ECD82AD844621 and E_12_CFEC6517865F0563 are ATT&CK software records for BOOTRASH and ASPXSpy, respectively, providing general adversary software context."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "NO_DIRECTIONAL_EVIDENCE",
+      "rationale": "The supplied evidence establishes session-hijacking mechanism feasibility and recent operational relevance, and it provides a directional publication trend for PMT_HTTPS, but it does not supply a threat-specific temporal trend for THREAT_SESSION_HIJACKING NoP. Therefore, the threat-side forecast direction is not directly supported or directly challenged.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "Does any supplied evidence report a threat-specific temporal publication trend for THREAT_SESSION_HIJACKING NoP that would directly support the forecasted increasing threat state?",
+      "Is there exploitation_signal evidence for realized session-hijacking activity or session-cookie theft, rather than only an advisory mechanism and penetration-testing weakness findings?",
+      "Can the forecasted decreasing threat-minus-PMT gap be supported when the only directional Crossref publication trend is scoped to PMT_HTTPS and the threat-specific NoP history is unavailable?"
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "condition": "ORIGINAL",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T02:40:46+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "forecast_direction": "increasing",
+  "modality": "NoP",
+  "record_direction": null,
+  "seconds_last_attempt": 202.9,
+  "seed": 44,
+  "sha256": "fa8ba583d5251b6ad085a55470995648e71c1f3c90fccba5430003bf26568e39",
+  "threat": "Session Hijacking"
+}

@@ -1,0 +1,159 @@
+{
+  "added_evidence": [
+    {
+      "allowed_claim_types": [
+        "observed_threat_pattern",
+        "directional_threat_trend"
+      ],
+      "available_at": "2024-03-06",
+      "content": "The number of phishing and spoofing incidents reported to the FBI Internet Crime Complaint Center decreased from 342,494 in 2021 to 321,136 in 2022 and 298,878 in 2023. The figures count complaints received by IC3 and can include duplicates; most IC3 complaints come from the United States and the United Kingdom. They do not measure attack size, severity or loss, and a change in reporting behavior can affect them.",
+      "content_hash": "6c06634d0d61be91dedd6866d700de04ad6aebd80a6cc4c821a8245798b80df5",
+      "evidence_chain_id": null,
+      "evidence_date": "2023-12-31",
+      "evidence_id": "E_R2I_6C06634D0D61BE91",
+      "evidence_type": "annual_report_count",
+      "pmt_ids": [],
+      "prohibited_claim_types": [
+        "exact_future_probability",
+        "attack_magnitude",
+        "attack_severity"
+      ],
+      "publication_date": "2024-03-06",
+      "retrieval_role": "neutral_candidate",
+      "source": "FBI Internet Crime Complaint Center (IC3), 2023 Internet Crime Report",
+      "source_document_id": "fbi-ic3-2023",
+      "source_family": "B",
+      "source_locator": "page:22",
+      "source_registry_id": "R2I",
+      "source_snapshot_id": "round2-threat-trends-v1",
+      "threat_ids": [
+        "THREAT_PHISHING"
+      ]
+    }
+  ],
+  "assessment": {
+    "case_id": "ext__phishing__nlp_llm",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_R2I_6C06634D0D61BE91"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "FBI IC3-reported phishing and spoofing complaint counts decreased from 342,494 in 2021 to 321,136 in 2022 and 298,878 in 2023, and the source notes that these are complaint counts rather than measures of attack size or severity."
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_02_A3424860CD611AE3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The Verizon DBIR retail-sector section reports that pretexting increased while phishing dropped in the sector's observed breach patterns."
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_R2I_6C06634D0D61BE91",
+          "E_33_ADC8BC66D812799F"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The supplied records report a decrease in reported phishing and spoofing complaint counts and an increase in NLP/LLM security publication activity."
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "Crossref cutoff-constrained metadata reports annual NLP/LLM security publication counts of 14 in 2021, 18 in 2022, 33 in 2023, and 87 in 2024, with an OLS slope of 23.4 works per year."
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force reported that phishing was the top initial access vector in 2022, identified in 41% of incidents, indicating continued operational relevance of phishing without supplying a temporal change in phishing incident count."
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_17_D03DFA0C28256772",
+          "E_17_DC1EBD93FC8403C2"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NSA/FBI/CISA guidance states that openly accessible large language models are being used to generate the text for phishing emails and warns that phishing using deepfakes will be an even harder challenge than it is today."
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_15_556E817722D16E74"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST AI 100-2 identifies phishing as an LLM attacker technique, noting that LLMs can produce convincing scams and that users may be more susceptible to these newer attacks because they lack experience with the technique."
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_03_DFDB64BBE916B9FE"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends describes a phishing campaign that used a compromised legitimate mail server to exploit the Follina vulnerability for APT28 access and collection operations."
+      },
+      {
+        "claim_id": "C9",
+        "evidence_ids": [
+          "E_23_312B9513BCEE9B9D",
+          "E_23_756EDEE83C254A93",
+          "E_23_C58E43B4357EDDF0"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA CPG recommends phishing-resistant MFA, disabling Microsoft Office macros by default, and email authentication controls including SPF, DKIM, and DMARC set to reject."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "NO_DIRECTIONAL_EVIDENCE",
+      "rationale": "After reclassifying the previously proposed threat and gap claims, no remaining claim is labeled THREAT_TRAJECTORY or GAP_DIRECTION. The operational context, publication-trend, and control-related claims can inform interpretation but cannot determine the Attack stance under the stated rules.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "The payload's historical threat NoI field is marked as increasing for 2024-12, while the threat forecast direction is decreasing; the supplied evidence does not resolve whether this represents a turning point, a reporting artifact, or a scope difference in the NoI signal.",
+      "The retrieval summary marks the exploitation_signal slot as missing, so the available evidence does not quantify realized LLM-generated phishing campaigns, incident counts, or operational exploitation trends through the cutoff.",
+      "IC3 complaint counts are explicitly not measures of attack size or severity, can include duplicates, and are heavily weighted toward the United States and United Kingdom; independent sector-wide phishing incident-count data for 2024 and later are not supplied.",
+      "The DBIR observation that phishing dropped is retail-sector and pattern-based; it does not by itself establish a decrease in total phishing incident count or frequency across all sectors.",
+      "The Crossref publication trend challenges the PMT NoP decreasing forecast but does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness, leaving the PMT state trajectory uncertain."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "ext__phishing__nlp_llm",
+  "condition": "WITH_RECORD",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T01:37:48+00:00",
+  "forecast_data_sha256": "31ced4fd33f7df7157b372478c4f882517cd7e878f4ee6eeed43a7de8fd53f3d",
+  "forecast_direction": "decreasing",
+  "modality": "NoI",
+  "record_direction": "decreasing",
+  "seconds_last_attempt": 238.0,
+  "seed": 43,
+  "sha256": "cddf6831d0e1bf77ffeaf42aa2be266365e6ced30230129ec4013aca09da25db",
+  "threat": "Phishing"
+}

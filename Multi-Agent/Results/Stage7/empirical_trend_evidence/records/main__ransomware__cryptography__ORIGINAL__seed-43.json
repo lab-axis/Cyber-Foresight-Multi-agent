@@ -1,0 +1,105 @@
+{
+  "added_evidence": [],
+  "assessment": {
+    "case_id": "main__ransomware__cryptography",
+    "claims": [
+      {
+        "claim_id": "C_A1",
+        "evidence_ids": [
+          "E_31_6C5988FD2D0D8867"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "EU NIS2 primary-law text includes a recital stating that the Union has faced an exponential increase in ransomware attacks and that Member States should develop a policy addressing the rise of ransomware attacks."
+      },
+      {
+        "claim_id": "C_A2",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force reported that ransomware constituted 17% of incidents remediated in 2022 and described ransomware as an enduring threat that had held the top spot since at least 2020."
+      },
+      {
+        "claim_id": "C_A3",
+        "evidence_ids": [
+          "E_08_510579F0D776F3BE"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "CISA KEV records confirmed that CVE-2022-27593 in QNAP Photo Station was observed being used in a Deadbolt ransomware campaign."
+      },
+      {
+        "claim_id": "C_A4",
+        "evidence_ids": [
+          "E_03_0BAA7B22596028F4"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant M-Trends 2023 reported a global median dwell time of 16 days in 2022 and stated that intrusions involving ransomware had a median dwell time of 9 days in 2022, compared with 5 days reported in M-Trends 2022."
+      },
+      {
+        "claim_id": "C_A5",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "Crossref cutoff-constrained publication records show annual cryptography security publication counts of 210 in 2021, 254 in 2022, 272 in 2023, and 330 in 2024, with an OLS slope of 37.8 works per year."
+      },
+      {
+        "claim_id": "C_A6",
+        "evidence_ids": [
+          "E_02_066AFE8300EDCEBB"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The supplied DBIR chunk reports DDoS incident bit-rate growth, with the median increasing from 1.4 Gbps to 2.2 Gbps and the 97.5 percentile increasing from 99 Gbps to 124 Gbps."
+      },
+      {
+        "claim_id": "C_A7",
+        "evidence_ids": [
+          "E_26_A710FE8084614182"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53A Rev.5 provides assessment objectives for physical control of cryptographic keys and for cryptographic protection, including defined cryptographic uses and types."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "NO_DIRECTIONAL_EVIDENCE",
+      "rationale": "No supplied evidence record both explicitly reports a temporal change in ransomware incident count/frequency for the threat state and satisfies the source contract for a directional threat trajectory. The EU recital is retained only as regulatory context because its source contract does not permit a directional_threat_trend claim. The remaining supplied observations establish persistence, operational feasibility, or PMT publication activity, but they do not directly ground the Threat NoI trajectory or a Threat-minus-PMT gap direction.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "Whether the EU NIS2 recital's statement about an exponential increase can be used for a directional threat trajectory under the supplied source contract, or only as regulatory context.",
+      "Whether the IBM X-Force and Mandiant 2022 incident-share and dwell-time observations reflect a change in ransomware incident count/frequency, or only persistence and detection dynamics.",
+      "How the forecast's increasing threat NoI direction reconciles with the payload's historical NoI recent_direction decreasing at the forecast origin.",
+      "Whether the Crossref cryptography publication-activity trend bears materially on operational cryptography mitigation effectiveness or on the threat-minus-PMT gap direction."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__ransomware__cryptography",
+  "condition": "ORIGINAL",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T01:19:27+00:00",
+  "forecast_data_sha256": "b5d98e4027c30257f82b3f1f518ce67b84d008b938bb7d077631c01505034b5e",
+  "forecast_direction": "increasing",
+  "modality": "NoI",
+  "record_direction": null,
+  "seconds_last_attempt": 253.3,
+  "seed": 43,
+  "sha256": "6ffeb983764537b6a807a6fb29f79e8664065a17a7b40fe7b8f5f08143c5c71c",
+  "threat": "Ransomware"
+}

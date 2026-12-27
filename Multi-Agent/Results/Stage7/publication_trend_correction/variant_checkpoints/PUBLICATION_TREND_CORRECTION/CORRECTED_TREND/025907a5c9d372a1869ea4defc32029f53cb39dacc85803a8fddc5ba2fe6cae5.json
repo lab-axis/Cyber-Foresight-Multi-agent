@@ -1,0 +1,142 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLM_001",
+        "evidence_ids": [
+          "AE06S_407DDF87C86BB41B"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied action-specific finding reports that an ATT&CK-informed zero-trust risk model for advanced persistent threats can be integrated with centralized access-control decisions and is associated with improved ability to respond to sophisticated multi-stage threats, directly supporting adaptive access control as a targeted-attack defense mechanism.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_002",
+        "evidence_ids": [
+          "AE06C_8C41709C0D8EE834"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied action-specific finding reports that conventional perimeter and static access-control assumptions are insufficient for evolving APT behavior, that existing risk assessment can miss dynamic attack progression, and that effective access control depends on continuously updated threat/risk context rather than the control category alone.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_003",
+        "evidence_ids": [
+          "DE_DE12_6509E7A6D8467E38"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied zero-trust deployment guidance identifies implementation considerations for candidate access-control solutions, including whether components are installed on client assets, where business-process resources reside, whether interactions are logged, whether applications/services/protocols are supported, and whether subject behavior must change; it also describes initial deployment, monitoring, and pilot programs as implementation considerations.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CLM_004",
+        "evidence_ids": [
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied zero-trust maturity guidance describes the path to zero trust as an incremental process that may take years to implement, and states that initial implementation of required capabilities and services will often lead to additional costs.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If the action is to address evolving APT behavior, access-control decisions should be tied to continuously updated threat/risk context rather than relying only on the access-control category or static perimeter assumptions, as grounded in TF_CLM_002 and AE06C_8C41709C0D8EE834.",
+      "If adaptive or zero-trust access control is selected, deployment planning should include candidate-solution evaluation and, where appropriate, pilot deployment before broader transition, as grounded in TF_CLM_003 and DE_DE12_6509E7A6D8467E38.",
+      "A DEPLOYMENT_SPECIFIC technical feasibility conclusion would require the missing exact infrastructure, identity, network, application, data-source, and capability-maturity details."
+    ],
+    "constraints": [
+      "The threat-mitigation fit constraint is that static perimeter assumptions are not sufficient for evolving APT behavior; access decisions need continuously updated threat/risk context. This is grounded in TF_CLM_002 and AE06C_8C41709C0D8EE834.",
+      "Implementation constraints include evaluating candidate-solution fit for client-asset installation, resource location, logging, protocol support, and subject-behavior changes. This is grounded in TF_CLM_003 and DE_DE12_6509E7A6D8467E38.",
+      "Maintainability and deployment-operability constraints include the possibility of an incremental implementation path and initial additional costs, without any exact timeline or cost being established. This is grounded in TF_CLM_004 and DE_DE17_429D17A4E11A72C3."
+    ],
+    "decision_object_id": "contextual__decision__main__targeted_attack__access_control__pmt_access_control__286a9039903aa031__kr__cis_ig2__8ef590538f19f75b",
+    "evidence_gaps": [
+      "No exact current identity, authentication, authorization, directory, network, application, cloud/on-premises, or protocol architecture is supplied, so a DEPLOYMENT_SPECIFIC compatibility conclusion cannot be established.",
+      "No supplied evidence establishes the exact existing maturity of threat intelligence, continuous diagnostics, logging, monitoring, policy decision components, or the operational data sources needed for continuously updated access decisions.",
+      "No exact staffing count, expertise capacity, budget, vendor, product version, or procurement architecture is supplied, so deployment-specific implementation effort and completion within the frozen 2025-2027 window cannot be established."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied records provide a GENERAL technical-feasibility direction in favor of ACCESS CONTROL for the frozen Targeted Attack scenario. The directional support claim is grounded in an action-specific technical_enablement record: AE06S_407DDF87C86BB41B reports an evaluated ATT&CK-informed zero-trust risk model integrated with centralized access-control decisions and improved ability to respond to sophisticated multi-stage threats. This supports the technical possibility of implementing adaptive access control as a targeted-attack mitigation within the frozen horizon. The directional challenge claim is grounded in AE06C_8C41709C0D8EE834, which reports that conventional perimeter and static access-control assumptions are insufficient for evolving APT behavior and that effective access control depends on continuously updated threat/risk context. This is a material limitation, but it is better characterized as a conditional requirement on threat-mitigation fit rather than proof that access control is technically infeasible. The deployment-maturity records qualify the operability and maintainability picture by describing candidate-solution fit, pilot deployment, incremental implementation, and initial cost considerations, but they do not independently establish a feasibility direction. Exact deployment architecture, identity infrastructure, threat-data sources, and capability maturity are not supplied, so a DEPLOYMENT_SPECIFIC conclusion is not made.",
+    "stance": 1
+  },
+  "assessment_sha256": "bba2fab759054ac3085fa2c7b9f5f93658160be46dd0155bbb9aaed8869a3380",
+  "checkpoint_sha256": "ff9c5f7905739aa1ffaff79dc9b0ee1ea29d36b70652f049a485451b606433aa",
+  "created_at": "2026-12-24T18:54:03.921789+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__targeted_attack__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE06C_8C41709C0D8EE834",
+        "AE06S_407DDF87C86BB41B",
+        "DE_DE12_6509E7A6D8467E38",
+        "DE_DE17_429D17A4E11A72C3"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "025907a5c9d372a1869ea4defc32029f53cb39dacc85803a8fddc5ba2fe6cae5",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__286a9039903aa031__kr__cis_ig2__8ef590538f19f75b",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__286a9039903aa031__eu__cis_ig2__5fc384853cd19d48",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__286a9039903aa031__us__cis_ig2__99ca5254f704b325"
+    ],
+    "payload_sha256": "eb7cc256390aed39502f2c3723517ef8d2861d340af3ac6a6a14d5af9dbb57dc",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "163fb830b1cca6bfa9687fce89bcb4847708fea97c7ab695e92856e9ada62dc5",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "2877c5c823a577776e6cc947b7eacc7ae134f35494bf8a9667668b830c263697",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "d799e2888fee195e30aba26f1dd69162b145ada08ae65270799a355114da1651",
+    "variant_id": "CORRECTED_TREND"
+  }
+}

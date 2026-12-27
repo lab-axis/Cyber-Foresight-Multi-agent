@@ -1,0 +1,128 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-GEN-SUPPORT-1",
+        "evidence_ids": [
+          "DE_DE14_575D613F0598EF5E",
+          "DE_DE18_20A979A3238D1DE6"
+        ],
+        "scope": "GENERAL",
+        "statement": "GENERAL institutional feasibility is supported by supplied governance-enablement records describing a secure transport/SSL deployment pathway with lifecycle controls such as event logging, prototype testing, pilot deployment, phased migration, technical documentation, complementary controls, ongoing monitoring, certificate renewal, and SSL/TLS tunneling with trusted-CA deployment.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-GEN-CHALLENGE-1",
+        "evidence_ids": [
+          "DE_DE13_055FC5E35FA61DD5",
+          "DE_DE10_4BE87A62A6676C99"
+        ],
+        "scope": "GENERAL",
+        "statement": "GENERAL institutional feasibility is challenged by supplied compliance-constraint records showing that HTTPS/TLS-based session protection is subject to strict session-security and TLS implementation requirements, including no fallback from HTTPS to HTTP following authentication, session cookies accessible only on secure HTTPS sessions, and version-dependent TLS configuration constraints.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC regional feasibility direction would require supplied jurisdiction-specific regulatory applicability evidence for the frozen jurisdiction parameter.",
+      "A stronger institutional feasibility judgment would require evidence that the governance lifecycle practices are available, adopted, or resourced in the frozen CIS IG2 enterprise.",
+      "A stronger compliance-burden judgment would require evidence that the session and TLS requirements impose material implementation, maintenance, or governance cost in the frozen scenario."
+    ],
+    "constraints": [
+      "Session guidance requires authenticated sessions to use an authenticated protected channel, prohibits fallback from HTTPS to HTTP following authentication, and requires browser session cookies to be accessible only on secure HTTPS sessions, with recommended HttpOnly tagging and timeout handling [DE_DE13_055FC5E35FA61DD5].",
+      "TLS implementation guidance imposes version-dependent configuration constraints, including Encrypt-then-MAC support when CBC cipher suites are negotiated, restrictions on truncated HMAC with variable-length padding, and support requirements for TLS 1.3 pre-shared-key extensions [DE_DE10_4BE87A62A6676C99].",
+      "Governance lifecycle guidance recommends logging successful and failed login attempts, prototype testing, pilot deployment before enterprise-wide rollout, phased migration, technical documentation, complementary controls, ongoing monitoring/upgrading, and renewal of SSL server certificates [DE_DE14_575D613F0598EF5E].",
+      "SSL/TLS retrofitting guidance indicates that adding an SSL/TLS tunnel requires trusted CA deployment and recommends DNS security, while noting that ordinary SSL typically proves server identity rather than mutual client identity [DE_DE18_20A979A3238D1DE6]."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__196e2a4b511a6ddc__kr__cis_ig2__9f723747638edbbf",
+    "evidence_gaps": [
+      "No supplied jurisdiction-specific regulatory_applicability evidence is available to ground a DEPLOYMENT_SPECIFIC institutional/regional legal conclusion.",
+      "No supplied evidence establishes whether the cited NIST/DHS session and TLS guidance is legally applicable, voluntary, or mandatory for the frozen CIS IG2 reference enterprise.",
+      "No supplied evidence provides enterprise-specific institutional capacity, staffing, budget, procurement, cross-border, or data-sovereignty constraints for HTTPS deployment.",
+      "No supplied evidence directly connects the supplied SSL/HTTPS governance and compliance records to the frozen Session Hijacking × HTTPS action in the reference enterprise."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied directional records produce two GENERAL institutional signals. Governance-enablement records describe lifecycle and retrofit pathways for secure transport/SSL deployments, including testing, pilot deployment, phased migration, documentation, monitoring, certificate renewal, and trusted-CA deployment conditions. Compliance-constraint records describe strict HTTPS/TLS session and protocol requirements, including no fallback from HTTPS to HTTP after authentication, secure-cookie constraints, and TLS version-specific configuration constraints. Neither signal is strong enough to establish that the frozen HTTPS action is institutionally infeasible or that the enablement pathway is sufficient in the frozen CIS IG2 reference scenario. Because no jurisdiction-specific regulatory applicability evidence is supplied, a DEPLOYMENT_SPECIFIC regional/legal direction cannot be grounded. On balance, the institutional/regional evidence is mixed.",
+    "stance": 0
+  },
+  "assessment_sha256": "45a624d694322f596da4e30f6471fd844bceae682d98fd3302e7ee13e73777e7",
+  "checkpoint_sha256": "e17dc5a9bed2908f042e682e04eb69fdc5e4b28fae5486fe97381fd538bfa0c8",
+  "created_at": "2026-12-24T19:24:09.889848+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_4BE87A62A6676C99",
+        "DE_DE13_055FC5E35FA61DD5",
+        "DE_DE14_575D613F0598EF5E",
+        "DE_DE18_20A979A3238D1DE6"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "4b0908f73651c291b3932ae42f814f9cb638d0c8ee6cf321d4923673920fe89c",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__196e2a4b511a6ddc__kr__cis_ig2__9f723747638edbbf",
+      "contextual__decision__main__session_hijacking__https__pmt_https__196e2a4b511a6ddc__eu__cis_ig2__16ebe38cab5dd7b1",
+      "contextual__decision__main__session_hijacking__https__pmt_https__196e2a4b511a6ddc__us__cis_ig2__4f9e588fab75b43b"
+    ],
+    "payload_sha256": "0bf265c25419fe55b1c2845703a81efa034933df95e8038c1b2e1147ddd896db",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "97f8c458eaa0e68f3f93c07b0bb2cbb2e813715c199b81a479238bc03a1bc2c5",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "573e24c77c7ea093db2894f132312aa6bda0523e63d1593f7480e61bf59ece90",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "2e26107f053129c3b8e72baeb62bf109f4dc4ec2dba40720847c5f7c73f265a6",
+    "variant_id": "ORIGINAL_TREND"
+  }
+}

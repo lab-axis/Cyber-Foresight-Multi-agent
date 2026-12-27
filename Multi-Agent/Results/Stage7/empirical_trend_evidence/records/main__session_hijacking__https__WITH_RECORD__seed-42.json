@@ -1,0 +1,130 @@
+{
+  "added_evidence": [
+    {
+      "allowed_claim_types": [
+        "directional_publication_trend"
+      ],
+      "available_at": "2024-12-31",
+      "content": "Crossref cutoff-constrained threat publication trend. Threat=Session Hijacking; annual counts of security works whose title contains the threat term: 2021=0, 2022=1, 2023=0, 2024=0; OLS_slope=-0.100000 works/year; first_to_last_delta=0; total=1. Only records first deposited in Crossref on or before 2024-12-31 are counted. The database differs from the Scopus counts used as model input, but both index some of the same publications. The counts do not establish attack frequency, severity or effectiveness.",
+      "content_hash": "fc1d40d46d28ab40b331ae3a0a47935228b5443119d3400a9f7dfbe5e551b4f6",
+      "evidence_chain_id": null,
+      "evidence_date": "2024-12-31",
+      "evidence_id": "E_R2P_FC1D40D46D28AB40",
+      "evidence_type": "academic_publication_trend",
+      "pmt_ids": [],
+      "prohibited_claim_types": [
+        "attack_frequency",
+        "attack_severity",
+        "causal_effectiveness"
+      ],
+      "publication_date": "2024-12-31",
+      "retrieval_role": "neutral_candidate",
+      "source": "Crossref Cutoff-Constrained Threat Publication Trend",
+      "source_document_id": "crossref-threat-publication-trends",
+      "source_family": "H",
+      "source_locator": "Crossref:threat-publication-trend:THREAT_SESSION_HIJACKING:2021-2024:created<=2024-12-31",
+      "source_registry_id": "R2P",
+      "source_snapshot_id": "round2-threat-trends-v1",
+      "threat_ids": [
+        "THREAT_SESSION_HIJACKING"
+      ]
+    }
+  ],
+  "assessment": {
+    "case_id": "main__session_hijacking__https",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_R2P_FC1D40D46D28AB40"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "The Crossref cutoff-constrained threat publication trend for Session Hijacking reports annual title-term security work counts of 2021=0, 2022=1, 2023=0, and 2024=0, with OLS_slope=-0.100000 works/year and first_to_last_delta=0."
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_R2P_FC1D40D46D28AB40",
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "GAP_DIRECTION",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The supplied Crossref trends show the Session Hijacking title-term series as 0, 1, 0, 0 with OLS_slope=-0.100000 while the HTTPS PMT title-term series is 4, 3, 1, 10 with OLS_slope=1.600000, which is consistent with a decreasing threat-minus-PMT gap."
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The Crossref cutoff-constrained PMT publication trend for HTTPS reports annual title-term security work counts of 2021=4, 2022=3, 2023=1, and 2024=10, with OLS_slope=1.600000 works/year and first_to_last_delta=6."
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force 2024 reports security misconfigurations as the most observed OWASP web application risk at 30% of total findings, and reports allowing concurrent user sessions as 15% of misconfiguration findings, which it states could weaken MFA through session hijacking."
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in affected Siemens SCALANCE switches, if used by a threat actor, could result in the stealing of session cookies and session hijacking."
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53 Rev.5 includes a control to protect the authenticity of communications sessions, discusses protection against man-in-the-middle attacks and session hijacking, and includes an enhancement to invalidate session identifiers at logout."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [
+        "C1"
+      ],
+      "decision": "BALANCED",
+      "rationale": "The strongest direct evidence on the stated Threat NoP trajectory is a flat-to-negative Crossref threat publication trend, which challenges the forecast direction. At the same time, the paired Crossref publication trends support the forecasted decreasing threat-minus-PMT gap, creating materially mixed directional evidence for the overall threat-side forecast.",
+      "supporting_claim_ids": [
+        "C2"
+      ]
+    },
+    "unresolved_questions": [
+      "Whether the sparse Crossref threat publication trend, with only one total title-term work, is decisive enough to counter the model's NoP increasing direction or primarily reflects narrow title-term coverage and database differences.",
+      "Whether the 2024 observed web-application misconfiguration findings involving concurrent user sessions translate into an increase in session-hijacking publication activity or incident frequency during 2025-2027.",
+      "What realized exploitation signals for session hijacking over HTTPS, if any, exist in the supplied evidence base, given that the exploitation_signal slot is missing."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "condition": "WITH_RECORD",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T01:00:48+00:00",
+  "forecast_data_sha256": "82fc8f59c6d5dd6a8629cb6ff0e1d1eee8e2f494865d3da1e3db744327388af4",
+  "forecast_direction": "increasing",
+  "modality": "NoP",
+  "record_direction": "mixed",
+  "seconds_last_attempt": 113.5,
+  "seed": 42,
+  "sha256": "ce2eaff9b67e45caeada59ec0db2d3fc64763e58c6fb749e55d7cb99d7aace96",
+  "threat": "Session Hijacking"
+}

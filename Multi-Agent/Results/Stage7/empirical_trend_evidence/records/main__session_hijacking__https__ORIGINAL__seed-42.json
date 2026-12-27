@@ -1,0 +1,88 @@
+{
+  "added_evidence": [],
+  "assessment": {
+    "case_id": "main__session_hijacking__https",
+    "claims": [
+      {
+        "claim_id": "CLM_A1",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The CISA/Siemens advisory reports a cross-site scripting vulnerability in affected SCALANCE switches that, if used by a threat actor, could result in the stealing of session cookies and session hijacking, and it recommends updating affected products and restricting network exposure."
+      },
+      {
+        "claim_id": "CLM_A2",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The 2024 IBM X-Force Threat Intelligence Index reports that security misconfigurations were the most observed OWASP web application risk in its penetration-testing findings and identifies allowing concurrent user sessions, at 15% of those misconfiguration findings, as a weakness that could weaken MFA through session hijacking."
+      },
+      {
+        "claim_id": "CLM_A3",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53 Rev.5 describes a session-authenticity control intended to protect communications sessions against session hijacking, including an enhancement to invalidate session identifiers at logout to curtail reuse of captured session identifiers."
+      },
+      {
+        "claim_id": "CLM_A4",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "A cutoff-constrained Crossref publication trend for PMT_HTTPS reports title-restricted HTTPS-security publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with an OLS slope of 1.6 works per year."
+      },
+      {
+        "claim_id": "CLM_A5",
+        "evidence_ids": [
+          "E_12_CFEC6517865F0563"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "MITRE ATT&CK records ASPXSpy as a web shell and notes that Threat Group-3390 actors modified it to create the ASPXTool version."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "NO_DIRECTIONAL_EVIDENCE",
+      "rationale": "The supplied evidence establishes session-hijacking mechanisms, observed web-misconfiguration weaknesses, mitigation controls, and a positive PMT_HTTPS publication trend, but it does not provide direct directional evidence for the threat-side NoP trajectory required to determine the Attack stance. The PMT publication trend is relevant to the PMT state and may inform gap interpretation, but it cannot determine the Attack stance by itself.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "Does any supplied evidence report a temporal change in the threat-side NoP publication-activity state for session hijacking, rather than only mechanism existence, observed weakness, or mitigation guidance?",
+      "What realized exploitation-signal evidence for session hijacking exists, given that the Stage 0 retrieval summary lists exploitation_signal as a missing evidence slot?",
+      "Can the forecast's negative and decreasing threat-minus-PMT gap be supported by threat-side NoP evidence, or is it currently constrained by one-sided PMT publication-activity information and model output?",
+      "Could the PMT_HTTPS title-restricted publication increase be attributable to query phrasing, title-term inclusion, deposit timing, or other reporting artifacts rather than a substantive underlying HTTPS-security research trend?",
+      "Do the 2022 Siemens cross-site scripting advisory and the 2024 web-misconfiguration findings support an increase in session-hijacking threat NoP for 2025-2027, or only persistence and operational feasibility?"
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "condition": "ORIGINAL",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T00:58:55+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "forecast_direction": "increasing",
+  "modality": "NoP",
+  "record_direction": null,
+  "seconds_last_attempt": 123.8,
+  "seed": 42,
+  "sha256": "faab0fb9dff62276f62266b6fc147b6e228303a8d517d99d04c6c8580248a37f",
+  "threat": "Session Hijacking"
+}

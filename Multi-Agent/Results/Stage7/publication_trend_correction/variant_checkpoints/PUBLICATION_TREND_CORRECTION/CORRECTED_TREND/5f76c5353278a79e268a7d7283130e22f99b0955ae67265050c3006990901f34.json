@@ -1,0 +1,135 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "FIN_CLM_001",
+        "evidence_ids": [
+          "DE_DE10_A086B3193CD6440B"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST TLS implementation record documents TLS implementation requirements, including client authentication and certificate path validation, which provides a documented implementation pathway for adopting HTTPS/TLS controls.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FIN_CLM_002",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied control-systems communications encryption record states that transport mode has less protocol overhead than tunnel mode because it does not add an additional packet header to describe the tunnel, providing an efficiency consideration for encrypted transport deployment.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FIN_CLM_003",
+        "evidence_ids": [
+          "DE_DE14_EDCA207577B4607A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied SSL VPN guidance records operational deployment burdens: SSL session-establishment time can be affected by back-end authentication demands and certificate key size, SSL-encapsulated traffic may fragment and require MTU tuning, load testing may be needed, and addressing performance problems can involve upgrading or replacing hardware, using an SSL accelerator, or limiting processing demands.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific SUPPORTS conclusion would require evidence that the documented implementation guidance and lower-overhead transport consideration offset the documented performance, testing, and remediation burdens for the specific organization's infrastructure, staffing, and budget.",
+      "A deployment-specific CHALLENGES conclusion would require evidence that the possible remediation actions identified in the burden record would create an unaffordable cost or resource shortage in the frozen deployment.",
+      "If the deployment can absorb MTU tuning, load testing, and existing hardware without upgrades, the financial/adoption challenge may be weaker; if capital upgrades or SSL accelerators are required, the challenge may be stronger."
+    ],
+    "constraints": [
+      "The direction is GENERAL because exact budget, staffing, infrastructure, procurement, and timing details for the frozen HTTPS deployment are not supplied.",
+      "The support claims are limited to documented implementation guidance and a lower-overhead encrypted-transport note; they do not establish exact affordability, ROI, TCO, payback, or budget fit.",
+      "The challenge claim is limited to documented operational performance and remediation considerations; it does not establish that the action is unaffordable or infeasible in this frozen scenario."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__5325928349d7ba44__kr__cis_ig2__72a6914036ec3a28",
+    "evidence_gaps": [
+      "Exact budget, price, cost, ROI, TCO, payback period, and procurement ceiling for the HTTPS/TLS or SSL deployment are missing.",
+      "Exact staffing count, security-team size, specialized expertise, and IT labor capacity for implementation, testing, certificate management, and ongoing operations are missing.",
+      "Exact infrastructure inventory, endpoint/application scope, existing HTTPS/TLS or SSL baseline, and architecture needed to determine whether hardware upgrades, SSL accelerators, MTU changes, or capacity limits are required are missing.",
+      "Exact implementation and procurement timing within the frozen 2025-2027 window is missing.",
+      "Region-specific regulatory, legal, or procurement cost/obligation evidence for this lens is absent."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "financial_adoption",
+    "rationale": "The supplied records contain grounded support and grounded challenge evidence for financial/adoption feasibility. Support comes from documented TLS implementation guidance and a documented lower-overhead encrypted-transport configuration note. Challenge comes from documented SSL/HTTPS-related deployment performance, testing, MTU, and possible hardware/accelerator/remediation burden. The support does not establish affordability, ROI, TCO, payback, staffing savings, or budget fit, so it does not dominate. The challenge does not establish an exact cost, unaffordable burden, or infeasibility for the frozen deployment, so it does not dominate. The assessment remains GENERAL and mixed; deployment-specific affordability would require missing budget, staffing, infrastructure, procurement, and timing context.",
+    "stance": 0
+  },
+  "assessment_sha256": "af4288f277c672eac7e7bbb4e313c2f975595a1aededdb533b01141b68216864",
+  "checkpoint_sha256": "d9ef141f82f370007bf9b756c0c77ce18a12418fbfa82cb4a3fcd67708afe8dd",
+  "created_at": "2026-12-24T20:07:20.858958+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_A086B3193CD6440B",
+        "DE_DE14_5FC183B8D7DD961A",
+        "DE_DE14_EDCA207577B4607A",
+        "DE_DE18_CDC975345637E009"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "5f76c5353278a79e268a7d7283130e22f99b0955ae67265050c3006990901f34",
+    "lens_type": "financial_adoption",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__5325928349d7ba44__kr__cis_ig2__72a6914036ec3a28",
+      "contextual__decision__main__session_hijacking__https__pmt_https__5325928349d7ba44__eu__cis_ig2__a13b19da0a14509b",
+      "contextual__decision__main__session_hijacking__https__pmt_https__5325928349d7ba44__us__cis_ig2__80e8e5a2bdc21979"
+    ],
+    "payload_sha256": "0ac3e2356a8a1f443deea91969d107240955b4c402b8021294123c61c91a36e4",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "2618e590808a840442fe5d6c51381aaead321ba6dea071cb660a05230ab7e2ef",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "8b000decd9af19ba29dc6ab38b87130fc00a5c1c44587a9da317298b6ab82faa",
+    "system_prompt_sha256": "f5ba9ad8c08248569237e79cb28a0aec0e7c1b9321fa56a266f27f6957f4f9db",
+    "user_prompt_sha256": "b9ecb783776ce4534a99023b75e82a0d584a5dcfc903a47d83a2fc0dc5bf09d9",
+    "variant_id": "CORRECTED_TREND"
+  }
+}

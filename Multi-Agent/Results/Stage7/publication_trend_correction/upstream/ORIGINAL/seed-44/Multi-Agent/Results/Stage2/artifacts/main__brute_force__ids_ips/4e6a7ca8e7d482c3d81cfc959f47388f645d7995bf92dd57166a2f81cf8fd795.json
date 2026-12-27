@@ -1,0 +1,1319 @@
+{
+  "artifact_sha256": "862632373442e4b87ace6f82514c2f5daa6d2d357c83050ad88bfe5b74a00680",
+  "case_id": "main__brute_force__ids_ips",
+  "constrained_output_schema_hashes": {
+    "post_attack_base_sha256": "1fee893effedd9d2b574dbf43d72d486b7d64dcba4e5dd5ffaf62fd247b6193b",
+    "post_defense_base_sha256": "98e6f619cafe5ce172c00a9c5536072fb70202aeb12c631c8d2d6a7081bd0f69",
+    "round1_attack_sha256": "ec6a3e0fce0c83b59dd8bfe4b38be0d7070e5cf93cd2569946caf109343cd87d",
+    "round1_defense_sha256": "a4779fb61d86f6dc1920c0b31967f5e4bb72ee2816ed4771c1ee61d4fb695b19",
+    "round1_mediator_base_sha256": "be5c9467975f1c3601effb169629d7317eb65312ed796ce6e67c6ae5d80f1dfe",
+    "round2_attack_base_sha256": "c6b21951c3346fb4149c9e0d39340148b15109d0ff092425702227b975a51232",
+    "round2_defense_base_sha256": "74f22123ec3f32fa3c7e74abd7c71f902b59c178f6482c108e11cae049c2f594",
+    "round2_mediator_base_sha256": "594f5308ae89fc39695d1a79d392613360952d6331fe7f5f48add27f135e9fa8"
+  },
+  "created_at": "2026-12-24T10:41:55.445080+00:00",
+  "debate_result": {
+    "attack_post_assessment": {
+      "case_id": "main__brute_force__ids_ips",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_02_669F59880AF52688"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "DBIR reports 1,997 basic web application attack incidents and, in the same chunk, states that threat actors continue to brute force assets with default, simplistic, or easily guessable credentials."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant reports continuing observations of password guessing attacks against cloud sign-in portals, including to identify accounts without MFA."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_F2B2EBA86BEEFDC5"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant reports that exploit was the most prevalent 2023 initial infection vector and that phishing declined from 2022, while brute force is listed among the observed initial infection vectors."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_04_02D425B67E57F32D"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force describes vulnerabilities that make brute force attacks easier and widespread internal and external vulnerability scanning in OT-related industries."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_23_312B9513BCEE9B9D",
+            "E_23_B21FAA9377991F05",
+            "E_23_EBCAB9508641E703",
+            "E_25_FE58E4FCF044EDE3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG and NIST SP 800-53 Rev.5 describe recommended controls for unsuccessful logon attempts, including lockout or delay, MFA prioritization, and unique credentials, as relevant to brute force; these are recommended-control guidance records, not measured deployment or effectiveness evidence, and their source contracts prohibit exact-effectiveness claims."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_33_A707006877BFD1C2"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Crossref cutoff-constrained publication trend for IDS/IPS reports annual counts of 44, 43, 52, and 58 for 2021 through 2024 and an OLS slope of 5.1 works/year; the record explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_29_8E495DC2A98305B1",
+            "E_29_BAD6581A8E96027C",
+            "E_29_CA00E63DF08A6FC1"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records document IDS/IPS academic publications, including DOS/DDOS efficiency testing, Suricata IDS/IPS modes for a computing cluster, and IDS/IPS with Telegram notification; these records are publication-metadata evidence rather than deployment or effectiveness measurements, and their source contracts prohibit deployment-maturity or operational-effectiveness claims."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_12_D8076704AE363FE2"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied MITRE ATT&CK record is M1029 Remote Data Storage, a mitigation focused on moving security logs and sensitive files to remote storage, including IDS/IPS log-forwarding examples; the record's prohibited claim types exclude prevalence_magnitude and causal_effectiveness."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "After two rounds of deliberation, the evidentiary picture for the threat NoI modality is unchanged: no surfaced record reports a year-over-year change in brute-force incident count or frequency. E_02 provides a single-year count (1,997) with a 'continuing' characterization; E_03_C54 documents ongoing password-guessing without a temporal trend; E_03_F2B gives a 2023 vector share (brute force 6%) without a comparable prior-year brute-force figure; E_04 contextualizes OT brute-force vulnerability without a NoI trend. The sole directly directional evidence in the surfaced pack (E_33_A707006877BFD1C2) is PMT-side NoP publication-activity evidence, which cannot serve as decisive Attack stance basis under the rule that Attack stance basis may use only THREAT_TRAJECTORY or GAP_DIRECTION. For a decisive GAP_DIRECTION interpretation, direct evidence for both forecast-state modalities is required (boundary 6); the threat NoI side remains undirected by surfaced evidence. The deliberation resolved the DEF-004 dispute by confirming that the CISA/NIST control-guidance records are NEUTRAL_CONTEXT (recommended, not deployed or measured authentication-layer controls), but this reclassification does not introduce threat NoI directional evidence and therefore does not alter the absence of role-relevant directional support or challenge for the threat trajectory. Incomplete evidence alone does not force stance 0, but here the absence of any directly directional threat NoI or complete two-sided GAP_DIRECTION evidence is substantive rather than merely a gap: every threat-side record is either a single-year snapshot, a 'continuing' characterization, or a non-brute-force vector distribution, none of which measures the stated NoI modality's temporal direction.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Whether any surfaced record reports a year-over-year change in brute-force incident count or frequency that would directly support or challenge the forecasted threat NoI increasing direction; after two deliberation rounds, no such record exists in the frozen evidence boundary.",
+        "How the forecasted threat-minus-PMT gap direction (threat_minus_pmt_increasing) should be judged from the Attack side when only the PMT NoP publication trend is directly directional and the threat NoI direction lacks direct temporal evidence, given that a decisive GAP_DIRECTION interpretation requires direct evidence for both forecast-state modalities.",
+        "Whether the 'continuing' and 'ongoing' characterizations in the threat reports (E_02, E_03_C54) constitute a sufficient NoI directional signal for the incident-count/frequency modality, or whether they remain persistence observations that do not measure temporal change in the NoI modality."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "attack_pre_assessment": {
+      "case_id": "main__brute_force__ids_ips",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "evidence_ids": [
+            "E_02_669F59880AF52688"
+          ],
+          "forecast_component": "THREAT_TRAJECTORY",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "DBIR reports 1,997 basic web application attack incidents and, in the same chunk, states that threat actors continue to brute force assets with default, simplistic, or easily guessable credentials."
+        },
+        {
+          "claim_id": "C2",
+          "evidence_ids": [
+            "E_03_C54C5F099169E020"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant reports continuing observations of password guessing attacks against cloud sign-in portals, including to identify accounts without MFA."
+        },
+        {
+          "claim_id": "C3",
+          "evidence_ids": [
+            "E_03_F2B2EBA86BEEFDC5"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Mandiant reports that exploit was the most prevalent 2023 initial infection vector and that phishing declined from 2022, while brute force is listed among the observed initial infection vectors."
+        },
+        {
+          "claim_id": "C4",
+          "evidence_ids": [
+            "E_04_02D425B67E57F32D"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "IBM X-Force describes vulnerabilities that make brute force attacks easier and widespread internal and external vulnerability scanning in OT-related industries."
+        },
+        {
+          "claim_id": "C5",
+          "evidence_ids": [
+            "E_23_312B9513BCEE9B9D",
+            "E_23_B21FAA9377991F05",
+            "E_23_EBCAB9508641E703",
+            "E_25_FE58E4FCF044EDE3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "CISA CPG and NIST SP 800-53 Rev.5 describe controls for unsuccessful logon attempts, including lockout or delay, MFA prioritization, and unique credentials, as relevant to brute force."
+        },
+        {
+          "claim_id": "C6",
+          "evidence_ids": [
+            "E_33_A707006877BFD1C2"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "Crossref cutoff-constrained publication trend for IDS/IPS reports annual counts of 44, 43, 52, and 58 for 2021 through 2024 and an OLS slope of 5.1 works/year."
+        },
+        {
+          "claim_id": "C7",
+          "evidence_ids": [
+            "E_29_8E495DC2A98305B1",
+            "E_29_BAD6581A8E96027C",
+            "E_29_CA00E63DF08A6FC1"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Crossref metadata records document IDS/IPS academic publications, including DOS/DDOS efficiency testing, Suricata IDS/IPS modes for a computing cluster, and IDS/IPS with Telegram notification; these records are publication-metadata evidence rather than deployment or effectiveness measurements."
+        },
+        {
+          "claim_id": "C8",
+          "evidence_ids": [
+            "E_12_D8076704AE363FE2"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied MITRE ATT&CK record is M1029 Remote Data Storage, a mitigation focused on moving security logs and sensitive files to remote storage."
+        }
+      ],
+      "critic_type": "attack_feasibility",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 0,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "NO_DIRECTIONAL_EVIDENCE",
+        "rationale": "The supplied evidence directly documents persistence of brute-force and password-guessing behavior, a high 2024 basic web application attack incident count, and an increasing IDS/IPS publication trend. However, it does not contain an explicit temporal change in brute-force incident count or frequency for the threat NoI modality, and it does not directly establish the relative movement of threat NoI versus PMT NoP required for the gap direction. The strongest directly directional evidence is PMT-side only, which cannot determine the Attack stance.",
+        "supporting_claim_ids": []
+      },
+      "unresolved_questions": [
+        "Whether any supplied record reports a year-over-year change in brute-force incident count or frequency, which is needed to directly support the NoI increasing forecast.",
+        "What operational effectiveness or deployment change, if any, the positive IDS/IPS publication trend represents, given the missing exploitation_signal slot.",
+        "Whether account lockout, MFA, and unique-credential controls would reduce brute-force incident frequency or only successful authentication outcomes.",
+        "How the forecasted threat-minus-PMT gap direction should be judged when only the PMT NoP publication trend is directly directional and the threat NoI direction is not directly evidenced."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "case_id": "main__brute_force__ids_ips",
+    "defense_post_assessment": {
+      "case_id": "main__brute_force__ids_ips",
+      "claims": [
+        {
+          "claim_id": "DEF-001",
+          "evidence_ids": [
+            "E_33_A707006877BFD1C2"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The supplied Crossref cutoff-constrained PMT publication-trend record reports IDS/IPS security publication counts of 44 in 2021, 43 in 2022, 52 in 2023, and 58 in 2024, with an OLS slope of 5.10 works/year, constrained to records first deposited on or before 2024-12-31."
+        },
+        {
+          "claim_id": "DEF-002",
+          "evidence_ids": [
+            "E_33_A707006877BFD1C2"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The same supplied publication-trend record states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "DEF-003",
+          "evidence_ids": [
+            "E_29_8E495DC2A98305B1",
+            "E_29_BAD6581A8E96027C",
+            "E_29_CA00E63DF08A6FC1"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied Crossref metadata records identify IDS/IPS as a publication topic in a 2016 IDS/IPS efficiency study, a 2017 Suricata IDS/IPS cluster study, and a 2024 IDS/IPS notification study; they are static publication-metadata records and do not provide directional NoP evidence."
+        },
+        {
+          "claim_id": "DEF-004",
+          "evidence_ids": [
+            "E_23_312B9513BCEE9B9D",
+            "E_23_B21FAA9377991F05",
+            "E_23_EBCAB9508641E703",
+            "E_25_FE58E4FCF044EDE3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied CISA CPG and NIST SP 800-53 Rev.5 records recommend authentication-side controls relevant to brute force and Brute Force T1110 variants, including MFA prioritization, unsuccessful-logon alerting, lockout or delay, and unique credential provisioning; they are recommended-control guidance rather than measured deployment, operational-effectiveness, or IDS/IPS publication-activity evidence."
+        },
+        {
+          "claim_id": "DEF-005",
+          "evidence_ids": [
+            "E_02_669F59880AF52688",
+            "E_03_C54C5F099169E020",
+            "E_03_F2B2EBA86BEEFDC5",
+            "E_04_02D425B67E57F32D"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied DBIR and Mandiant M-Trends records describe basic web application attack incidents, continuing password-guessing against cloud sign-in portals, and brute force among identified 2023 initial infection vectors; the supplied IBM X-Force record describes vulnerabilities that make brute force easier in OT-related contexts. These records document observed presence and behavior but do not report a direct year-over-year change in brute-force incident count or frequency."
+        },
+        {
+          "claim_id": "DEF-006",
+          "evidence_ids": [
+            "E_12_D8076704AE363FE2"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "The supplied MITRE ATT&CK record identifies M1029 Remote Data Storage as moving security logs and sensitive files to remote storage, including IDS/IPS log-forwarding examples; it is contextual mitigation material and does not establish IDS/IPS publication activity or operational effectiveness."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The decisive PMT-side support is DEF-001, based on the supplied Crossref cutoff-constrained IDS/IPS publication trend, which directly reports a positive NoP publication-activity trend through 2024. This matches the PMT NoP increasing modality. The deliberation resolved the earlier challenge based on official control guidance by reclassifying DEF-004 as neutral recommended-control context: the guidance describes recommended authentication-side practices, not measured deployment, operational effectiveness, or IDS/IPS publication activity. The main limitation is that the positive publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. No surfaced record provides a decisive directional challenge to the PMT NoP trajectory. Evidence remains partial because the required exploitation_signal slot is missing and publication activity does not by itself establish deployment or operational effectiveness.",
+        "supporting_claim_ids": [
+          "DEF-001"
+        ]
+      },
+      "unresolved_questions": [
+        "Whether the positive IDS/IPS publication trend observed through 2024 will persist across the 2025-2027 forecast horizon.",
+        "Whether IDS/IPS publication activity corresponds to deployment maturity, operational adoption, or realized mitigation effectiveness for brute-force attacks.",
+        "How the PMT publication-activity modality relates operationally to authentication-side controls, IDS/IPS log forwarding, and other mitigation material in the supplied evidence.",
+        "What exploitation-signal evidence would be required to validate the threat-PMT relation and the forecasted threat-minus-PMT gap direction.",
+        "Whether any surfaced threat record can directly support a temporal increase in brute-force incident count or frequency, the threat NoI modality, rather than ongoing presence and behavior."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "defense_pre_assessment": {
+      "case_id": "main__brute_force__ids_ips",
+      "claims": [
+        {
+          "claim_id": "DEF-001",
+          "evidence_ids": [
+            "E_33_A707006877BFD1C2"
+          ],
+          "forecast_component": "PMT_TRAJECTORY",
+          "forecast_relation": "SUPPORTS_FORECAST",
+          "statement": "The supplied Crossref cutoff-constrained trend for PMT_IDS_IPS reports a positive OLS publication trend for IDS/IPS security research, with annual publication counts of 44 in 2021, 43 in 2022, 52 in 2023, and 58 in 2024, and an OLS slope of 5.10 works per year."
+        },
+        {
+          "claim_id": "DEF-002",
+          "evidence_ids": [
+            "E_33_A707006877BFD1C2"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "The supplied IDS/IPS publication-trend record is explicitly limited to publication activity and states that it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+        },
+        {
+          "claim_id": "DEF-003",
+          "evidence_ids": [
+            "E_29_8E495DC2A98305B1",
+            "E_29_BAD6581A8E96027C",
+            "E_29_CA00E63DF08A6FC1"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Static academic metadata records in the payload identify IDS/IPS as a research topic, including a 2016 IDS/IPS efficiency study, a 2017 Suricata IDS/IPS cluster study, and a 2024 IDS/IPS notification study."
+        },
+        {
+          "claim_id": "DEF-004",
+          "evidence_ids": [
+            "E_23_B21FAA9377991F05",
+            "E_23_EBCAB9508641E703",
+            "E_25_FE58E4FCF044EDE3"
+          ],
+          "forecast_component": "OPERATIONAL_INTERPRETATION",
+          "forecast_relation": "CHALLENGES_FORECAST",
+          "statement": "Supplied official guidance recommends authentication-side controls for Brute Force T1110 variants, including account lockout after unsuccessful logon attempts and provisioning of unique credentials."
+        },
+        {
+          "claim_id": "DEF-005",
+          "evidence_ids": [
+            "E_02_669F59880AF52688",
+            "E_03_C54C5F099169E020",
+            "E_04_02D425B67E57F32D"
+          ],
+          "forecast_component": "CONTEXT",
+          "forecast_relation": "NEUTRAL_CONTEXT",
+          "statement": "Supplied threat reports describe brute-force and credential-guessing attacks against web applications, sign-in portals, and OT-related environments, including DBIR 2024 basic web application attack incidents, Mandiant password-guessing and SIM-swapping observations, and X-Force notes on vulnerabilities that make brute force attacks easier."
+        }
+      ],
+      "critic_type": "defense_robustness",
+      "evidence_sufficiency": "PARTIAL",
+      "stance": 1,
+      "stance_basis": {
+        "challenging_claim_ids": [],
+        "decision": "SUPPORT_DOMINATES",
+        "rationale": "The decisive support is the supplied cutoff-constrained IDS/IPS publication trend, which directly matches the PMT NoP increasing modality. The main challenges are indirect: the trend source explicitly does not establish deployment maturity or operational effectiveness, and official guidance emphasizes authentication-side controls for brute-force mitigation rather than an IDS/IPS effectiveness claim.",
+        "supporting_claim_ids": [
+          "DEF-001"
+        ]
+      },
+      "unresolved_questions": [
+        "Whether the positive IDS/IPS publication trend observed through 2024 will persist across the 2025-2027 forecast horizon.",
+        "Whether the IDS/IPS publication trend reflects deployment maturity, operational adoption, or realized mitigation effectiveness for brute-force attacks.",
+        "How the IDS/IPS PMT relates operationally to authentication-centric controls identified in the supplied guidance, such as account lockout and unique credential provisioning.",
+        "What exploitation-signal evidence would be required to validate the threat-PMT relation, given the missing exploitation_signal evidence slot.",
+        "Whether the forecasted threat-minus-PMT gap widening is operationally meaningful when the PMT state modality is publication activity rather than deployment."
+      ],
+      "unsupported_specificity_detected": false
+    },
+    "evidence_conflicts": [],
+    "evidence_gaps": [],
+    "exchanges": [
+      {
+        "claim_id": "DEF-001",
+        "evidence_ids": [
+          "E_33_A707006877BFD1C2"
+        ],
+        "note": "E_33_A707006877BFD1C2 explicitly reports the cited annual IDS/IPS publication counts and positive OLS slope. This directly supports the PMT NoP publication-activity modality as written, while remaining publication-trend evidence rather than deployment, effectiveness, or gap-direction evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-002",
+        "evidence_ids": [
+          "E_33_A707006877BFD1C2"
+        ],
+        "note": "E_33_A707006877BFD1C2 explicitly states that the cutoff-constrained publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This correctly limits the PMT-side support and prevents it from being treated as decisive operational evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-003",
+        "evidence_ids": [
+          "E_29_8E495DC2A98305B1",
+          "E_29_BAD6581A8E96027C",
+          "E_29_CA00E63DF08A6FC1"
+        ],
+        "note": "The cited Crossref records are static academic metadata and support the claim that IDS/IPS appears as a research topic in the listed publications. They do not provide directional NoP evidence, deployment maturity, or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-004",
+        "evidence_ids": [
+          "E_23_B21FAA9377991F05",
+          "E_23_EBCAB9508641E703",
+          "E_25_FE58E4FCF044EDE3"
+        ],
+        "note": "The cited guidance supports the factual core that authentication-side controls, such as unsuccessful-logon lockout and unique credentials, are recommended for Brute Force T1110 variants. However, the evidence is control guidance, not measured deployment or effectiveness, so it should be treated as context or only a limited challenge to PMT sufficiency rather than a direct challenge to the forecasted NoI or NoP trajectory.",
+        "response_type": "REVISE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-005",
+        "evidence_ids": [
+          "E_02_669F59880AF52688",
+          "E_03_C54C5F099169E020",
+          "E_04_02D425B67E57F32D"
+        ],
+        "note": "The cited threat reports support the described observed brute-force, credential-guessing, SIM-swapping, and vulnerability-related context. These records are observed-threat context and do not establish an explicit temporal change in brute-force incident count or frequency for the threat NoI modality.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_02_669F59880AF52688"
+        ],
+        "note": "The cited DBIR chunk explicitly reports 1,997 basic web application attack incidents and states that threat actors continue to brute force assets with default, simplistic, and easily guessable credentials. This supports the factual opponent claim as written, while remaining neutral observed-threat context rather than a direct temporal NoI change.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "note": "The cited Mandiant chunk explicitly states that Mandiant continues to observe password guessing attacks against cloud sign-in portals to identify accounts without MFA configured. This supports the opponent claim as written and remains operational interpretation rather than direct NoI trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_03_F2B2EBA86BEEFDC5"
+        ],
+        "note": "The cited Mandiant chunk reports that exploits were the most prevalent 2023 initial infection vector, that phishing declined from 22% in 2022 to 17% in 2023, and that brute force appears among the labeled initial infection vectors. This supports the opponent claim as written.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_04_02D425B67E57F32D"
+        ],
+        "note": "The cited X-Force chunk mentions vulnerabilities that make brute force attacks easier and widespread internal and external vulnerability scanning in OT-related industries. This supports the opponent claim as written, though it is contextual OT threat material rather than direct brute-force incident-count evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_23_312B9513BCEE9B9D",
+          "E_23_B21FAA9377991F05",
+          "E_23_EBCAB9508641E703",
+          "E_25_FE58E4FCF044EDE3"
+        ],
+        "note": "The cited CISA CPG and NIST SP 800-53 Rev.5 chunks describe MFA prioritization, unsuccessful-logon lockout or delay, and unique-credential provisioning, all connected to brute force TTPs. This supports the opponent claim as written and remains operational-control context, not direct PMT NoP or effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_33_A707006877BFD1C2"
+        ],
+        "note": "The cited Crossref cutoff-constrained PMT publication trend record explicitly gives 2021=44, 2022=43, 2023=52, 2024=58 and OLS_slope=5.1 works/year for IDS/IPS security research. This supports the opponent claim and is the directly directional PMT publication-activity evidence in the frozen pack.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_29_8E495DC2A98305B1",
+          "E_29_BAD6581A8E96027C",
+          "E_29_CA00E63DF08A6FC1"
+        ],
+        "note": "The cited Crossref metadata records identify an IDS/IPS DOS/DDOS efficiency-test article, a Suricata IDS/IPS computing-cluster article, and an IDS/IPS Telegram-notification article. Their source contract limits them to publication metadata and prohibits deployment-maturity or operational-effectiveness claims, so the opponent's framing is supported.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_12_D8076704AE363FE2"
+        ],
+        "note": "The cited MITRE ATT&CK record is M1029 Remote Data Storage and describes moving security logs and sensitive files to secure off-host locations, including IDS/IPS log-forwarding examples. This supports the opponent claim as written and remains contextual mitigation material.",
+        "response_type": "AGREE",
+        "round_index": 1,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "DEF-001",
+        "evidence_ids": [
+          "E_33_A707006877BFD1C2"
+        ],
+        "note": "E_33_A707006877BFD1C2 explicitly reports the cited annual IDS/IPS publication counts and positive OLS slope. This supports the PMT NoP publication-activity direction as written, but it remains publication-trend evidence and does not supply direct temporal evidence for threat NoI or the threat-minus-PMT gap direction.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-002",
+        "evidence_ids": [
+          "E_33_A707006877BFD1C2"
+        ],
+        "note": "E_33_A707006877BFD1C2 explicitly states that the cutoff-constrained publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This correctly limits the PMT-side publication evidence and prevents it from being treated as decisive operational or gap-direction evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-003",
+        "evidence_ids": [
+          "E_29_8E495DC2A98305B1",
+          "E_29_BAD6581A8E96027C",
+          "E_29_CA00E63DF08A6FC1"
+        ],
+        "note": "The cited Crossref metadata records identify IDS/IPS-related publications, including a 2016 efficiency study, a 2017 Suricata IDS/IPS cluster study, and a 2024 IDS/IPS notification study. These records support the opponent's factual identification of IDS/IPS as a research topic, while their source contracts limit them to publication metadata rather than deployment maturity or operational effectiveness.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-004",
+        "evidence_ids": [
+          "E_23_B21FAA9377991F05",
+          "E_23_EBCAB9508641E703",
+          "E_25_FE58E4FCF044EDE3"
+        ],
+        "note": "The factual core is supported: E_23_B21FAA9377991F05 describes unsuccessful-logon alerting, lockout, or delay mapped to Brute Force T1110 variants; E_23_EBCAB9508641E703 describes unique credential provisioning; and E_25_FE58E4FCF044EDE3 describes unsuccessful-logon lockout or delay. Addressing FR-001: these records are recommended-control guidance, not measured deployment or operational-effectiveness evidence; their source contracts permit recommended control and organizational-applicability claims and prohibit exact-effectiveness claims. They target the authentication/credential layer rather than providing IDS/IPS-specific measured deployment or effectiveness evidence. Therefore the frozen CHALLENGES_FORECAST relation should be narrowed to NEUTRAL_CONTEXT, or, if a challenge is retained, it must be explicitly limited to the indirect observation that complementary authentication-side controls exist outside the IDS/IPS PMT modality and that no measured mitigation effect or gap narrowing is established.",
+        "response_type": "REVISE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "DEF-005",
+        "evidence_ids": [
+          "E_02_669F59880AF52688",
+          "E_03_C54C5F099169E020",
+          "E_04_02D425B67E57F32D"
+        ],
+        "note": "The cited threat reports support the described observed-threat context: DBIR reports 1,997 basic web application attack incidents and continuing brute forcing of default, simplistic, or easily guessable credentials; Mandiant reports continuing password-guessing and SIM-swapping observations; and X-Force describes vulnerabilities that make brute-force attacks easier in OT-related contexts. These records remain observed-threat context and do not establish a direct temporal change in brute-force incident count or frequency for the threat NoI modality.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "attack_feasibility",
+        "target_critic": "defense_robustness"
+      },
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_02_669F59880AF52688"
+        ],
+        "note": "E_02_669F59880AF52688 explicitly reports 1,997 basic web application attack incidents and states that threat actors continue to abuse default, simplistic, or easily guessable credentials via brute force. This supports the claim as written while remaining observed-threat context, not direct temporal NoI trend evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_03_C54C5F099169E020"
+        ],
+        "note": "E_03_C54C5F099169E020 states that Mandiant continues to observe password guessing attacks against cloud sign-in portals to identify accounts without MFA. This supports the claim as written and remains operational interpretation rather than direct NoI trajectory evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_03_F2B2EBA86BEEFDC5"
+        ],
+        "note": "E_03_F2B2EBA86BEEFDC5 reports that exploit was the most prevalent identified initial infection vector in 2023, that phishing declined from 22% in 2022 to 17% in 2023, and that brute force appears among the labeled initial infection vectors. This supports the claim as written.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_04_02D425B67E57F32D"
+        ],
+        "note": "E_04_02D425B67E57F32D describes vulnerabilities that make brute force attacks easier and widespread internal and external vulnerability scanning in OT-related industries. This supports the claim as contextual OT threat material rather than direct brute-force incident-count trend evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_23_312B9513BCEE9B9D",
+          "E_23_B21FAA9377991F05",
+          "E_23_EBCAB9508641E703",
+          "E_25_FE58E4FCF044EDE3"
+        ],
+        "note": "E_23_312B9513BCEE9B9D, E_23_B21FAA9377991F05, E_23_EBCAB9508641E703, and E_25_FE58E4FCF044EDE3 describe MFA prioritization, unsuccessful-logon lockout or delay, and unique-credential provisioning mapped to Brute Force T1110 variants. Addressing FR-001/ADJ-R1-001, I agree that C5's NEUTRAL_CONTEXT treatment is correct: these records are official recommended-control guidance, not measured deployment or effectiveness evidence, and their contracts exclude exact_effectiveness/product_roi. They are authentication-layer controls rather than IDS/IPS-specific NoP or effectiveness evidence, so they do not directly challenge the forecast trajectory. If used defensively, any challenge would be indirect and limited to the existence of complementary controls outside the IDS/IPS PMT scope, not a demonstration of reduced brute-force incident frequency, deployment maturity, operational adoption, or gap narrowing.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_33_A707006877BFD1C2"
+        ],
+        "note": "E_33_A707006877BFD1C2 explicitly reports annual IDS/IPS publication counts of 44, 43, 52, and 58 for 2021 through 2024 and an OLS slope of 5.10 works/year. This supports the claim and is directly directional PMT NoP publication-activity evidence within its cutoff constraint, not deployment maturity or operational-effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C7",
+        "evidence_ids": [
+          "E_29_8E495DC2A98305B1",
+          "E_29_BAD6581A8E96027C",
+          "E_29_CA00E63DF08A6FC1"
+        ],
+        "note": "E_29_8E495DC2A98305B1, E_29_BAD6581A8E96027C, and E_29_CA00E63DF08A6FC1 are static Crossref publication-metadata records for IDS/IPS research. They support the claim that these records document academic publications and their contracts prohibit deployment-maturity or operational-effectiveness interpretations.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      },
+      {
+        "claim_id": "C8",
+        "evidence_ids": [
+          "E_12_D8076704AE363FE2"
+        ],
+        "note": "E_12_D8076704AE363FE2 identifies M1029 Remote Data Storage and describes moving security logs and sensitive files to remote or off-host locations, including IDS/IPS log-forwarding examples. This supports the claim as contextual mitigation material rather than effectiveness evidence.",
+        "response_type": "AGREE",
+        "round_index": 2,
+        "source_critic": "defense_robustness",
+        "target_critic": "attack_feasibility"
+      }
+    ],
+    "final_adjudications": [
+      {
+        "adjudication_id": "ADJ-R2-001",
+        "attack_claim_ids": [
+          "C5"
+        ],
+        "defense_claim_ids": [
+          "DEF-004"
+        ],
+        "evidence_ids": [
+          "E_23_B21FAA9377991F05",
+          "E_23_EBCAB9508641E703",
+          "E_25_FE58E4FCF044EDE3",
+          "E_23_312B9513BCEE9B9D"
+        ],
+        "outcome": "ACCEPT_ATTACK",
+        "rationale": "The Round 1 dispute (FR-001 / ADJ-R1-001) is resolved by the Defense's explicit concession in Round 2. The Defense's response to C5 states: 'I agree that C5's NEUTRAL_CONTEXT treatment is correct: these records are official recommended-control guidance, not measured deployment or effectiveness evidence, and their contracts exclude exact_effectiveness/product_roi. They are authentication-layer controls rather than IDS/IPS-specific NoP or effectiveness evidence, so they do not directly challenge the forecast trajectory.' The cited evidence records (E_23_B21FAA9377991F05, E_23_EBCAB9508641E703, E_25_FE58E4FCF044EDE3) carry allowed_claim_types limited to recommended_control/organizational_applicability/prioritized_defensive_practice and prohibited_claim_types excluding exact_effectiveness/product_roi. E_23_312B9513BCEE9B9D similarly restricts claims to recommended MFA prioritization. The factual core of DEF-004 (guidance recommends authentication-side controls mapped to T1110 variants) is accurate, but the original CHALLENGES_FORECAST relation overstates the evidentiary basis: the controls are recommended rather than deployed or measured, target the authentication/credential layer rather than the IDS/IPS PMT specifically, and the source contracts prohibit effectiveness claims. The Attack's NEUTRAL_CONTEXT interpretation is the better-grounded reading within the surfaced evidence boundary. The Defense has aligned with this interpretation, and no residual dispute remains on this unit.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ-R2-002",
+        "attack_claim_ids": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C6"
+        ],
+        "defense_claim_ids": [
+          "DEF-001",
+          "DEF-002",
+          "DEF-005"
+        ],
+        "evidence_ids": [
+          "E_02_669F59880AF52688",
+          "E_03_C54C5F099169E020",
+          "E_03_F2B2EBA86BEEFDC5",
+          "E_04_02D425B67E57F32D",
+          "E_33_A707006877BFD1C2"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics agree on all factual content and evidentiary classification for these claims. E_33_A707006877BFD1C2 provides the sole directly directional PMT NoP publication-activity evidence in the surfaced pack (annual counts 44/43/52/58 for 2021-2024, OLS slope 5.10 works/year, cutoff constrained to records deposited on or before 2024-12-31), with explicit prohibitions on deployment_maturity, operational_effectiveness, and causal_effectiveness claims. C6 and DEF-001 are substantively aligned on this record; DEF-002 correctly restates its limitation as a separate operational-interpretation claim, and the Attack AGREEs with both. For the threat-side context, E_02_669F59880AF52688 reports a single-year count of 1,997 basic web application attack incidents with continuing brute-force credential abuse; E_03_C54C5F099169E020 documents continuing password-guessing against cloud sign-in portals to identify non-MFA accounts; E_03_F2B2EBA86BEEFDC5 reports 2023 initial infection vector distribution (exploit 38%, phishing declined from 22% to 17%, brute force 6%) without a comparable prior-year brute-force percentage; E_04_02D425B67E57F32D contextualizes brute-force vulnerability in OT-related industries. Both critics correctly identify that these records constitute observed-threat context without a direct year-over-year temporal NoI trend. C1-C4 and DEF-005 are complementary rather than contradictory: the Attack scope concerns threat NoI direction, the Defense scope concerns the PMT NoP direction and the explicit limitations of the publication-trend evidence. No substantive disagreement remains.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ-R2-003",
+        "attack_claim_ids": [
+          "C7"
+        ],
+        "defense_claim_ids": [
+          "DEF-003"
+        ],
+        "evidence_ids": [
+          "E_29_8E495DC2A98305B1",
+          "E_29_BAD6581A8E96027C",
+          "E_29_CA00E63DF08A6FC1"
+        ],
+        "outcome": "ACCEPT_BOTH",
+        "rationale": "Both critics agree that the three Crossref metadata records (E_29_8E495DC2A98305B1: 2016 IDS/IPS DOS/DDOS efficiency test; E_29_BAD6581A8E96027C: 2017 Suricata IDS/IPS computing cluster; E_29_CA00E63DF08A6FC1: 2024 IDS/IPS Telegram notification) are publication-metadata evidence only. Their allowed_claim_types are restricted to doi_verification, publisher_metadata, and publication_metadata, and their prohibited_claim_types exclude deployment_maturity and operational_effectiveness. Neither critic disputes the factual identification of these records or their evidentiary limitations. C7 and DEF-003 are substantively aligned.",
+        "required_revision": null
+      },
+      {
+        "adjudication_id": "ADJ-R2-004",
+        "attack_claim_ids": [
+          "C8"
+        ],
+        "defense_claim_ids": [],
+        "evidence_ids": [
+          "E_12_D8076704AE363FE2"
+        ],
+        "outcome": "ACCEPT_ATTACK",
+        "rationale": "C8 correctly identifies E_12_D8076704AE363FE2 as MITRE ATT&CK M1029 Remote Data Storage, a mitigation record focused on moving security logs and sensitive files to secure off-host locations, including IDS/IPS log-forwarding examples (e.g., Suricata syslog forwarding). The Defense AGREEs with C8 in Round 2. The record's allowed_claim_types are adversary_tactic/adversary_technique/adversary_procedure, and its prohibited_claim_types exclude prevalence_magnitude and causal_effectiveness, confirming it is contextual mitigation material rather than effectiveness or deployment evidence. No dispute exists.",
+        "required_revision": null
+      }
+    ],
+    "resolved_claims": [],
+    "rounds": [
+      {
+        "attack_turn": {
+          "case_id": "main__brute_force__ids_ips",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "note": "E_33_A707006877BFD1C2 explicitly reports the cited annual IDS/IPS publication counts and positive OLS slope. This directly supports the PMT NoP publication-activity modality as written, while remaining publication-trend evidence rather than deployment, effectiveness, or gap-direction evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-001"
+            },
+            {
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "note": "E_33_A707006877BFD1C2 explicitly states that the cutoff-constrained publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This correctly limits the PMT-side support and prevents it from being treated as decisive operational evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-002"
+            },
+            {
+              "evidence_ids": [
+                "E_29_8E495DC2A98305B1",
+                "E_29_BAD6581A8E96027C",
+                "E_29_CA00E63DF08A6FC1"
+              ],
+              "note": "The cited Crossref records are static academic metadata and support the claim that IDS/IPS appears as a research topic in the listed publications. They do not provide directional NoP evidence, deployment maturity, or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-003"
+            },
+            {
+              "evidence_ids": [
+                "E_23_B21FAA9377991F05",
+                "E_23_EBCAB9508641E703",
+                "E_25_FE58E4FCF044EDE3"
+              ],
+              "note": "The cited guidance supports the factual core that authentication-side controls, such as unsuccessful-logon lockout and unique credentials, are recommended for Brute Force T1110 variants. However, the evidence is control guidance, not measured deployment or effectiveness, so it should be treated as context or only a limited challenge to PMT sufficiency rather than a direct challenge to the forecasted NoI or NoP trajectory.",
+              "response_type": "REVISE",
+              "target_claim_id": "DEF-004"
+            },
+            {
+              "evidence_ids": [
+                "E_02_669F59880AF52688",
+                "E_03_C54C5F099169E020",
+                "E_04_02D425B67E57F32D"
+              ],
+              "note": "The cited threat reports support the described observed brute-force, credential-guessing, SIM-swapping, and vulnerability-related context. These records are observed-threat context and do not establish an explicit temporal change in brute-force incident count or frequency for the threat NoI modality.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-005"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__brute_force__ids_ips",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_02_669F59880AF52688"
+              ],
+              "note": "The cited DBIR chunk explicitly reports 1,997 basic web application attack incidents and states that threat actors continue to brute force assets with default, simplistic, and easily guessable credentials. This supports the factual opponent claim as written, while remaining neutral observed-threat context rather than a direct temporal NoI change.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "note": "The cited Mandiant chunk explicitly states that Mandiant continues to observe password guessing attacks against cloud sign-in portals to identify accounts without MFA configured. This supports the opponent claim as written and remains operational interpretation rather than direct NoI trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_03_F2B2EBA86BEEFDC5"
+              ],
+              "note": "The cited Mandiant chunk reports that exploits were the most prevalent 2023 initial infection vector, that phishing declined from 22% in 2022 to 17% in 2023, and that brute force appears among the labeled initial infection vectors. This supports the opponent claim as written.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_04_02D425B67E57F32D"
+              ],
+              "note": "The cited X-Force chunk mentions vulnerabilities that make brute force attacks easier and widespread internal and external vulnerability scanning in OT-related industries. This supports the opponent claim as written, though it is contextual OT threat material rather than direct brute-force incident-count evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_23_312B9513BCEE9B9D",
+                "E_23_B21FAA9377991F05",
+                "E_23_EBCAB9508641E703",
+                "E_25_FE58E4FCF044EDE3"
+              ],
+              "note": "The cited CISA CPG and NIST SP 800-53 Rev.5 chunks describe MFA prioritization, unsuccessful-logon lockout or delay, and unique-credential provisioning, all connected to brute force TTPs. This supports the opponent claim as written and remains operational-control context, not direct PMT NoP or effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "note": "The cited Crossref cutoff-constrained PMT publication trend record explicitly gives 2021=44, 2022=43, 2023=52, 2024=58 and OLS_slope=5.1 works/year for IDS/IPS security research. This supports the opponent claim and is the directly directional PMT publication-activity evidence in the frozen pack.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_29_8E495DC2A98305B1",
+                "E_29_BAD6581A8E96027C",
+                "E_29_CA00E63DF08A6FC1"
+              ],
+              "note": "The cited Crossref metadata records identify an IDS/IPS DOS/DDOS efficiency-test article, a Suricata IDS/IPS computing-cluster article, and an IDS/IPS Telegram-notification article. Their source contract limits them to publication metadata and prohibits deployment-maturity or operational-effectiveness claims, so the opponent's framing is supported.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_12_D8076704AE363FE2"
+              ],
+              "note": "The cited MITRE ATT&CK record is M1029 Remote Data Storage and describes moving security logs and sensitive files to secure off-host locations, including IDS/IPS log-forwarding examples. This supports the opponent claim as written and remains contextual mitigation material.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            }
+          ],
+          "round_index": 1,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ-R1-001",
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "DEF-004"
+              ],
+              "evidence_ids": [
+                "E_23_B21FAA9377991F05",
+                "E_23_EBCAB9508641E703",
+                "E_25_FE58E4FCF044EDE3"
+              ],
+              "outcome": "REVISE_DEFENSE",
+              "rationale": "The Attack critic's REVISE of DEF-004 is well-founded. The three cited evidence records (E_23_B21FAA9377991F05, E_23_EBCAB9508641E703, E_25_FE58E4FCF044EDE3) are official control guidance with allowed_claim_types restricted to 'recommended_control,' 'organizational_applicability,' and 'prioritized_defensive_practice.' They describe recommended authentication-side measures (unsuccessful-logon lockout, unique credential provisioning, MFA prioritization) mapped to Brute Force T1110 variants. They do not contain measured deployment data, operational effectiveness metrics, or IDS/IPS-specific content. The factual core of DEF-004—that guidance recommends these controls—is accurate and supported. However, the forecast_relation 'CHALLENGES_FORECAST' overstates the evidentiary basis: the controls are recommended rather than observed in deployment, they target the authentication layer rather than the IDS/IPS PMT specifically, and the prohibited_claim_types on these records (exact_effectiveness, product_roi) underscore that no effectiveness claim is warranted. The Attack's own C5 correctly frames the same evidence as NEUTRAL_CONTEXT. The Defense should narrow DEF-004 to reflect that it provides context on complementary authentication-side controls rather than a direct challenge to the IDS/IPS forecast trajectory.",
+              "required_revision": "Reframe DEF-004's forecast_relation from CHALLENGES_FORECAST to NEUTRAL_CONTEXT. If the Defense wishes to retain a challenging interpretation, the claim statement must explicitly state: (1) the evidence consists of recommended (not deployed or measured) authentication-side controls; (2) these controls target the credential/authentication layer and are not IDS/IPS-specific; (3) the evidence does not establish measured mitigation effectiveness or deployment maturity; and (4) any challenge to the forecast is indirect and limited to the observation that defenders may have complementary controls outside the IDS/IPS PMT scope. Do not assert that the guidance demonstrates reduced brute-force effectiveness or a narrowing of the threat-minus-PMT gap."
+            },
+            {
+              "adjudication_id": "ADJ-R1-002",
+              "attack_claim_ids": [
+                "C1",
+                "C2",
+                "C3",
+                "C4",
+                "C6"
+              ],
+              "defense_claim_ids": [
+                "DEF-001",
+                "DEF-002",
+                "DEF-005"
+              ],
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2",
+                "E_02_669F59880AF52688",
+                "E_03_C54C5F099169E020",
+                "E_03_F2B2EBA86BEEFDC5",
+                "E_04_02D425B67E57F32D"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics are correct within their respective evidentiary scopes, and their positions are complementary rather than contradictory. The Attack critic (stance 0, NO_DIRECTIONAL_EVIDENCE) correctly identifies that no surfaced record reports a year-over-year change in brute-force incident count or frequency: E_02_669F59880AF52688 provides a single-year incident count (1,997), E_03_C54C5F099169E020 describes ongoing password-guessing observations, E_03_F2B2EBA86BEEFDC5 gives a 2023 vector distribution (brute force at 6%) without a comparable prior-year brute-force percentage, and E_04_02D425B67E57F32D contextualizes brute force in OT without a temporal trend. The Defense critic (stance 1, SUPPORT_DOMINATES) correctly identifies that E_33_A707006877BFD1C2 provides directly directional PMT NoP publication-activity evidence (annual counts 44/43/52/58, OLS slope 5.10 works/year). These observations address different forecast components: the Attack scope concerns threat NoI direction, the Defense scope concerns PMT NoP direction. The combined gap direction (threat_minus_pmt_increasing) therefore rests on directly evidenced PMT-side support plus model-derived threat-side direction, with a residual gap on the threat temporal trend that neither critic can close within the surfaced evidence boundary. Neither stance is invalidated by the other; both accurately describe their component of the evidence.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R1-003",
+              "attack_claim_ids": [
+                "C1",
+                "C2",
+                "C3",
+                "C4"
+              ],
+              "defense_claim_ids": [
+                "DEF-005"
+              ],
+              "evidence_ids": [
+                "E_02_669F59880AF52688",
+                "E_03_C54C5F099169E020",
+                "E_03_F2B2EBA86BEEFDC5",
+                "E_04_02D425B67E57F32D"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree on the factual content and evidentiary classification of the threat reports. E_02_669F59880AF52688 (DBIR 2024) reports 1,997 basic web application attack incidents and ongoing brute-forcing with default/simplistic/guessable credentials. E_03_C54C5F099169E020 (Mandiant M-Trends 2024) documents continuing password-guessing attacks against cloud sign-in portals to identify accounts without MFA. E_03_F2B2EBA86BEEFDC5 (Mandiant M-Trends 2024) reports exploit as the most prevalent 2023 initial infection vector (38%), phishing decline from 22% to 17%, and brute force listed among observed vectors at 6%. E_04_02D425B67E57F32D (X-Force 2023) describes vulnerabilities making brute force easier and widespread scanning in OT industries. All records are observed-threat context; neither critic disputes the factual content, and both correctly note the absence of a direct temporal NoI trend in these records.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R1-004",
+              "attack_claim_ids": [
+                "C6"
+              ],
+              "defense_claim_ids": [
+                "DEF-001",
+                "DEF-002"
+              ],
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree on the PMT NoP publication trend evidence and its limitations. E_33_A707006877BFD1C2 provides the directly directional evidence: annual IDS/IPS publication counts of 44 (2021), 43 (2022), 52 (2023), 58 (2024), OLS slope 5.10 works/year, with explicit cutoff constraint (records deposited on or before 2024-12-31). Both critics also concur on the limitation: the record explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness, and its prohibited_claim_types exclude deployment_maturity, operational_effectiveness, and causal_effectiveness. C6 and DEF-001 are substantively aligned; DEF-002 correctly restates the limitation as a separate operational-interpretation claim.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R1-005",
+              "attack_claim_ids": [
+                "C7"
+              ],
+              "defense_claim_ids": [
+                "DEF-003"
+              ],
+              "evidence_ids": [
+                "E_29_8E495DC2A98305B1",
+                "E_29_BAD6581A8E96027C",
+                "E_29_CA00E63DF08A6FC1"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree that the three Crossref metadata records are publication-metadata evidence only. E_29_8E495DC2A98305B1 (2016, IDS/IPS DOS/DDOS efficiency test), E_29_BAD6581A8E96027C (2017, Suricata IDS/IPS cluster modes), and E_29_CA00E63DF08A6FC1 (2024, IDS/IPS with Telegram notification) all carry prohibited_claim_types excluding deployment_maturity and operational_effectiveness, and allowed_claim_types limited to doi_verification, publisher_metadata, and publication_metadata. Neither critic disputes the factual identification of these records or their evidentiary limitations.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R1-006",
+              "attack_claim_ids": [
+                "C8"
+              ],
+              "defense_claim_ids": [],
+              "evidence_ids": [
+                "E_12_D8076704AE363FE2"
+              ],
+              "outcome": "ACCEPT_ATTACK",
+              "rationale": "C8 correctly identifies E_12_D8076704AE363FE2 as MITRE ATT&CK M1029 Remote Data Storage, a mitigation record focused on moving security logs and sensitive files to off-host locations, including IDS/IPS log-forwarding examples (e.g., Suricata syslog forwarding). The Defense AGREEs with C8. No dispute exists. The record's prohibited_claim_types (prevalence_magnitude, causal_effectiveness) further confirm it is contextual mitigation material, not effectiveness evidence.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "main__brute_force__ids_ips",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [
+            {
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "DEF-004"
+              ],
+              "focus_id": "FR-001",
+              "instruction": "Defense (defense_robustness) must re-examine DEF-004 in light of ADJ-R1-001. Specifically: (1) assess whether the three cited control-guidance records (E_23_B21FAA9377991F05, E_23_EBCAB9508641E703, E_25_FE58E4FCF044EDE3) support a CHALLENGES_FORECAST relation or only NEUTRAL_CONTEXT, given their allowed_claim_types are limited to recommended_control/organizational_applicability/prioritized_defensive_practice and their prohibited_claim_types exclude exact_effectiveness; (2) if retaining any challenging interpretation, explicitly narrow the claim to state the controls are recommended (not deployed or measured), are authentication-layer (not IDS/IPS-specific), and do not establish measured mitigation effectiveness; (3) address whether the relationship between authentication-side controls and the IDS/IPS PMT modality justifies any forecast-relevant inference, or whether the evidence is strictly contextual."
+            }
+          ],
+          "overall_rationale": "The surfaced evidence supports a clear split: the PMT NoP publication-activity direction is directly evidenced (E_33), while the threat NoI temporal direction is not directly evidenced by any surfaced record (only presence and ongoing activity are documented). Both critics correctly identify these facts within their respective scopes. The only substantive dispute requiring revision is DEF-004's forecast_relation, which the Attack critic validly challenges as overstated given that the underlying evidence is recommended control guidance rather than measured deployment or effectiveness data. A focused Round 2 on this single revision is warranted.",
+          "round_action": "CONTINUE",
+          "round_index": 1
+        },
+        "round_index": 1
+      },
+      {
+        "attack_turn": {
+          "case_id": "main__brute_force__ids_ips",
+          "responder_critic": "attack_feasibility",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "note": "E_33_A707006877BFD1C2 explicitly reports the cited annual IDS/IPS publication counts and positive OLS slope. This supports the PMT NoP publication-activity direction as written, but it remains publication-trend evidence and does not supply direct temporal evidence for threat NoI or the threat-minus-PMT gap direction.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-001"
+            },
+            {
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "note": "E_33_A707006877BFD1C2 explicitly states that the cutoff-constrained publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness. This correctly limits the PMT-side publication evidence and prevents it from being treated as decisive operational or gap-direction evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-002"
+            },
+            {
+              "evidence_ids": [
+                "E_29_8E495DC2A98305B1",
+                "E_29_BAD6581A8E96027C",
+                "E_29_CA00E63DF08A6FC1"
+              ],
+              "note": "The cited Crossref metadata records identify IDS/IPS-related publications, including a 2016 efficiency study, a 2017 Suricata IDS/IPS cluster study, and a 2024 IDS/IPS notification study. These records support the opponent's factual identification of IDS/IPS as a research topic, while their source contracts limit them to publication metadata rather than deployment maturity or operational effectiveness.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-003"
+            },
+            {
+              "evidence_ids": [
+                "E_23_B21FAA9377991F05",
+                "E_23_EBCAB9508641E703",
+                "E_25_FE58E4FCF044EDE3"
+              ],
+              "note": "The factual core is supported: E_23_B21FAA9377991F05 describes unsuccessful-logon alerting, lockout, or delay mapped to Brute Force T1110 variants; E_23_EBCAB9508641E703 describes unique credential provisioning; and E_25_FE58E4FCF044EDE3 describes unsuccessful-logon lockout or delay. Addressing FR-001: these records are recommended-control guidance, not measured deployment or operational-effectiveness evidence; their source contracts permit recommended control and organizational-applicability claims and prohibit exact-effectiveness claims. They target the authentication/credential layer rather than providing IDS/IPS-specific measured deployment or effectiveness evidence. Therefore the frozen CHALLENGES_FORECAST relation should be narrowed to NEUTRAL_CONTEXT, or, if a challenge is retained, it must be explicitly limited to the indirect observation that complementary authentication-side controls exist outside the IDS/IPS PMT modality and that no measured mitigation effect or gap narrowing is established.",
+              "response_type": "REVISE",
+              "target_claim_id": "DEF-004"
+            },
+            {
+              "evidence_ids": [
+                "E_02_669F59880AF52688",
+                "E_03_C54C5F099169E020",
+                "E_04_02D425B67E57F32D"
+              ],
+              "note": "The cited threat reports support the described observed-threat context: DBIR reports 1,997 basic web application attack incidents and continuing brute forcing of default, simplistic, or easily guessable credentials; Mandiant reports continuing password-guessing and SIM-swapping observations; and X-Force describes vulnerabilities that make brute-force attacks easier in OT-related contexts. These records remain observed-threat context and do not establish a direct temporal change in brute-force incident count or frequency for the threat NoI modality.",
+              "response_type": "AGREE",
+              "target_claim_id": "DEF-005"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "defense_robustness"
+        },
+        "defense_turn": {
+          "case_id": "main__brute_force__ids_ips",
+          "responder_critic": "defense_robustness",
+          "responses": [
+            {
+              "evidence_ids": [
+                "E_02_669F59880AF52688"
+              ],
+              "note": "E_02_669F59880AF52688 explicitly reports 1,997 basic web application attack incidents and states that threat actors continue to abuse default, simplistic, or easily guessable credentials via brute force. This supports the claim as written while remaining observed-threat context, not direct temporal NoI trend evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C1"
+            },
+            {
+              "evidence_ids": [
+                "E_03_C54C5F099169E020"
+              ],
+              "note": "E_03_C54C5F099169E020 states that Mandiant continues to observe password guessing attacks against cloud sign-in portals to identify accounts without MFA. This supports the claim as written and remains operational interpretation rather than direct NoI trajectory evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C2"
+            },
+            {
+              "evidence_ids": [
+                "E_03_F2B2EBA86BEEFDC5"
+              ],
+              "note": "E_03_F2B2EBA86BEEFDC5 reports that exploit was the most prevalent identified initial infection vector in 2023, that phishing declined from 22% in 2022 to 17% in 2023, and that brute force appears among the labeled initial infection vectors. This supports the claim as written.",
+              "response_type": "AGREE",
+              "target_claim_id": "C3"
+            },
+            {
+              "evidence_ids": [
+                "E_04_02D425B67E57F32D"
+              ],
+              "note": "E_04_02D425B67E57F32D describes vulnerabilities that make brute force attacks easier and widespread internal and external vulnerability scanning in OT-related industries. This supports the claim as contextual OT threat material rather than direct brute-force incident-count trend evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C4"
+            },
+            {
+              "evidence_ids": [
+                "E_23_312B9513BCEE9B9D",
+                "E_23_B21FAA9377991F05",
+                "E_23_EBCAB9508641E703",
+                "E_25_FE58E4FCF044EDE3"
+              ],
+              "note": "E_23_312B9513BCEE9B9D, E_23_B21FAA9377991F05, E_23_EBCAB9508641E703, and E_25_FE58E4FCF044EDE3 describe MFA prioritization, unsuccessful-logon lockout or delay, and unique-credential provisioning mapped to Brute Force T1110 variants. Addressing FR-001/ADJ-R1-001, I agree that C5's NEUTRAL_CONTEXT treatment is correct: these records are official recommended-control guidance, not measured deployment or effectiveness evidence, and their contracts exclude exact_effectiveness/product_roi. They are authentication-layer controls rather than IDS/IPS-specific NoP or effectiveness evidence, so they do not directly challenge the forecast trajectory. If used defensively, any challenge would be indirect and limited to the existence of complementary controls outside the IDS/IPS PMT scope, not a demonstration of reduced brute-force incident frequency, deployment maturity, operational adoption, or gap narrowing.",
+              "response_type": "AGREE",
+              "target_claim_id": "C5"
+            },
+            {
+              "evidence_ids": [
+                "E_33_A707006877BFD1C2"
+              ],
+              "note": "E_33_A707006877BFD1C2 explicitly reports annual IDS/IPS publication counts of 44, 43, 52, and 58 for 2021 through 2024 and an OLS slope of 5.10 works/year. This supports the claim and is directly directional PMT NoP publication-activity evidence within its cutoff constraint, not deployment maturity or operational-effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C6"
+            },
+            {
+              "evidence_ids": [
+                "E_29_8E495DC2A98305B1",
+                "E_29_BAD6581A8E96027C",
+                "E_29_CA00E63DF08A6FC1"
+              ],
+              "note": "E_29_8E495DC2A98305B1, E_29_BAD6581A8E96027C, and E_29_CA00E63DF08A6FC1 are static Crossref publication-metadata records for IDS/IPS research. They support the claim that these records document academic publications and their contracts prohibit deployment-maturity or operational-effectiveness interpretations.",
+              "response_type": "AGREE",
+              "target_claim_id": "C7"
+            },
+            {
+              "evidence_ids": [
+                "E_12_D8076704AE363FE2"
+              ],
+              "note": "E_12_D8076704AE363FE2 identifies M1029 Remote Data Storage and describes moving security logs and sensitive files to remote or off-host locations, including IDS/IPS log-forwarding examples. This supports the claim as contextual mitigation material rather than effectiveness evidence.",
+              "response_type": "AGREE",
+              "target_claim_id": "C8"
+            }
+          ],
+          "round_index": 2,
+          "target_critic": "attack_feasibility"
+        },
+        "mediator_summary": {
+          "adjudications": [
+            {
+              "adjudication_id": "ADJ-R2-001",
+              "attack_claim_ids": [
+                "C5"
+              ],
+              "defense_claim_ids": [
+                "DEF-004"
+              ],
+              "evidence_ids": [
+                "E_23_B21FAA9377991F05",
+                "E_23_EBCAB9508641E703",
+                "E_25_FE58E4FCF044EDE3",
+                "E_23_312B9513BCEE9B9D"
+              ],
+              "outcome": "ACCEPT_ATTACK",
+              "rationale": "The Round 1 dispute (FR-001 / ADJ-R1-001) is resolved by the Defense's explicit concession in Round 2. The Defense's response to C5 states: 'I agree that C5's NEUTRAL_CONTEXT treatment is correct: these records are official recommended-control guidance, not measured deployment or effectiveness evidence, and their contracts exclude exact_effectiveness/product_roi. They are authentication-layer controls rather than IDS/IPS-specific NoP or effectiveness evidence, so they do not directly challenge the forecast trajectory.' The cited evidence records (E_23_B21FAA9377991F05, E_23_EBCAB9508641E703, E_25_FE58E4FCF044EDE3) carry allowed_claim_types limited to recommended_control/organizational_applicability/prioritized_defensive_practice and prohibited_claim_types excluding exact_effectiveness/product_roi. E_23_312B9513BCEE9B9D similarly restricts claims to recommended MFA prioritization. The factual core of DEF-004 (guidance recommends authentication-side controls mapped to T1110 variants) is accurate, but the original CHALLENGES_FORECAST relation overstates the evidentiary basis: the controls are recommended rather than deployed or measured, target the authentication/credential layer rather than the IDS/IPS PMT specifically, and the source contracts prohibit effectiveness claims. The Attack's NEUTRAL_CONTEXT interpretation is the better-grounded reading within the surfaced evidence boundary. The Defense has aligned with this interpretation, and no residual dispute remains on this unit.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R2-002",
+              "attack_claim_ids": [
+                "C1",
+                "C2",
+                "C3",
+                "C4",
+                "C6"
+              ],
+              "defense_claim_ids": [
+                "DEF-001",
+                "DEF-002",
+                "DEF-005"
+              ],
+              "evidence_ids": [
+                "E_02_669F59880AF52688",
+                "E_03_C54C5F099169E020",
+                "E_03_F2B2EBA86BEEFDC5",
+                "E_04_02D425B67E57F32D",
+                "E_33_A707006877BFD1C2"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree on all factual content and evidentiary classification for these claims. E_33_A707006877BFD1C2 provides the sole directly directional PMT NoP publication-activity evidence in the surfaced pack (annual counts 44/43/52/58 for 2021-2024, OLS slope 5.10 works/year, cutoff constrained to records deposited on or before 2024-12-31), with explicit prohibitions on deployment_maturity, operational_effectiveness, and causal_effectiveness claims. C6 and DEF-001 are substantively aligned on this record; DEF-002 correctly restates its limitation as a separate operational-interpretation claim, and the Attack AGREEs with both. For the threat-side context, E_02_669F59880AF52688 reports a single-year count of 1,997 basic web application attack incidents with continuing brute-force credential abuse; E_03_C54C5F099169E020 documents continuing password-guessing against cloud sign-in portals to identify non-MFA accounts; E_03_F2B2EBA86BEEFDC5 reports 2023 initial infection vector distribution (exploit 38%, phishing declined from 22% to 17%, brute force 6%) without a comparable prior-year brute-force percentage; E_04_02D425B67E57F32D contextualizes brute-force vulnerability in OT-related industries. Both critics correctly identify that these records constitute observed-threat context without a direct year-over-year temporal NoI trend. C1-C4 and DEF-005 are complementary rather than contradictory: the Attack scope concerns threat NoI direction, the Defense scope concerns the PMT NoP direction and the explicit limitations of the publication-trend evidence. No substantive disagreement remains.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R2-003",
+              "attack_claim_ids": [
+                "C7"
+              ],
+              "defense_claim_ids": [
+                "DEF-003"
+              ],
+              "evidence_ids": [
+                "E_29_8E495DC2A98305B1",
+                "E_29_BAD6581A8E96027C",
+                "E_29_CA00E63DF08A6FC1"
+              ],
+              "outcome": "ACCEPT_BOTH",
+              "rationale": "Both critics agree that the three Crossref metadata records (E_29_8E495DC2A98305B1: 2016 IDS/IPS DOS/DDOS efficiency test; E_29_BAD6581A8E96027C: 2017 Suricata IDS/IPS computing cluster; E_29_CA00E63DF08A6FC1: 2024 IDS/IPS Telegram notification) are publication-metadata evidence only. Their allowed_claim_types are restricted to doi_verification, publisher_metadata, and publication_metadata, and their prohibited_claim_types exclude deployment_maturity and operational_effectiveness. Neither critic disputes the factual identification of these records or their evidentiary limitations. C7 and DEF-003 are substantively aligned.",
+              "required_revision": null
+            },
+            {
+              "adjudication_id": "ADJ-R2-004",
+              "attack_claim_ids": [
+                "C8"
+              ],
+              "defense_claim_ids": [],
+              "evidence_ids": [
+                "E_12_D8076704AE363FE2"
+              ],
+              "outcome": "ACCEPT_ATTACK",
+              "rationale": "C8 correctly identifies E_12_D8076704AE363FE2 as MITRE ATT&CK M1029 Remote Data Storage, a mitigation record focused on moving security logs and sensitive files to secure off-host locations, including IDS/IPS log-forwarding examples (e.g., Suricata syslog forwarding). The Defense AGREEs with C8 in Round 2. The record's allowed_claim_types are adversary_tactic/adversary_technique/adversary_procedure, and its prohibited_claim_types exclude prevalence_magnitude and causal_effectiveness, confirming it is contextual mitigation material rather than effectiveness or deployment evidence. No dispute exists.",
+              "required_revision": null
+            }
+          ],
+          "case_id": "main__brute_force__ids_ips",
+          "claim_matches": [],
+          "evidence_conflicts": [],
+          "evidence_gaps": [],
+          "next_round_focus": [],
+          "overall_rationale": "The sole substantive dispute carried into Round 2—FR-001 concerning DEF-004's CHALLENGES_FORECAST relation for the CISA CPG / NIST SP 800-53 control-guidance evidence—has been fully resolved. The Defense's Round 2 response explicitly concedes the Attack's NEUTRAL_CONTEXT interpretation, acknowledging that the cited records are recommended (not deployed or measured) authentication-layer controls, that they are not IDS/IPS-specific, and that they do not directly challenge the forecast trajectory. All remaining claims (C1-C4, C6-C8, DEF-001, DEF-002, DEF-003, DEF-005) are in full agreement between both critics, with consistent factual content and evidentiary classification. The surfaced evidence supports a clear structural split: the PMT NoP publication-activity direction is directly evidenced (E_33), while the threat NoI temporal direction is not directly evidenced by any surfaced record (only presence and ongoing activity are documented). No remaining dispute can be materially clarified by a further round over the same frozen evidence.",
+          "round_action": "STOP",
+          "round_index": 2
+        },
+        "round_index": 2
+      }
+    ],
+    "stance_changes": {
+      "attack_feasibility": 0,
+      "defense_robustness": 0
+    },
+    "unresolved_claims": []
+  },
+  "execution_order_version": "parallel-attack-defense-mediator-parallel-post-v2",
+  "followup_rule_version": "mediator-adjudication-routes-round2-v1",
+  "forecast_data_sha256": "2f7021606f9c5aaa66397cae00ac1da3fd88691eb9b40208b31cc8e7660522d6",
+  "input_fingerprint": "4e6a7ca8e7d482c3d81cfc959f47388f645d7995bf92dd57166a2f81cf8fd795",
+  "max_rounds": 2,
+  "output_schema_hashes": {
+    "critic_debate_turn_sha256": "cfeff667e1e2404b1a65de1d5b854c2436a3ae52f6f67010474638a813f12760",
+    "mediator_summary_sha256": "ccc54c2be82dfc86a61d35c60a4fed7acc93854fa8339520828a291e07b4d550",
+    "stage2_result_sha256": "67173d52fa6bde8dd367e131809d34a218d209e2e778771ec0c05981260b9a80"
+  },
+  "prompt_hashes": {
+    "debate_appendix_sha256": "bed650d112e9246cb612f05735d8f1bcd3b1e0cac81452dfefaa18841063347f",
+    "debate_user_prompt_sha256": "0f71384c4d2663f44231aac78961d15ec66aee761fa0f15f6bba7e49a05aa168",
+    "mediator_system_prompt_sha256": "9a8540efcc67868e45e2288c8293853f4714c47fcc2e9da729f21366b2c4f7b2",
+    "mediator_user_prompt_sha256": "a79719c372de805daa710f4be29681f4115cf4e9edf4bf927f2ee4d7b4ec91cd",
+    "post_appendix_sha256": "dbafcf3212623902892def956e19af67053f33fd2f258bcb348d91df777a0a7b",
+    "post_user_prompt_sha256": "64b2a02b322884c7dd8700bfa6aa5d5725f9ae06459207eb221d9dcc757d7673",
+    "stage2_attack_role_context_sha256": "728c94692c122e34eba32fad0dfa9f8a63a52c667d412b3ce44d05542f8c94e1",
+    "stage2_defense_role_context_sha256": "7a4501539002af93df15a454fbba90082cc0e234febf3306db4dde8c464b4a3b"
+  },
+  "prompt_visibility_rule_version": "mediator-round2-post-surfaced-evidence-view-v2",
+  "round2_evidence_rule_version": "round2-surfaced-evidence-only-v1",
+  "runtime": {
+    "batch_size": 2048,
+    "draft_kv_type": "q8_0",
+    "draft_v_type": "q8_0",
+    "expected_context_size": 131072,
+    "expected_gpu_layers": "all",
+    "expected_llama_build": "b10919",
+    "expected_llama_commit": "d3146f2b5",
+    "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+    "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+    "expected_model_size_bytes": 24958908128,
+    "expected_parallel_slots": 1,
+    "flash_attention": true,
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "model": "Qwen3.8-27B-Q6_K_L",
+    "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+    "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+    "mtp_draft_n_max": 4,
+    "mtp_draft_p_min": 0.05,
+    "mtp_enabled": true,
+    "presence_penalty": 0.0,
+    "quantization": "Q6_K_L",
+    "reasoning_budget": -1,
+    "reasoning_effort": "xhigh",
+    "repeat_penalty": 1.0,
+    "seed": 44,
+    "structured_repair_prompt_sha256": "ec2dc0427fe3e3298ae7224043e388ae51b3607c0009f9b0bfbc10dff4ddc065",
+    "structured_validation_retries": 1,
+    "target_kv_type": "q8_0",
+    "target_v_type": "q8_0",
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "ubatch_size": 512
+  },
+  "schema_version": "stage2-artifact-v9",
+  "semantic_validation_version": "stage2-semantic-validation-v9",
+  "source_snapshot_id": "stage0-2026-09-13-v4",
+  "stage0_evidence_pack_sha256": "6058219ac145f10e6a0a2cc48eb12c0a6bfed8f0e9e82ee3bf0f427a64e738b0",
+  "stage1_artifact_sha256": "5938ce198dfb4e6a7b10f5da59f8aea53fc7e687be1c0247aaabaa6e8c06ae56",
+  "stage1_input_fingerprint": "cdb05f7be95cf98ad520f0a80f55f74a87c502ff07ec154c636c35e27e35b604",
+  "stage2_output_sha256": "951d239413848fe67223d99408484ff27ac81e94008c854db9a7d7add9323b84"
+}

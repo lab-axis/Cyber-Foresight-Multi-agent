@@ -1,0 +1,152 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "FA-1",
+        "evidence_ids": [
+          "DE_DE10_A086B3193CD6440B"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST TLS guidance describes the Raw Public Keys extension as reducing the size of the public key structure and simplifying processing, while also removing assurances that a public key belongs to a particular entity; this is a technical implementation enabler for TLS/HTTPS deployment but does not establish exact financial benefit.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA-2",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "DHS control-systems encryption guidance compares IPsec transport and tunnel modes and states that transport mode has less overhead because it does not add an additional per-packet header; this documents a lower-overhead encrypted-communications deployment option without establishing exact HTTPS cost savings.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA-3",
+        "evidence_ids": [
+          "DE_DE14_EDCA207577B4607A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SSL VPN guidance states that SSL session establishment can be affected by back-end authentication demands and certificate key size, that SSL-encapsulated traffic may cause intermediate network devices to fragment packets and possibly slow network activity, and that addressing performance problems generally involves upgrading or replacing hardware, using an SSL accelerator, or reducing processing demands such as simultaneous users or encrypted traffic.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA-4",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen context record describes CIS IG2 as an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, and states that IG2 safeguards address increased operational complexity, with some depending on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "FA-5",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SSL VPN case-study material states that an organization's existing IPsec remote-access solution works successfully but has required significant IT labor resources to install and support client software; this is deployment-maturity context for SSL-related remote access and does not by itself establish feasibility direction.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific financial/adoption feasibility conclusion requires evidence of actual budget, staffing, infrastructure capacity, procurement constraints, or measured HTTPS deployment cost in the frozen scenario.",
+      "A positive feasibility direction would require adoption-benefit evidence that directly addresses affordability, resource savings, or implementation-cost offsets for HTTPS.",
+      "A stronger deployment-specific challenge direction would require quantified SSL/TLS remediation costs, staffing effort, or infrastructure upgrade burden, although exact quantification is not required for the current GENERAL challenge."
+    ],
+    "constraints": [
+      "No exact budget, price, ROI, TCO, staffing count, or procurement ceiling may be inferred because the frozen scenario expressly leaves those quantities unknown and the supplied evidence does not provide them.",
+      "The adoption-burden record is scoped to SSL VPN performance and remediation; it does not quantify exact HTTPS implementation cost, payback period, or staffing hours.",
+      "The adoption-benefit records document limited technical or overhead-related options but do not establish exact affordability, budget fit, or financial return for HTTPS.",
+      "Jurisdiction is masked in this equivalence class, so no region-specific financial, procurement, or regulatory-cost conclusion may be drawn."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__kr__cis_ig2__489096e82ca870e4",
+    "evidence_gaps": [
+      "Missing exact deployment budget, staffing capacity, infrastructure capacity, procurement lead time, and HTTPS-specific cost or payback information for the frozen CIS IG2 reference enterprise.",
+      "Missing a quantitative comparison between the documented SSL performance/resource burden and the documented lower-overhead or simplification benefits, so exact net financial feasibility cannot be established.",
+      "No jurisdiction-specific financial or procurement cost evidence is supplied in the masked jurisdiction equivalence class."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "financial_adoption",
+    "rationale": "The eligible directional evidence under the financial/adoption grounding contract is mixed but asymmetric. The adoption-benefit records provide limited technical or operational efficiency context: one describes a TLS protocol option that can simplify processing while removing entity-ownership assurance, and another describes a lower-overhead transport-mode encrypted-communications option. The adoption-burden record directly documents SSL VPN performance and resource-management burdens, including possible hardware upgrade, acceleration, or reduction in simultaneous users or encrypted traffic. The SSL VPN performance/resource burden is more direct to financial and adoption feasibility than the limited efficiency mentions. The frozen scenario supplies no exact budget, price, ROI, TCO, staffing count, or procurement value, so deployment-specific affordability cannot be established. On balance, the supplied records materially challenge GENERAL financial/adoption feasibility, while leaving deployment-specific feasibility conditional.",
+    "stance": -1
+  },
+  "assessment_sha256": "3bb5ec35d63b81d4cf075e94cb154253892063ae413214a662c86abad4c9eb41",
+  "checkpoint_sha256": "d00df3b8d40ae8787ba9c52ae010e2674efaeb36ee3a83054aecc402a49a05b1",
+  "created_at": "2026-12-24T19:21:10.735019+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_A086B3193CD6440B",
+        "DE_DE14_5FC183B8D7DD961A",
+        "DE_DE14_EDCA207577B4607A",
+        "DE_DE18_CDC975345637E009"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "c0e4f1863b9c5953d88c4ab04c16bd59e7597821928342a2241c6f5c0af6180c",
+    "lens_type": "financial_adoption",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__kr__cis_ig2__489096e82ca870e4",
+      "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__eu__cis_ig2__002b35d0f797c150",
+      "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__us__cis_ig2__03c121291ac8c556"
+    ],
+    "payload_sha256": "8ca0cacd0ad02bb671e98009d893c77390dd8d1c9c0191ce5f00eb247ebd7470",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "2618e590808a840442fe5d6c51381aaead321ba6dea071cb660a05230ab7e2ef",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "cbaf9e21792f4e2e6e1bff33d89a10a8f4ca66b0cfd1b0fcccdc884cffd390de",
+    "system_prompt_sha256": "f5ba9ad8c08248569237e79cb28a0aec0e7c1b9321fa56a266f27f6957f4f9db",
+    "user_prompt_sha256": "221859b9d8f44ae621cdb67debef4cbd760f796e6bc5c8332ef7120bd7f65047",
+    "variant_id": "CORRECTED_TREND"
+  }
+}

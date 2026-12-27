@@ -1,0 +1,114 @@
+{
+  "assessment": {
+    "case_id": "main__session_hijacking__https",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "A Crossref cutoff-constrained trend for PMT_HTTPS reports annual HTTPS title-term security publication counts of 4 in 2021, 3 in 2022, 1 in 2023, and 10 in 2024, with total_results 18 and OLS_slope 1.600000 works/year for records first deposited on or before 2024-12-31."
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "The Crossref HTTPS trend record explicitly states that the publication-activity trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_25_99857C4681E8FEE5"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53 Rev.5 defines a communications-session authenticity control that addresses session hijacking and includes an enhancement to invalidate session identifiers upon logout or other session termination."
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_10_AC5A58AF5E015229"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA ICS advisory ICSA-22-286-15 states that a cross-site scripting vulnerability in Siemens SCALANCE switches could result in session-cookie stealing and session hijacking, and it recommends updating affected products, protecting network access to devices, and using VPNs when remote access is required."
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_04_B9A3190D9CA152A3"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force 2024 reports that security misconfigurations were the most observed OWASP web application security risk, accounting for 30% of total penetration-testing findings, and that allowing concurrent user sessions was a top offense within that category at 15%, which could weaken MFA through session hijacking."
+      }
+    ],
+    "critic_type": "defense_robustness",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 1,
+    "stance_basis": {
+      "challenging_claim_ids": [],
+      "decision": "SUPPORT_DOMINATES",
+      "rationale": "The most direct ex-ante evidence for the forecasted PMT_HTTPS NoP direction is a cutoff-constrained HTTPS publication trend with a positive reported slope and a marked 2024 increase. This supports the forecast direction for the PMT NoP modality. The same evidence limits deployment-maturity and effectiveness interpretation, but no stronger contradictory PMT_TRAJECTORY or GAP_DIRECTION evidence is supplied.",
+      "supporting_claim_ids": [
+        "C1"
+      ]
+    },
+    "unresolved_questions": [
+      "Is there direct evidence in the supplied payload that HTTPS or session-authenticity controls were deployed, expanded, or assessed during the 2025-2027 forecast horizon?",
+      "What is the relationship between the Crossref HTTPS title-term publication trend and actual deployment maturity or operational mitigation of session hijacking?",
+      "Is there evidence directly comparing the forecast NoP trajectories of THREAT_SESSION_HIJACKING and PMT_HTTPS to independently validate the threat-minus-PMT gap direction?",
+      "Are there exploitation signals for session hijacking that would directly bear on the PMT forecast but are absent from the supplied payload?"
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__session_hijacking__https",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "publication_trend_correction",
+  "finished_at": "2026-12-24T04:06:37+00:00",
+  "forecast_data_sha256": "607da1fac51da284b105de930ba6f22541129933f1f2b0e2c10d53bee31d1bb4",
+  "pmt": "HTTPS",
+  "seconds_last_attempt": 137.9,
+  "seed": 43,
+  "sha256": "c390fbbe4d0825426155094b574b70dea400b31030fc118fed919032b62518d1",
+  "trend_record": {
+    "allowed_claim_types": [
+      "directional_publication_trend"
+    ],
+    "available_at": "2024-12-31",
+    "content": "Crossref cutoff-constrained PMT publication trend. PMT=HTTPS; query.title='HTTPS'; query.bibliographic='security'; only works whose title contains the term 'HTTPS' outside a web address are counted; annual publication counts: 2021=4, 2022=3, 2023=1, 2024=10; OLS_slope=1.600000 works/year; first_to_last_delta=6; total_results=18. The query is restricted to Crossref records first deposited on or before 2024-12-31, so post-cutoff deposits of older publications are excluded. This is an external publication-activity validation axis independent of the Scopus-derived NoP model input. It does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+    "content_hash": "72e874215bf974de989c47124bbcae758c84592eb7fe9c2aa784eb047fac677c",
+    "evidence_chain_id": "crossref-publication-trend:PMT_HTTPS",
+    "evidence_date": "2024-12-31",
+    "evidence_id": "E_33_72E874215BF974DE",
+    "evidence_type": "academic_publication_trend",
+    "pmt_ids": [
+      "PMT_HTTPS"
+    ],
+    "prohibited_claim_types": [
+      "deployment_maturity",
+      "operational_effectiveness",
+      "causal_effectiveness"
+    ],
+    "publication_date": "2024-12-31",
+    "retrieval_role": "neutral_candidate",
+    "source": "Crossref Cutoff-Constrained PMT Publication Trend",
+    "source_document_id": "crossref-pmt-publication-trends",
+    "source_family": "H",
+    "source_locator": "Crossref:publication-trend:PMT_HTTPS:2021-2024:created<=2024-12-31:title-term",
+    "source_registry_id": "33",
+    "source_snapshot_id": "round2-corrected-pmt-trends-v1",
+    "threat_ids": []
+  },
+  "version": "CORRECTED"
+}

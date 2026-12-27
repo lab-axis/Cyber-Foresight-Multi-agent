@@ -1,0 +1,133 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-SUPPORT-1",
+        "evidence_ids": [
+          "AE07S_C1EF15B9628497F0"
+        ],
+        "scope": "GENERAL",
+        "statement": "HTTPS/TLS has direct technical enablement for session-hijacking mitigation as an encrypted transport-layer control against interception-oriented hijacking, but the record frames it as part of a broader session-protection strategy rather than a standalone complete solution.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CHALLENGE-1",
+        "evidence_ids": [
+          "AE07C_9CBF5980D3BA474A"
+        ],
+        "scope": "GENERAL",
+        "statement": "HTTPS/TLS does not eliminate all technical paths for session hijacking: session tokens can still be stolen through XSS or malicious browser extensions after a secure transport channel exists, and some existing session protections are ineffective against user-level malware, so HTTPS alone cannot cover all session-hijacking paths.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-NEUTRAL-1",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "An SSL-VPN implementation case study illustrates that HTTPS/SSL-based remote-access solutions can be planned, designed, prototyped, and migrated in an enterprise context, but it does not establish compatibility with the frozen organization’s exact architecture or current deployment state.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility conclusion would require an inventory of where sessions are created, transmitted, stored, and terminated, together with the TLS and session-token protections already present.",
+      "For HTTPS to have adequate threat-mitigation fit for session hijacking, it should be evaluated as one control within a broader session-protection strategy rather than as a standalone countermeasure.",
+      "If exact local architecture, product/version, vendor, or client-environment details remain unavailable, the assessment must remain GENERAL and should not infer deployment-specific compatibility."
+    ],
+    "constraints": [
+      "The technical feasibility of HTTPS/TLS for session hijacking is conditional: it is feasible as a transport-layer control, but its threat-mitigation value is bounded by the need for complementary session-level and client-side protections (TF-SUPPORT-1, TF-CHALLENGE-1).",
+      "Deployment-specific feasibility cannot be concluded from the supplied records because exact web architecture, TLS coverage, certificate management, session-management controls, and endpoint/browser controls are not reported.",
+      "The SSL-VPN case study is supplementary deployment-maturity context only; it does not establish that the frozen reference enterprise can deploy HTTPS/TLS in its specific environment without further integration evidence."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__c62873ed0ed2579f__kr__cis_ig2__27603653499631ee",
+    "evidence_gaps": [
+      "Missing exact current architecture for the frozen reference enterprise, including web applications, remote-access paths, gateways/load balancers, TLS termination points, and session-management components.",
+      "Missing current TLS/HTTPS deployment state, including TLS version coverage, certificate lifecycle, fallback behavior, and whether sessions are protected by secure transport across all relevant paths.",
+      "Missing current session-token and client-side control details that would determine whether HTTPS complements or is undermined by XSS, browser extensions, user-level malware, token storage, session timeout, and session invalidation controls.",
+      "Missing operational implementation evidence for the frozen organization, such as integration constraints, testing results, performance considerations, and existing remote-access or session infrastructure."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific Stage-4 records provide both direct technical enablement and direct technical limitation for HTTPS/TLS as a mitigation for session hijacking. AE07S_C1EF15B9628497F0 supports the action by identifying HTTPS/TLS as an important transport-layer control against interception-oriented session hijacking, positioned within a broader session-protection strategy. AE07C_9CBF5980D3BA474A challenges the action as a standalone complete technical mitigation because secure transport does not eliminate all session-hijacking paths, including session-token theft via XSS, malicious browser extensions, or user-level malware. These two grounded directions are materially different and should not be collapsed into a single default stance: the action is generally feasible as a technical control, but its threat-mitigation fit is bounded by client-side and session-level paths that HTTPS alone does not cover. DE_DE14_5FC183B8D7DD961A provides supplementary deployment-maturity context about SSL-VPN planning and implementation in an enterprise setting, but it cannot by itself establish deployment-specific compatibility with the frozen organization’s exact architecture. No jurisdiction-specific evidence is supplied, and the region is masked, so no region-driven feasibility direction is inferred. Because exact local architecture, current TLS coverage, session-management controls, and client-side protections are missing, the assessment remains GENERAL with PARTIAL sufficiency rather than a deployment-specific conclusion.",
+    "stance": 0
+  },
+  "assessment_sha256": "0ce760269a49395eafbef86377c39786094c0e18b4557d925d6ec374390328d6",
+  "checkpoint_sha256": "97defbf74ffacbb7b035810c7cc328dfe69852ca70ce636346f6d9afbbc7b6fb",
+  "created_at": "2026-12-24T20:50:24.302935+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE07C_9CBF5980D3BA474A",
+        "AE07S_C1EF15B9628497F0",
+        "DE_DE14_5FC183B8D7DD961A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "05741ee8497216e6eee984b68e87cac29fd99ddcc5dddc9bbb49cb250b293d2f",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__c62873ed0ed2579f__kr__cis_ig2__27603653499631ee",
+      "contextual__decision__main__session_hijacking__https__pmt_https__c62873ed0ed2579f__eu__cis_ig2__09b817e1b2c7d0c6",
+      "contextual__decision__main__session_hijacking__https__pmt_https__c62873ed0ed2579f__us__cis_ig2__18f08c8d83fc900a"
+    ],
+    "payload_sha256": "ef33967966d2da08e1590ae9ea7886ea81b26850bce50eccc8bf8dfe1cfcd2a9",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "2d7a43b27c98578562931a9826945fd86bebd1d619da97e51472b2fa5dca819c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "1c271494cd73a131ecd197226c39511e7f8487de956eea4bfc22b8301673fe6b",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "16a402563510e964e54345a5124e8aa1e6a209c608e9a05af9ea89da56942fd4",
+    "variant_id": "CORRECTED_TREND"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLAIM_001",
+        "evidence_ids": [
+          "DE_DE04_0B77B88875745973",
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_14CCCEB6F82351D5",
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied governance-enablement records provide institutional pathways for anomaly detection by describing layered IDPS deployment, secure administration, configuration backup, oversight, incident-response support, audit logging, monitoring, and anomaly-based detection as a recognized method for unknown threats.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_002",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen scenario uses a CIS IG2 reference enterprise profile; the supplied profile record states that such enterprises have personnel responsible for managing and protecting multi-department IT infrastructure, may process sensitive client or enterprise information, may face regulatory burdens, and can require safeguards that depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR_CLAIM_003",
+        "evidence_ids": [
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "Anomaly-based detection is characterized in the supplied ICS guidance as watching for changes in trends and dealing with unknown threats, but also as sensitive to changes in network devices, subjective, prone to misinterpretation, unpredictable, subject to false negatives, and requiring complete trust in the system.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR_CLAIM_004",
+        "evidence_ids": [
+          "DE_DE04_C6F46FCDE66BFAC7"
+        ],
+        "scope": "GENERAL",
+        "statement": "IDPS implementation, operation, and maintenance require skills in system administration, network administration, information security, incident response, monitored network protocols, applications, and operating systems, and programming skills may be needed for extensive customization and reporting; detection updates should generally be tested before production deployment except in emergencies.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR_CLAIM_005",
+        "evidence_ids": [
+          "DE_DE16_E455D97291B61E2A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied ICS guidance also describes SIEM-style log integration as supporting alert generation, compliance reporting, root-cause analysis, incident detection, and remote automatic collection of information, while vendor management guidance emphasizes clearly stated security requirements during procurement.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific regional/legal judgment would require jurisdiction-specific regulatory_applicability evidence for anomaly detection or PMT_ANOMALY_DETECTION in the frozen scenario.",
+      "The deployment must confirm whether the CIS IG2 profile's possible regulatory burdens and enterprise-grade technology or specialized-expertise dependencies are actually present and manageable.",
+      "If log aggregation, SIEM-style monitoring, or multi-system anomaly monitoring is used, the applicable jurisdiction's data-handling, privacy, sovereignty, and cross-border rules must be assessed before deployment.",
+      "Organization-specific governance conditions must be validated, including alert handling, tuning, false-alarm management, audit logging, configuration control, and accountability for anomaly-detection decisions."
+    ],
+    "constraints": [
+      "Anomaly-based detection has operational governance implications because it is sensitive to environmental change, can produce false negatives, is described as unpredictable and subjective, and requires complete trust in the system. Evidence: DE_DE16_CEA1C38E613068F8.",
+      "The frozen CIS IG2 reference profile may involve regulatory burdens and safeguards that depend on enterprise-grade technology and specialized expertise. Evidence: CTX_CIS_IG2_9F94838146D9C3A4.",
+      "IDPS and anomaly-detection implementation require organizational skills, update-testing practice, secure administration, restricted access, protected management communications, and configuration backup. Evidence: DE_DE04_C6F46FCDE66BFAC7, DE_DE04_0B77B88875745973.",
+      "The supplied support records establish governance and implementation guidance, not deployment-specific legal permission, jurisdictional compliance, or guaranteed operational effectiveness in the frozen scenario."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__bb4b05f418cc9378__kr__cis_ig2__aa45e6de35019ee6",
+    "evidence_gaps": [
+      "No supplied record establishes regulatory_applicability for the frozen masked jurisdiction, so a DEPLOYMENT_SPECIFIC regional/legal feasibility direction cannot be grounded.",
+      "No supplied record in the institutional/regional directional grounding contract establishes a compliance_constraint direction for PMT_ANOMALY_DETECTION, so jurisdiction-specific regulatory burden, data sovereignty, or cross-border compliance constraints cannot be directionally weighed.",
+      "No supplied 2025-2027 deployment, adoption, tuning, or operational-effectiveness data for PMT_ANOMALY_DETECTION is present for the frozen target scenario.",
+      "No supplied jurisdiction-specific data-handling, privacy, data-sovereignty, or cross-border constraints are present for the masked region."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied institutional/regional decision evidence contains governance-enablement records eligible under the support slots for PMT_ANOMALY_DETECTION. These records describe institutional pathways for anomaly detection, including layered IDPS deployment, oversight, audit logging, monitoring, configuration-control administration, and recognition of anomaly-based detection as a method for unknown threats. No compliance_constraint record is eligible under the supplied directional grounding contract, and no regulatory_applicability evidence is supplied for the frozen masked jurisdiction. Therefore, a DEPLOYMENT_SPECIFIC regional/legal direction cannot be grounded. The surviving GENERAL direction supports institutional feasibility under this lens, while jurisdiction-specific legal, regulatory, data-sovereignty, and cross-border questions remain unresolved and are retained as gaps and conditional requirements rather than converted into a directional challenge.",
+    "stance": 1
+  },
+  "assessment_sha256": "de703ba853aa371280a80bc3a586083533e27c2850c38ef4e5e4c267d9a772df",
+  "checkpoint_sha256": "7664c33595eabfdf487e9f5d96bb41ff1b224cdf9b8f18bd47f3106dc66926a6",
+  "created_at": "2026-12-24T21:23:58.473303+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE04_0B77B88875745973",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_14CCCEB6F82351D5",
+        "DE_DE16_CEA1C38E613068F8"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "933a3fd37d7f0b384eb327d0e9ec47140071a237ad8e3a1df6dbc4af5328c9b3",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__bb4b05f418cc9378__kr__cis_ig2__aa45e6de35019ee6",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__bb4b05f418cc9378__eu__cis_ig2__473cd1804a893136",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__bb4b05f418cc9378__us__cis_ig2__d7d28d2ab7fafa15"
+    ],
+    "payload_sha256": "102ef2f0ec4d12a1fcd7eb70679337376f078865cf633709f141c95a706dc27d",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 46,
+    "response_schema_sha256": "7bcf76618a8b4711f1f3a72379c85773c96e6ba16180f09646a1a39089d3ff25",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 46,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "a7dfa330804d33a72d8356e9f2f2e3e8b824133ed70a9988056c5840bd9706ac",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "7da3663c3b59c8c9e3bb1d7dfa90caf2b99917901f7746d04e37a283eb3f3e13",
+    "variant_id": "CORRECTED_TREND"
+  }
+}

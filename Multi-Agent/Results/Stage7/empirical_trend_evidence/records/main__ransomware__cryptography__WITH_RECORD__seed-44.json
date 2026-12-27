@@ -1,0 +1,150 @@
+{
+  "added_evidence": [
+    {
+      "allowed_claim_types": [
+        "observed_threat_pattern",
+        "directional_threat_trend"
+      ],
+      "available_at": "2024-03-06",
+      "content": "The number of ransomware incidents reported to the FBI Internet Crime Complaint Center decreased from 3,729 in 2021 to 2,385 in 2022 and increased to 2,825 in 2023. The figures count complaints received by IC3 and can include duplicates; most IC3 complaints come from the United States and the United Kingdom. They do not measure attack size, severity or loss, and a change in reporting behavior can affect them.",
+      "content_hash": "217b40d5412d56e60211c1ce9abbdcff951b4129a00a4f83494990df9ab1636b",
+      "evidence_chain_id": null,
+      "evidence_date": "2023-12-31",
+      "evidence_id": "E_R2I_217B40D5412D56E6",
+      "evidence_type": "annual_report_count",
+      "pmt_ids": [],
+      "prohibited_claim_types": [
+        "exact_future_probability",
+        "attack_magnitude",
+        "attack_severity"
+      ],
+      "publication_date": "2024-03-06",
+      "retrieval_role": "neutral_candidate",
+      "source": "FBI Internet Crime Complaint Center (IC3), 2023 Internet Crime Report",
+      "source_document_id": "fbi-ic3-2023",
+      "source_family": "B",
+      "source_locator": "page:22",
+      "source_registry_id": "R2I",
+      "source_snapshot_id": "round2-threat-trends-v1",
+      "threat_ids": [
+        "THREAT_RANSOMWARE"
+      ]
+    }
+  ],
+  "assessment": {
+    "case_id": "main__ransomware__cryptography",
+    "claims": [
+      {
+        "claim_id": "A1",
+        "evidence_ids": [
+          "E_R2I_217B40D5412D56E6"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "FBI IC3 reported that ransomware incidents reported to IC3 decreased from 3,729 in 2021 to 2,385 in 2022, and the 2023 count of 2,825 remains below the 2021 count; these are complaint counts that can include duplicates, most come from the United States and United Kingdom, and they do not measure attack size, severity, or loss."
+      },
+      {
+        "claim_id": "A2",
+        "evidence_ids": [
+          "E_R2I_217B40D5412D56E6"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "FBI IC3 reported that ransomware incidents reported to IC3 increased from 2,385 in 2022 to 2,825 in 2023."
+      },
+      {
+        "claim_id": "A3",
+        "evidence_ids": [
+          "E_31_6C5988FD2D0D8867"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The EU NIS2 recital states that the Union has faced an exponential increase in ransomware attacks and directs Member States to address the rise of ransomware attacks as part of national cybersecurity strategy."
+      },
+      {
+        "claim_id": "A4",
+        "evidence_ids": [
+          "E_04_270A1E7C47ACC4FF"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "IBM X-Force reported that ransomware constituted a large share of incidents remediated in 2022 at 17% and had held the top action-on-objective spot since at least 2020."
+      },
+      {
+        "claim_id": "A5",
+        "evidence_ids": [
+          "E_08_510579F0D776F3BE"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "CISA KEV lists CVE-2022-27593 in QNAP Photo Station as observed being utilized in a Deadbolt ransomware campaign."
+      },
+      {
+        "claim_id": "A6",
+        "evidence_ids": [
+          "E_03_0BAA7B22596028F4"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "Mandiant reported that the global median dwell time was 16 days in 2022, down from 21 days, and that intrusions involving ransomware had a median dwell time of 9 days in 2022 compared with 5 days in M-Trends 2022."
+      },
+      {
+        "claim_id": "A7",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "Crossref cutoff-constrained publication activity for cryptography-related records increased from 210 works in 2021 to 330 works in 2024, with an OLS slope of 37.8 works per year."
+      },
+      {
+        "claim_id": "A8",
+        "evidence_ids": [
+          "E_02_066AFE8300EDCEBB"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "The supplied DBIR chunk reports that the median bits per second of DDoS incidents grew 57% from 1.4 Gbps to 2.2 Gbps and that the 97.5 percentile grew 25% from 99 Gbps to 124 Gbps."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": 0,
+    "stance_basis": {
+      "challenging_claim_ids": [
+        "A1"
+      ],
+      "decision": "BALANCED",
+      "rationale": "The most direct NoI evidence is mixed: the 2022-to-2023 IC3 increase supports a rising incident-count direction, but the 2021-to-2023 net decrease and complaint-count scope caveats challenge a sustained NoI increase. Legal characterization, operational exploitation, and dwell-time records are materially relevant but do not by themselves establish the forecast future NoI trajectory.",
+      "supporting_claim_ids": [
+        "A2"
+      ]
+    },
+    "unresolved_questions": [
+      "Whether the 2023 IC3 increase in ransomware complaint counts is sustained through the 2024-12-31 forecast origin and into 2025-2027.",
+      "Whether a global or longitudinal incident-count measure reconciles the 2021-to-2022 decrease, the 2022-to-2023 rebound, and the forecast increasing NoI direction.",
+      "Whether the EU NIS2 recital's exponential-increase characterization reflects measured Union incident frequency or remains a policy-level characterization.",
+      "How threat NoP, masked in the historical input, and PMT NoI, unavailable in the historical input, affect the Threat-PMT gap trajectory.",
+      "Whether increasing cryptography publication activity translates into deployed cryptographic PMT capability or mitigation effectiveness relevant to the forecast gap."
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "main__ransomware__cryptography",
+  "condition": "WITH_RECORD",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T02:16:50+00:00",
+  "forecast_data_sha256": "f0c6a9381d8d56402d5a2ef3f887207ccdc08bb9290815c07f18cd6101b88e51",
+  "forecast_direction": "increasing",
+  "modality": "NoI",
+  "record_direction": "mixed",
+  "seconds_last_attempt": 143.3,
+  "seed": 44,
+  "sha256": "54815b81eec505aa101409008da60f287ff0841e330626fa68faa80ed582853a",
+  "threat": "Ransomware"
+}

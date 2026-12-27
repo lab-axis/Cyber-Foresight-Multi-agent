@@ -1,0 +1,171 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-S1",
+        "evidence_ids": [
+          "AE07S_C1EF15B9628497F0"
+        ],
+        "scope": "GENERAL",
+        "statement": "Action-specific evidence supports the technical feasibility of HTTPS/TLS as a partial transport-layer countermeasure for interception-oriented session hijacking when used within a broader session-protection strategy.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AE07C_9CBF5980D3BA474A"
+        ],
+        "scope": "GENERAL",
+        "statement": "Action-specific evidence challenges the use of HTTPS as a standalone session-hijacking mitigation because session tokens can still be stolen through XSS or malicious browser extensions after a secure transport channel exists, and user-level malware can leave existing session protections ineffective.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-N1",
+        "evidence_ids": [
+          "DE_DE13_055FC5E35FA61DD5"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-63B requires session cookies to be tagged for secure HTTPS sessions and prohibits authenticated sessions from falling back to insecure transport such as from https to http after authentication.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-N2",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST SSL VPN case-study material describes planning and implementing an SSL-based remote-access solution, including identifying needs, evaluating options, and designing an implementation prototype.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-N3",
+        "evidence_ids": [
+          "DE_DE14_575D613F0598EF5E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST SSL VPN lifecycle guidance recommends logging login attempts, prototype testing, pilot before enterprise-wide deployment, phased migration, technical documentation, and ongoing monitoring, upgrading, patching, and certificate renewal.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-N4",
+        "evidence_ids": [
+          "E_33_72E874215BF974DE"
+        ],
+        "scope": "GENERAL",
+        "statement": "The Crossref record reports annual HTTPS publication counts and an OLS slope, but explicitly states that this publication-activity axis does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-N5",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile is a multi-department enterprise IT profile with personnel responsible for managing and protecting IT infrastructure, and some IG2 safeguards may depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If HTTPS is intended to address session hijacking beyond interception over insecure transport, complementary session-protection measures must be included (AE07C_9CBF5980D3BA474A, AE07S_C1EF15B9628497F0).",
+      "A deployment-specific feasibility conclusion requires evidence of the existing network, browser, and application architecture and confirmation that HTTPS can be enforced without fallback to insecure transport (DE_DE13_055FC5E35FA61DD5).",
+      "If HTTPS is evaluated as a standalone control against all session-hijacking paths, that evaluation condition is not supported by the supplied evidence (AE07C_9CBF5980D3BA474A).",
+      "For the CIS IG2 reference profile, any requirement for enterprise-grade technology or specialized expertise must be confirmed before a deployment-specific technical-feasibility conclusion is made (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "constraints": [
+      "HTTPS/TLS is supported only as a partial transport-layer control for interception-oriented session hijacking; it is not supported as a standalone control for all session-hijacking paths (AE07S_C1EF15B9628497F0, AE07C_9CBF5980D3BA474A).",
+      "Secure-cookie tagging for HTTPS sessions and prevention of fallback to insecure transport are technical conditions in the supplied NIST guidance (DE_DE13_055FC5E35FA61DD5).",
+      "Publication activity for HTTPS does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness (E_33_72E874215BF974DE).",
+      "The CIS IG2 reference profile may involve enterprise-grade technology and specialized expertise for some safeguards, but the supplied context does not establish that HTTPS specifically requires them (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__kr__cis_ig2__489096e82ca870e4",
+    "evidence_gaps": [
+      "No supplied evidence identifies the current TLS termination points, web application inventory, reverse-proxy or load-balancer architecture, or existing HTTPS enforcement status in the frozen deployment.",
+      "No supplied evidence identifies endpoint or browser threat controls relevant to residual session-token theft, such as XSS protections or malicious-extension governance.",
+      "No supplied evidence reports measured effectiveness, deployment, expansion, or assessment of HTTPS or session-authenticity controls during the 2025-2027 forecast window.",
+      "No supplied evidence establishes whether the enterprise-grade technology or specialized expertise that may be needed under the CIS IG2 reference profile is available for the selected HTTPS/TLS implementation."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific technical-enablement record supports HTTPS/TLS as a feasible transport-layer countermeasure for interception-oriented session hijacking when used within a broader session-protection strategy. The supplied action-specific technical-limitation record challenges treating HTTPS as a standalone mitigation because session tokens may still be stolen through XSS, malicious browser extensions, or user-level malware even after secure transport exists. On balance, the evidence supports general technical feasibility for HTTPS as a partial mitigation, but it materially constrains the scope of the claim and makes complementary session-protection measures conditionally necessary. Deployment-specific feasibility is not concluded because the frozen context lacks exact architecture, endpoint/browser threat-surface details, and existing TLS/session-control implementation data.",
+    "stance": 1
+  },
+  "assessment_sha256": "cbc332e1734ca3106aa191058aeb46fd79f89e71f7fe37165c71b0d14f13b627",
+  "checkpoint_sha256": "3bc43e8a4412e90adcfaa7c93d5bc5caa63b4f5b21e6295ef0189031a18ff255",
+  "created_at": "2026-12-24T19:19:38.617999+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE07C_9CBF5980D3BA474A",
+        "AE07S_C1EF15B9628497F0",
+        "DE_DE14_5FC183B8D7DD961A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "0e23fc195a08a4676303dc830d2b67a480a1c6c75c348a8a7ba9247d4d4982ba",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__kr__cis_ig2__489096e82ca870e4",
+      "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__eu__cis_ig2__002b35d0f797c150",
+      "contextual__decision__main__session_hijacking__https__pmt_https__a9be5a2f499f1c4c__us__cis_ig2__03c121291ac8c556"
+    ],
+    "payload_sha256": "82dc5b1c8357ac988460539fe4d3658ca984c8b2aad99892b2ab1cd9034ea2ae",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "2d7a43b27c98578562931a9826945fd86bebd1d619da97e51472b2fa5dca819c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "cbaf9e21792f4e2e6e1bff33d89a10a8f4ca66b0cfd1b0fcccdc884cffd390de",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "df9c9aedc908ce7dd89a979b1420b1ccb5ff92da3c52c61ccf59fa0d771eaffd",
+    "variant_id": "CORRECTED_TREND"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "added_evidence": [
+    {
+      "allowed_claim_types": [
+        "directional_publication_trend"
+      ],
+      "available_at": "2024-12-31",
+      "content": "Crossref cutoff-constrained threat publication trend. Threat=DNS Spoofing; annual counts of security works whose title contains the threat term: 2021=3, 2022=1, 2023=0, 2024=0; OLS_slope=-1.000000 works/year; first_to_last_delta=-3; total=4. Only records first deposited in Crossref on or before 2024-12-31 are counted. The database differs from the Scopus counts used as model input, but both index some of the same publications. The counts do not establish attack frequency, severity or effectiveness.",
+      "content_hash": "07ea81fc22d6c8abdc705ea0015e261171b8dc6c401746fab17107055f72455e",
+      "evidence_chain_id": null,
+      "evidence_date": "2024-12-31",
+      "evidence_id": "E_R2P_07EA81FC22D6C8AB",
+      "evidence_type": "academic_publication_trend",
+      "pmt_ids": [],
+      "prohibited_claim_types": [
+        "attack_frequency",
+        "attack_severity",
+        "causal_effectiveness"
+      ],
+      "publication_date": "2024-12-31",
+      "retrieval_role": "neutral_candidate",
+      "source": "Crossref Cutoff-Constrained Threat Publication Trend",
+      "source_document_id": "crossref-threat-publication-trends",
+      "source_family": "H",
+      "source_locator": "Crossref:threat-publication-trend:THREAT_DNS_SPOOFING:2021-2024:created<=2024-12-31",
+      "source_registry_id": "R2P",
+      "source_snapshot_id": "round2-threat-trends-v1",
+      "threat_ids": [
+        "THREAT_DNS_SPOOFING"
+      ]
+    }
+  ],
+  "assessment": {
+    "case_id": "ext__dns_spoofing__cryptography",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "evidence_ids": [
+          "E_R2P_07EA81FC22D6C8AB"
+        ],
+        "forecast_component": "THREAT_TRAJECTORY",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "The cutoff-constrained Crossref threat publication trend reports DNS Spoofing title mentions of 3 in 2021, 1 in 2022, 0 in 2023, and 0 in 2024, with an OLS slope of -1.00 works/year."
+      },
+      {
+        "claim_id": "C2",
+        "evidence_ids": [
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "PMT_TRAJECTORY",
+        "forecast_relation": "SUPPORTS_FORECAST",
+        "statement": "The cutoff-constrained Crossref PMT publication trend reports Cryptography security publications of 210 in 2021, 254 in 2022, 272 in 2023, and 330 in 2024, with an OLS slope of 37.80 works/year."
+      },
+      {
+        "claim_id": "C3",
+        "evidence_ids": [
+          "E_R2P_07EA81FC22D6C8AB",
+          "E_33_CDE0F421E4D797ED"
+        ],
+        "forecast_component": "GAP_DIRECTION",
+        "forecast_relation": "CHALLENGES_FORECAST",
+        "statement": "The supplied cutoff-constrained publication trends show a declining publication-activity signal for DNS Spoofing and an increasing publication-activity signal for Cryptography over 2021-2024."
+      },
+      {
+        "claim_id": "C4",
+        "evidence_ids": [
+          "E_16_E7BB108A85B71262"
+        ],
+        "forecast_component": "OPERATIONAL_INTERPRETATION",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST AI 100-4 describes digital signatures as a cryptographic provenance approach in which a signatory uses a private key to create a signature and a recipient can verify association with content and detect modification after signature generation."
+      },
+      {
+        "claim_id": "C5",
+        "evidence_ids": [
+          "E_15_0A98378FC609EF7E"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST AI 100-2 states that, unlike cryptography, widely used machine learning algorithms lack information-theoretic security proofs and that many advances in mitigation against attack classes tend to be empirical and limited."
+      },
+      {
+        "claim_id": "C6",
+        "evidence_ids": [
+          "E_26_7065AE4835DEA5E3"
+        ],
+        "forecast_component": "CONTEXT",
+        "forecast_relation": "NEUTRAL_CONTEXT",
+        "statement": "NIST SP 800-53A Rev.5 provides assessment objectives for cryptographic key establishment and management, including SC-12 and related enhancements."
+      }
+    ],
+    "critic_type": "attack_feasibility",
+    "evidence_sufficiency": "PARTIAL",
+    "stance": -1,
+    "stance_basis": {
+      "challenging_claim_ids": [
+        "C1",
+        "C3"
+      ],
+      "decision": "CHALLENGE_DOMINATES",
+      "rationale": "The strongest direct evidence for the forecasted threat NoP modality is a cutoff-constrained Crossref trend showing DNS Spoofing publication activity declining from 2021 to 2024, with zero title mentions in 2023 and 2024. The PMT publication trend is increasing, but it does not offset the direct challenge to the threat trajectory. The combination of declining threat publication activity and increasing PMT publication activity also challenges the forecasted threat-minus-PMT gap direction.",
+      "supporting_claim_ids": []
+    },
+    "unresolved_questions": [
+      "What direct exploitation signal or incident count/frequency evidence exists for DNS spoofing, given that NoI is unavailable and the exploitation_signal evidence slot is missing?",
+      "Does the Crossref decline in DNS Spoofing title mentions reflect reduced realized exploitation, reduced academic interest, indexing or query scope, or database differences from the Scopus-derived model input?",
+      "Can the forecasted threat-minus-PMT gap direction be validated with threat-specific operational observations rather than publication-activity trends alone?",
+      "What threat-specific capability or mechanism evidence for DNS spoofing is available in the supplied Stage 0 payload beyond the threat publication trend?"
+    ],
+    "unsupported_specificity_detected": false
+  },
+  "attempts": 1,
+  "case_id": "ext__dns_spoofing__cryptography",
+  "condition": "WITH_RECORD",
+  "environment": {
+    "build": "b10919-d3146f2b5",
+    "python": "3.13.18",
+    "slots": 1
+  },
+  "experiment": "empirical_trend_evidence",
+  "finished_at": "2026-12-25T01:07:48+00:00",
+  "forecast_data_sha256": "9aacf70a410e6a8131b444b366dfdad938dec79d9bf02c8dfb6311058e482199",
+  "forecast_direction": "increasing",
+  "modality": "NoP",
+  "record_direction": "decreasing",
+  "seconds_last_attempt": 86.0,
+  "seed": 42,
+  "sha256": "855dd379f16ec10014497986939f1702ebf4066e9dab9d5cc7592fcd95f997f7",
+  "threat": "DNS Spoofing"
+}

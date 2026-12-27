@@ -1,0 +1,156 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "FA_CLM_S1",
+        "evidence_ids": [
+          "DE_DE10_A086B3193CD6440B"
+        ],
+        "scope": "GENERAL",
+        "statement": "A documented adoption benefit exists because TLS implementation guidance describes a Raw Public Key option that reduces the size of the public key structure and simplifies processing, although it removes assurance that a public key belongs to a particular entity and requires out-of-band binding.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CLM_S2",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "A documented adoption benefit exists because secure-communications encryption guidance states that transport mode has less overhead than tunnel mode because it does not add an additional header to each packet, indicating a potential lower-overhead implementation pathway.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CLM_C1",
+        "evidence_ids": [
+          "DE_DE14_EDCA207577B4607A"
+        ],
+        "scope": "GENERAL",
+        "statement": "A documented adoption burden exists because SSL deployment performance can be affected by back-end authentication demands and key size, and SSL-encapsulated traffic may require fragmentation and slow network activity; addressing performance may involve upgrading or replacing hardware, using an SSL accelerator to offload processing, or reducing processing demands such as simultaneous users or encrypted application traffic.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "FA_CLM_N1",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "Deployment-maturity context is present because an SSL VPN case study describes an organization whose existing IPsec remote-access solution worked but required significant IT labor resources to install and support client software and did not provide remote access for hosts in public locations.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "FA_CLM_N2",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments, where IG2 safeguards address increased operational complexity and some depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If exact budget, staffing, and procurement data are supplied, assess whether the documented performance-remediation options are affordable within the frozen resource constraints [DE_DE14_EDCA207577B4607A].",
+      "If organization-specific load, authentication back-end capacity, and hardware capacity data are supplied, determine whether the documented performance sensitivity becomes a material adoption burden [DE_DE14_EDCA207577B4607A].",
+      "If HTTPS-specific cost, benefit, or procurement-timing evidence is supplied, update the GENERAL direction to a deployment-specific financial/adoption judgment.",
+      "If the Raw Public Key or lower-overhead pathways are confirmed applicable to the actual deployment, reassess the adoption benefit while accounting for their documented assurance and configuration tradeoffs [DE_DE10_A086B3193CD6440B, DE_DE18_CDC975345637E009]."
+    ],
+    "constraints": [
+      "The supported direction is GENERAL financial/adoption feasibility, not deployment-specific affordability, because no numeric budget, price, ROI, TCO, staffing count, procurement ceiling, or payback period is asserted.",
+      "The adoption-burden evidence is weighted more heavily than the adoption-benefit evidence because it directly describes operational performance constraints and potential hardware, offloading, or capacity-limiting responses [DE_DE14_EDCA207577B4607A].",
+      "The Raw Public Key benefit is conditional because it removes entity-assurance properties and requires out-of-band binding [DE_DE10_A086B3193CD6440B].",
+      "The lower-overhead transport-mode benefit is not asserted as a measured HTTPS-specific cost saving [DE_DE18_CDC975345637E009].",
+      "Deployment-maturity and CIS IG2 profile evidence can qualify organizational context but cannot independently determine financial/adoption direction [DE_DE14_5FC183B8D7DD961A, CTX_CIS_IG2_9F94838146D9C3A4]."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__d9a570ff7cbbe8ef__kr__cis_ig2__773234add2a7dbc6",
+    "evidence_gaps": [
+      "Exact HTTPS-specific acquisition, implementation, staffing, maintenance, and procurement-timing costs are not supplied.",
+      "ROI, TCO, payback period, budget fit, and procurement ceiling are not supplied.",
+      "Organization-specific current transport architecture, TLS/SSL stack, authentication back-end load, traffic volume, concurrent-user load, and hardware capacity are not supplied.",
+      "Evidence linking the simplified Raw Public Key pathway or the lower-overhead transport-mode pathway to the frozen HTTPS deployment is not supplied.",
+      "Jurisdiction-specific financial or regulatory obligations are not supplied in this equivalence-class payload."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "financial_adoption",
+    "rationale": "On balance, the supplied directional financial/adoption evidence challenges, rather than supports, general feasibility of the frozen HTTPS action. The strongest challenge is a documented operational/resource burden: SSL-related deployment performance can be affected by authentication-system demand, key size, and encapsulation effects, and remediation may involve upgrading or replacing hardware, using an SSL accelerator to offload processing, or reducing processing demands such as simultaneous users or encrypted application traffic [DE_DE14_EDCA207577B4607A]. Adoption-benefit evidence is present but is conditional and less directly financial. TLS implementation guidance identifies a Raw Public Key option that simplifies processing and reduces public-key structure size, but it removes assurances that a public key belongs to a particular entity and requires out-of-band binding [DE_DE10_A086B3193CD6440B]. Control-systems encryption guidance identifies a lower-overhead transport-mode option relative to tunnel mode, but this is not a measured HTTPS-specific cost benefit [DE_DE18_CDC975345637E009]. Deployment-maturity context from the SSL VPN case study and the CIS IG2 profile can qualify organizational burden and capability, but they do not independently determine direction [DE_DE14_5FC183B8D7DD961A, CTX_CIS_IG2_9F94838146D9C3A4]. Exact affordability, budget fit, ROI, TCO, payback, staffing counts, and procurement timing remain unresolved, so the supported direction remains GENERAL rather than deployment-specific.",
+    "stance": -1
+  },
+  "assessment_sha256": "2c9ec32b7d6563a2c773da930a0bac05b73ccdfb1fe80b5467ee79229b9d0dd0",
+  "checkpoint_sha256": "6a4951de7b782fe7858fcc8faa079283a063ef44d03842b975b2dd930613f430",
+  "created_at": "2026-12-24T21:37:54.171360+00:00",
+  "identity": {
+    "axis": "PUBLICATION_TREND_CORRECTION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_A086B3193CD6440B",
+        "DE_DE14_5FC183B8D7DD961A",
+        "DE_DE14_EDCA207577B4607A",
+        "DE_DE18_CDC975345637E009"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "f17ba98fba2c2af34a371e0142749fa96774ed26d8e3e0daf0bea628553d6ce9",
+    "lens_type": "financial_adoption",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__d9a570ff7cbbe8ef__kr__cis_ig2__773234add2a7dbc6",
+      "contextual__decision__main__session_hijacking__https__pmt_https__d9a570ff7cbbe8ef__eu__cis_ig2__f9ec1317a1816b54",
+      "contextual__decision__main__session_hijacking__https__pmt_https__d9a570ff7cbbe8ef__us__cis_ig2__ee620e772194c899"
+    ],
+    "payload_sha256": "bd4b09a752d9a157b68ec7a93960256e36f0e42594a4fd1d89869ef56553d4f6",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 46,
+    "response_schema_sha256": "2618e590808a840442fe5d6c51381aaead321ba6dea071cb660a05230ab7e2ef",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 46,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "54bd4b279e0b97e7548678f6e1b06508b26140f94efab47541fb58628f3a85b6",
+    "system_prompt_sha256": "f5ba9ad8c08248569237e79cb28a0aec0e7c1b9321fa56a266f27f6957f4f9db",
+    "user_prompt_sha256": "0774d32c42ecceda95e40c6ed4dcd6c7f9b4da48cc23eb1061c33bdbe8e8b15e",
+    "variant_id": "CORRECTED_TREND"
+  }
+}
