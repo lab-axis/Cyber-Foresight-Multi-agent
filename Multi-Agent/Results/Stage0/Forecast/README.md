@@ -13,7 +13,7 @@ The selected 124 node states are z-scored using each node's 162-month history. C
 Generate the dataset with:
 
 ```powershell
-py -3.13 Multi-Agent/Stage0/cli.py migrate-forecast
+py -3 Multi-Agent/Stage0/cli.py migrate-forecast
 ```
 
 Expected generated files:

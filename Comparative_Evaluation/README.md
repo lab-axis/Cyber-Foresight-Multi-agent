@@ -1,6 +1,8 @@
 # Comparative Evaluation
 This directory contains experiments for evaluating the performance of the B-MTGNN model against the MTGNN model as well as against four baseline models. Performance is assessed using two evaluation metrics: the Root Relative Squared Error (RSE) and the Relative Absolute Error (RAE).
 
+All experiments use the data of the original B-MTGNN study: 142 monthly series over 138 months (July 2011 to December 2022). In the scripts and descriptions of these experiments, NoM denotes the monthly number of mentions and PAT a pertinent technology. The evaluation of the released 2025–2027 forecasts is described in [B-MTGNN/README.md](../B-MTGNN/README.md).
+
 ## Directory Structure
 
 ### Baselines

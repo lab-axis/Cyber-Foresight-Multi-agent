@@ -2,19 +2,19 @@
 
 Stage 7 validates the agent layer over immutable Stage 1–6 outputs. The upstream B-MTGNN forecast/backbone is treated as a frozen input and is **outside the Stage 7 contribution boundary**. Stage 7 therefore does not score forecast accuracy, external threat convergence, temporal forecast validity, or backbone quality.
 
-## Final paper-facing design
+## Validation axes
 
-Stage 7 reports exactly three validation axes:
+Stage 7 covers three validation axes:
 
 - **A — Robustness**: compare the frozen main result with two semantically equivalent prompt paraphrases on the fixed representative three-case subset.
 - **B — Decision architecture and cost**: compare the active information-isolated contextual Stage 4 three-lens evaluation with one joint three-lens Stage 4 agent while holding the frozen Stage 1-3 chain and deterministic downstream policy fixed; report decision-policy dependence, available compute/runtime evidence, and the deployment-claim boundary separately.
 - **C — Context contribution**: report observed jurisdiction sensitivity and compare the context-free Stage 3/4 path with the contextualized decision path while preserving scenario provenance. Because this comparison changes the contextual Stage 3/4 evidence and validation contract together with deployment context, it is reported as a contextualized-path contribution comparison rather than a single-factor causal estimate of deployment context.
 
-Grounding and Mediator-fidelity semantic checks remain internal integrity audits. They verify agent-layer claim/evidence behavior and are not promoted to independent paper experiments.
+Grounding and Mediator-fidelity semantic checks are internal integrity audits. They verify agent-layer claim/evidence behavior. Comparisons that isolate single components, and further audits, are listed under [Controlled comparisons and audits](#controlled-comparisons-and-audits).
 
 ### Statistical reporting
 
-Paper-facing confidence intervals for the A prompt-paraphrase, B architecture, and C contextualized-path comparison means use a **case-cluster bootstrap** rather than resampling the 18/21 scenario-comparison rows as independent observations. The bootstrap resamples case_id clusters with replacement and carries all jurisdiction/variant rows from each sampled case together. This preserves the point estimates while accounting for the dependence among KR/EU/US scenarios derived from the same Threat-PMT case. The frozen statistical contract uses 2,000 repetitions, seed 20260916, and a 95% interval.
+Confidence intervals for the A prompt-paraphrase, B architecture, and C contextualized-path comparison means use a **case-cluster bootstrap** rather than resampling the 18/21 scenario-comparison rows as independent observations. The bootstrap resamples case_id clusters with replacement and carries all jurisdiction/variant rows from each sampled case together. This preserves the point estimates while accounting for the dependence among KR/EU/US scenarios derived from the same Threat-PMT case. The frozen statistical contract uses 2,000 repetitions, seed 20260916, and a 95% interval.
 
 ## Commands
 
@@ -31,6 +31,27 @@ The expensive variant families execute sequentially, while each family uses exac
 The existing `--run-decision-variants B` command also performs the architecture seed-robustness check. Seed 42 reuses the frozen main isolated output and frozen joint baseline. Only seeds 43 and 44 generate new inference, and both isolated and joint jobs share the same global two-request limit so the existing two-slot parallelism is preserved. Seed-specific outputs are stored under the separate `B_SEED_ROBUSTNESS` axis and never overwrite the original B baseline.
 
 The completed A prompt-robustness artifacts retain their frozen `stage7-decision-variant-runner-v1` identity. The B joint-three-lens baseline and C contextualized-path comparison use `stage7-decision-variant-runner-v3`. The B single-agent prompt explicitly preserves Stage 4's GENERAL-versus-DEPLOYMENT_SPECIFIC grounding contract so a contextual scenario label does not by itself promote a general evidence claim to deployment-specific direction.
+
+## Controlled comparisons and audits
+
+Each module below is run from `Multi-Agent/` as `py -3 -m <module> <option>`. The outputs are stored under `Results/Stage7/`; Stage 1–6 artifacts are never overwritten.
+
+| Module | Contents | Options | Output |
+|---|---|---|---|
+| `Stage7.prompt_seed_robustness` | Canonical, evidence-first and decision-first prompts at seeds 42, 43 and 44 on the three-case subset | `--run`, `--report` | `prompt_seed_robustness/` |
+| `Stage7.context_path_seed_robustness` | Context-free and contextualized decision path at seeds 42, 43 and 44 on the seven cases | `--check`, `--run`, `--report` | `context_path_seed_robustness/` |
+| `Stage7.jurisdiction_shared_evidence` | Institutional/Regional lens on identical evidence records with an unspecified, KR, EU or US jurisdiction (three cases, three seeds, 36 assessments) | `--check`, `--run`, `--report` | `jurisdiction_shared_evidence/` |
+| `Stage7.mediator_ablation` | Critic post-assessments without the Mediator: six matched one-round cases and a separate one-round comparison for Brute Force; blinded audit of 14 critic comparisons (229 claims) and a check of the auditor on six clean/corrupted claim pairs | `--check`, `--run`, `--report`, `--error-injection` | `mediator_ablation/` |
+| `Stage7.lens_grounding_scope_audit` | Structural check of the 149 directional claims in the 63 lens assessments, audit of the 58 unique claims, and two scope-corruption controls | `--inventory`, `--audit`, `--report` | `lens_grounding_scope/` |
+| `Stage7.policy_flip_diagnostics` | Replay of the lens stances at seeds 42, 43 and 44 under the declared decision policies | none | `lens_grounding_scope/policy_flip_summary.json` |
+| `Stage7.decision_evidence_controls` | Policy-matched single-LLM control (21 scenarios, three seeds) and removal of the single `technical_enablement` record in the seven KR scenarios | `--prepare`, `--matched`, `--perturb`, `--report`, `--all`, `--self-test`; `--seeds` | `decision_evidence_controls/` |
+| `Stage7.external_reference_comparison` | Direct single-LLM baseline (21 scenarios, three seeds), lookup in the 153 safeguards of CIS Controls v8.1, and audit of the 42 paired reports and of the lookup results | `--prepare`, `--baseline`, `--audit`, `--summary`, `--all`, `--self-test`; `--seeds`, `--cis-html` | `external_reference_comparison/` |
+| `Stage7.report_integrity_audit` | Existence of the cited evidence identifiers in the 42 pipeline and baseline reports at seed 42, and replay of the decision policy | `--all`, `--self-test` | `report_integrity_audit/` |
+| `Stage7.forecast_link_counterfactual` | Original and time-reversed PMT forecast passed through the agent layer (seven cases, three seeds) | `--check`, `--run`, `--report` | `forecast_link_counterfactual_controlled/` |
+
+`Stage1/run_attack_functional_control.py` is a paired synthetic control of the Attack Feasibility Critic: the same incident-trend record is assessed with an increasing and with a decreasing threat forecast. Its output is stored in `Results/Stage1/functional_controls/attack_directionality/`; `--dry-run` prepares the inputs without inference.
+
+The options `--check`, `--inventory`, `--report`, `--summary` and `--self-test`, the module `Stage7.policy_flip_diagnostics` and `Stage7.report_integrity_audit --all` need no LLM. `--prepare` freezes the inputs of a comparison, also without inference; the CIS Controls Navigator is downloaded once or read from a saved copy (`--cis-html`). The remaining options reuse completed results and request only missing ones. The audits of the Mediator comparison, of the lens claims and of the paired reports use Gemma 4 31B (Q6_K_L) as an independent model; the model file is pinned in `Stage7/download_gemma4.py`, and `Stage7/gemma_server.py` switches the llama.cpp server for the audit.
 
 ## Validation boundary
 
