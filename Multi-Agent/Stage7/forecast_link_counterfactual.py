@@ -854,7 +854,8 @@ def _validate_record(record: dict, data: dict, case_id: str, arm: str, seed: int
 
     artifacts = {}
     for stage, path in record["artifacts"].items():
-        artifact = Path(path).resolve()
+        # A record keeps the absolute path of the computer that wrote it; the part below the sandbox is the same everywhere.
+        artifact = (SANDBOX / path.replace("\\", "/").split("/sandbox/")[-1]).resolve()
         if not artifact.is_relative_to(SANDBOX.resolve()) or not artifact.is_file():
             raise ValueError(f"Missing or nonisolated stage artifact: {artifact}")
 

@@ -71,7 +71,7 @@ def _freeze(path: Path, payload: dict) -> dict:
     result = {**payload, "sha256": sha256_json(payload)}
     existing = _load_checked(path)
     if existing is not None:
-        if existing != result:
+        if existing["sha256"] != result["sha256"]:
             raise ValueError(f"Refusing to overwrite a different frozen result: {path}")
         return existing
 
