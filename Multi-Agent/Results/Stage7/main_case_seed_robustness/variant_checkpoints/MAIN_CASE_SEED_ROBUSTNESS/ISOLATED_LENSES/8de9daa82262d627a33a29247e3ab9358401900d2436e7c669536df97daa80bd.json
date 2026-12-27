@@ -1,0 +1,136 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AE04S_2674461DBC059388"
+        ],
+        "scope": "GENERAL",
+        "statement": "Cryptography can be technically engineered for insider-threat data-leakage protection, as shown by an evaluated prototype using cryptographic protection, context-based key generation, and file marking that passed most reported NIST randomness tests.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C2",
+        "evidence_ids": [
+          "AE04C_F084D028D8E2AE06"
+        ],
+        "scope": "GENERAL",
+        "statement": "The insider-threat setting gives an authorized attacker stronger capabilities, including known- or chosen-plaintext style attacks, so conventional encryption is not automatically sufficient and effectiveness depends on the cryptographic design and insider-access model.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C3",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Deployment-maturity guidance for SSL/TLS, IPSec, and recommended strong/agile encryption is available as supplementary context, but it does not by itself establish the technical feasibility of the frozen CRYPTOGRAPHY action for the Insider Threat.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility judgment would require local data-flow, insider-access model, existing encryption and key-management controls, and integration constraints for the CIS IG2 environment.",
+      "The technical design must explicitly account for the stronger capabilities of an authorized insider, including known- or chosen-plaintext style attack opportunities.",
+      "Implementation would need to verify that the evaluated prototype's context-based key generation and file marking features are operable in the target environment."
+    ],
+    "constraints": [
+      "Conventional encryption cannot be treated as automatically sufficient for insider-threat protection; effectiveness depends on the cryptographic design and insider-access model.",
+      "The positive feasibility signal is prototype-based and includes context-based key generation and file marking, so it should not be read as evidence of broad deployment readiness.",
+      "The CIS IG2 reference profile indicates that some safeguards may depend on enterprise-grade technology and specialized expertise, so deployment-specific feasibility cannot be assumed from the profile alone."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+    "evidence_gaps": [
+      "No supplied record establishes integration, operability, scalability, maintainability, or operational effectiveness of the CRYPTOGRAPHY action in the CIS IG2 enterprise during the 2025-2027 forecast window.",
+      "No supplied record specifies the local architecture, existing cryptographic systems, key-management infrastructure, or product/version details needed for a deployment-specific technical feasibility conclusion.",
+      "No supplied record reconciles the prototype-reported randomness-test results with a full validation of the specialized cryptographic construction for insider-threat data-leakage protection."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The GENERAL technical feasibility direction is supported with material conditions. The action-specific technical enablement record directly shows that a cryptographic construction has been engineered for insider-threat data-leakage protection, with an evaluated prototype including context-based key generation and file marking and passing most reported NIST randomness tests. This supports the technical feasibility of the frozen CRYPTOGRAPHY action now, although it does not establish deployment. The action-specific technical limitation record challenges the sufficiency of conventional encryption because insider access creates known- or chosen-plaintext style attack opportunities and makes effectiveness dependent on the cryptographic design and insider-access model. Because this limitation describes a design condition rather than the infeasibility of specialized cryptographic engineering, it is treated as a material constraint that does not outweigh the direct enablement evidence. Deployment-maturity records are supplementary and do not alter the GENERAL direction. The supplied records do not establish integration, operability, scalability, maintainability, or deployment-specific fit, so the assessment is PARTIAL and remains GENERAL.",
+    "stance": 1
+  },
+  "assessment_sha256": "30583db4585c44ccc996f9768fcd4a9dc47b7396d2042e39adca4a73b2b31f8d",
+  "checkpoint_sha256": "ab2adef5fa672ead655a2b93c69a06e4fe4ccc146b9b9cc6511df90e3b391143",
+  "created_at": "2026-12-25T10:47:16.464810+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE04C_F084D028D8E2AE06",
+        "AE04S_2674461DBC059388",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "8de9daa82262d627a33a29247e3ab9358401900d2436e7c669536df97daa80bd",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__eu__cis_ig2__f3fd6cd9bf90d944",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__us__cis_ig2__d374108f130df77c"
+    ],
+    "payload_sha256": "389e8f636881810d77bd72701b6282716cf509753ebb04831e7eedc228c5ecfd",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "f5bae54638c7c06390dccefb71cf29b6ec66eec14aac147897f8564dfd509acc",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "a1e4b672b4da8eea416b11dd6f1907ead73e9ef4147b402c062439c83cd7190b",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "4cfe7323bf7d1186689782252dc4e9c1261fb816620a16f58a92df33e2456d41",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-G-SUPPORT-1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied key-management guidance provides an institutional governance pathway for cryptographic deployment by describing accountability/traceability for key generation, access, destruction, and use, and by stating that traceability and audit logs can be an effective tool to help prevent key compromises and reduce their impact.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-G-SUPPORT-2",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied CPG guidance provides an institutional adoption pathway for encryption by defining effective encryption as a recommended outcome and directing that properly configured SSL/TLS be used when technically feasible, that outdated or weak encryption be identified and updated, and that post-quantum implications be considered.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-G-CHALLENGE-1",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied algorithm-transition guidance creates a compliance constraint for cryptographic deployment: two-key TDEA encryption is disallowed, SKIPJACK encryption is disallowed, three-key TDEA encryption is deprecated through 2023 and disallowed after 2023 unless specifically allowed, and AES encryption/decryption is acceptable, requiring algorithm selection or migration attention for post-2023 deployments.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-D-CONTEXT-1",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen deployment context uses the CIS IG2 reference-enterprise profile, which describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, possible regulatory burdens, tolerance for short service interruptions, and safeguards that may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC institutional/regional conclusion requires exact regulatory_applicability evidence for the frozen jurisdiction showing whether the supplied encryption, key-management, or algorithm-transition expectations apply.",
+      "Deployment-specific feasibility would require evidence that the enterprise can implement key-management accountability/traceability, access control, and audit logging for cryptographic key access [DE_DE08_031120C53EF050F3].",
+      "Deployment-specific feasibility would require evidence that the enterprise can align cryptographic algorithm selection with the supplied transition statuses, including avoiding disallowed legacy encryption and using acceptable AES-based encryption where required [DE_DE09_6719137897848A9E].",
+      "Deployment-specific feasibility would require evidence that the enterprise can implement and maintain the CPG-recommended encryption pathway, including properly configured SSL/TLS, updates to weak/outdated encryption, and post-quantum planning [E_23_534489D29C38B327]."
+    ],
+    "constraints": [
+      "Algorithm-compliance constraint: cryptographic use is constrained by the supplied transition statuses for symmetric algorithms, which disallow two-key TDEA encryption and SKIPJACK encryption, deprecate three-key TDEA encryption through 2023 and disallow it after 2023 unless specifically allowed, and list AES as acceptable [DE_DE09_6719137897848A9E].",
+      "Institutional key-management constraint: the supplied key-management guidance requires that access to plaintext cryptographic keys be traceable and that access-control mechanisms be employed to support accountability/traceability [DE_DE08_031120C53EF050F3].",
+      "Encryption maintenance constraint: the supplied CPG guidance directs organizations to identify outdated or weak encryption, update it to sufficiently strong algorithms, and consider managing post-quantum implications, in addition to using properly configured SSL/TLS when technically feasible [E_23_534489D29C38B327]."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+    "evidence_gaps": [
+      "No exact regulatory_applicability evidence for the frozen jurisdiction is supplied; the region is JURISDICTION_MASKED_NO_LENS_SPECIFIC_EVIDENCE, so a DEPLOYMENT_SPECIFIC regional/legal feasibility direction cannot be grounded.",
+      "No deployment-specific evidence is supplied for the reference enterprise's existing cryptographic inventory, legacy algorithm usage, key-management maturity, access-control or audit capability, staffing, or resource capacity.",
+      "No supplied evidence addresses data sovereignty, cross-border data-transfer constraints, or jurisdiction-specific compliance obligations for the frozen region.",
+      "No supplied record directly connects the institutional encryption pathway or key-management governance to the specific insider-threat mechanism for the frozen threat pair."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The surviving GENERAL institutional direction is support rather than challenge because the supplied direction-carrying governance_enablement records establish relevant institutional pathways for the frozen CRYPTOGRAPHY action. The key-management record provides accountability/traceability and audit mechanisms for cryptographic key control [DE_DE08_031120C53EF050F3], and the CPG record frames effective encryption as a recommended performance outcome with a pathway to configure, update, and manage encryption [E_23_534489D29C38B327]. The supplied compliance_constraint record does create a real algorithm-transition burden, including disallowed or deprecated legacy encryption and acceptable AES [DE_DE09_6719137897848A9E], but the supplied evidence does not show that this burden makes institutional/regional deployment infeasible. Because the frozen region is masked and no regulatory_applicability evidence is supplied, a DEPLOYMENT_SPECIFIC regional/legal direction is not grounded; that missing narrower context does not erase the otherwise grounded GENERAL support direction.",
+    "stance": 1
+  },
+  "assessment_sha256": "ce7e07e68dd35eb2dc66aa6d6835c33142dacba2aaa05bf47210d74b46c0159a",
+  "checkpoint_sha256": "f5b830821dca3b150ab5a966798e44b7ee7a756e1ab1f464a853b7ed5c289ac7",
+  "created_at": "2026-12-25T12:18:17.834249+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "bf4661ac875feb1bfca11d4a773b332176a60180ba081b1ffe8db4b903cba319",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__us__cis_ig2__98ae760db0270f5d"
+    ],
+    "payload_sha256": "0656a05dd3b63301fc3f63aa8150a42b2f143647a7452b5ef90d6e3ea0186560",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 46,
+    "response_schema_sha256": "7ccb2cc5408cbecdbba5fe14804c6d911eadb3e00ae9d54a96c59cc1cf12bcc0",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 46,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "376052d5faa526b6cb54725c9741197177bb7005da4c73348f39d36b5ecaf627",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "98f363dee4f15c09ffc19fd3ce15fff64bb3b8a69bf606bcd0efecc8138cca52",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

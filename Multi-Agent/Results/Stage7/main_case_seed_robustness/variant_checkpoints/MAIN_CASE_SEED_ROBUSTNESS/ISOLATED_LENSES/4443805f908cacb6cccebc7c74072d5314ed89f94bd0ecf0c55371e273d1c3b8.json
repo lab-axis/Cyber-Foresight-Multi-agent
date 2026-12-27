@@ -1,0 +1,124 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-S1",
+        "evidence_ids": [
+          "AE04S_2674461DBC059388"
+        ],
+        "scope": "GENERAL",
+        "statement": "A curated action finding reports that a prototype cryptographic system is explicitly designed for insider-threat data leakage protection and includes context-based key generation and file marking, with the prototype passing most of the reported NIST randomness tests; this supports general technical feasibility for engineering cryptography for this threat model.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AE04C_F084D028D8E2AE06"
+        ],
+        "scope": "GENERAL",
+        "statement": "A curated action finding reports that insider-threat settings give authorized attackers stronger capabilities, including known- or chosen-plaintext-style attack opportunities, and that conventional encryption is not automatically sufficient; effectiveness depends on the cryptographic design and insider-access model.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility conclusion would require evidence that the chosen cryptographic construction is compatible with the exact local architecture, key-management/identity controls, integration points, and insider-access model.",
+      "The action should be evaluated only under the condition that it is not treated as conventional encryption alone, but as a specialized construction appropriate to the insider-threat access model described in TF-C1."
+    ],
+    "constraints": [
+      "TF-S1 is prototype-level evidence for an insider-threat data-leakage construction and does not establish broad production deployment, integration, operability, scalability, maintainability, or operational effectiveness across the 2025-2027 horizon.",
+      "TF-C1 makes feasibility conditional on a specialized cryptographic design and a matched insider-access model; generic or conventional cryptography cannot be assumed sufficient.",
+      "No deployment-specific compatibility conclusion can be drawn because exact local architecture, product/version, key-management infrastructure, integration points, and insider-access model are not supplied."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+    "evidence_gaps": [
+      "No supplied record establishes deployment, adoption, implementation, integration, or operational-effectiveness evidence for CRYPTOGRAPHY as an insider-threat mitigation during the frozen 2025-2027 window.",
+      "No supplied record specifies the exact local architecture, cryptographic key-management or identity infrastructure, data-handling integration points, scalability or maintainability constraints, or insider-access model required for a deployment-specific technical compatibility conclusion.",
+      "The jurisdiction is masked and no lens-specific jurisdictional technical evidence is supplied; therefore no region-specific feasibility adjustment is made."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "On balance, the supplied action-specific evidence supports general technical feasibility for CRYPTOGRAPHY against insider threat because AE04S_2674461DBC059388 directly reports a prototype cryptographic system designed for insider-threat data leakage, with reported context-based key generation, file marking, and passage of most reported NIST randomness tests. AE04C_F084D028D8E2AE06 materially qualifies this direction by stating that insider-threat settings give authorized attackers stronger capabilities and that conventional encryption is not automatically sufficient, so feasibility depends on specialized cryptographic design and a matched insider-access model. This limitation is treated as a condition on feasibility rather than evidence of infeasibility. Because the supplied records are prototype-level and do not establish deployment, integration, operability, scalability, maintainability, or exact local architecture fit, the assessment remains PARTIAL and no deployment-specific direction is made.",
+    "stance": 1
+  },
+  "assessment_sha256": "03c5d6a86abc4b1c8691a7368e438d7fe980da8d5e0a1ae8cc4ca0d3b0ca3a21",
+  "checkpoint_sha256": "4b5baf9103b1c706d6d09a45aeae669141ba64a4dc9f38a2ed8e8634439359ff",
+  "created_at": "2026-12-25T04:07:34.372125+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE04C_F084D028D8E2AE06",
+        "AE04S_2674461DBC059388",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "4443805f908cacb6cccebc7c74072d5314ed89f94bd0ecf0c55371e273d1c3b8",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__eu__cis_ig2__f3fd6cd9bf90d944",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__us__cis_ig2__d374108f130df77c"
+    ],
+    "payload_sha256": "389e8f636881810d77bd72701b6282716cf509753ebb04831e7eedc228c5ecfd",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "f5bae54638c7c06390dccefb71cf29b6ec66eec14aac147897f8564dfd509acc",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "a1e4b672b4da8eea416b11dd6f1907ead73e9ef4147b402c062439c83cd7190b",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "4cfe7323bf7d1186689782252dc4e9c1261fb816620a16f58a92df33e2456d41",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

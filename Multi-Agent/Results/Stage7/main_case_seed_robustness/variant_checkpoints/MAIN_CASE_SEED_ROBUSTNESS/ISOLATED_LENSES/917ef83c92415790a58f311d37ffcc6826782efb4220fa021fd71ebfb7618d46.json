@@ -1,0 +1,167 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TECH-SUPPORT-001",
+        "evidence_ids": [
+          "AE02S_61C8065AA576E7C5"
+        ],
+        "scope": "GENERAL",
+        "statement": "Anomaly-oriented malware detection has been directly evaluated on Android and reports high malware detection rates, including detection of temporally different and previously unseen APKs, demonstrating that anomaly-style behavioral detection can be implemented as an on-device malware defense.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TECH-CHALLENGE-001",
+        "evidence_ids": [
+          "AE02C_E333FEC17F65B4E1"
+        ],
+        "scope": "GENERAL",
+        "statement": "The same malware study identifies a direct deployment limitation: anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and the proposed design required feature reduction and server-side training before on-device use.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TECH-MATURITY-001",
+        "evidence_ids": [
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_0380E777894ACF9A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST manufacturing and ICS anomaly-detection materials describe operational deployment contexts, including commercially available products, expanded visibility, real-time alerting, detection of unauthorized configuration changes and file transfers, and configuration to receive packet streams in test environments.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TECH-LIMITATION-002",
+        "evidence_ids": [
+          "E_15_D3680C31BEE2C0F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST adversarial machine learning guidance documents poisoning of unsupervised learning models for clustering used in malware classification and network traffic anomaly detection, and separately documents evasion attacks for malware classification and network intrusion detection.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TECH-LIMITATION-003",
+        "evidence_ids": [
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA/ICS guidance describes host-based intrusion detection resource penalties and contrasts anomaly-based detection as able to deal with unknown threats while being subject to false negatives, sensitive to network device changes, and unpredictable in behavior.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TECH-EDGE-GAP-001",
+        "evidence_ids": [
+          "E_03_F1CA4CD00581F628"
+        ],
+        "scope": "GENERAL",
+        "statement": "Mandiant M-Trends reports a trend in which attackers accessed edge devices via vulnerabilities, including zero-days, deployed custom malware ecosystems, remained undetected for long periods, and where off-the-shelf security products typically will not support edge devices.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC technical feasibility conclusion would require confirmation of endpoint/resource constraints, network visibility, available data sources, and integration interfaces for anomaly detection.",
+      "If constrained devices are in scope, the deployment would require a resource-aware design, such as feature reduction, server-side training, or offloading, before on-device anomaly detection can be considered feasible.",
+      "If unsupervised learning or clustering is used, the deployment should include validation for model poisoning and data-integrity risks.",
+      "Before relying on the action, the environment should validate detection of previously unseen or temporally different malware and establish operational tolerance for false positives and false negatives."
+    ],
+    "constraints": [
+      "Anomaly-based malware detection is technically demonstrable, but on-device or constrained-device deployments may require feature reduction, server-side training, or offloading to meet resource limits.",
+      "Anomaly detection is operationally plausible in network and host monitoring contexts, but supplied maturity records are from manufacturing/ICS test and guidance contexts and do not prove effectiveness in this frozen enterprise.",
+      "Unsupervised anomaly-detection approaches may face adversarial poisoning risks, so model and data-integrity controls are relevant if such methods are selected.",
+      "Anomaly-based detection can be sensitive to environment changes and may produce false negatives or false positives, requiring tuning and operational validation.",
+      "Edge-device environments present a visibility gap, and off-the-shelf security products may not support those devices, which can limit detection coverage if such devices are in scope."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+    "evidence_gaps": [
+      "No supplied evidence specifies the frozen enterprise's exact architecture, endpoint types, network segmentation, device constraint levels, or edge-device population needed for a DEPLOYMENT_SPECIFIC feasibility conclusion.",
+      "No supplied evidence quantifies available log sources, packet visibility, existing SIEM/IDS/ICS integration, or whether the required data streams for anomaly detection are accessible.",
+      "No supplied evidence provides exact false-positive, false-negative, tuning, alert-volume, or maintenance-burden measurements for anomaly detection in this enterprise.",
+      "No supplied evidence identifies a specific product, product version, model architecture, or deployment configuration for ANOMALY DETECTION in this scenario.",
+      "No supplied evidence establishes whether the frozen enterprise has the specialized expertise needed to configure, tune, and maintain anomaly-detection controls.",
+      "No action-specific evidence demonstrates that anomaly detection specifically closes the edge-device custom-malware visibility gap described in E_03_F1CA4CD00581F628."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "On balance, the supplied records support the GENERAL technical feasibility of ANOMALY DETECTION for the frozen Malware threat. The direct technical-enablement record shows that anomaly-oriented malware detection has been implemented and evaluated with high detection rates, including previously unseen and temporally different Android APKs. This is a direct demonstration that the action is technically implementable for malware detection. Deployment-maturity records from NIST manufacturing and ICS materials further indicate that anomaly detection has been configured, integrated with packet streams, and used to detect activity such as file transfers in operational test contexts. These maturity records do not independently establish direction but support operability and integration plausibility.\n\nThe direct technical-limitation record challenges feasibility in a narrower way: anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and the studied design required feature reduction and server-side training before on-device use. This is a real technical constraint, but it does not establish infeasibility generally. It is most relevant if the frozen enterprise includes constrained endpoints or edge devices, which is not established by the supplied deployment context. Additional neutral records note adversarial poisoning risks for unsupervised clustering in network traffic anomaly detection, anomaly-detection sensitivity to changes and false negatives, resource penalties for host-based monitoring, and edge-device visibility gaps. These are material constraints and design considerations, but they are not directionally eligible to overturn the grounded support under the technical-feasibility contract.\n\nBecause the GENERAL direction is supported by action-specific technical-enablement evidence, and because the main challenge is a constrained-device deployment limitation rather than proof of general infeasibility, stance is +1. Evidence sufficiency is PARTIAL rather than SUFFICIENT because deployment-specific compatibility cannot be concluded without exact architecture, endpoint/resource constraints, visibility, integration interfaces, and product/model details. The missing deployment detail is kept as a gap and does not erase the grounded GENERAL direction.",
+    "stance": 1
+  },
+  "assessment_sha256": "d44983fbd41d84e7735d0310b2fc346238c72c592dd9d1f9da9ff7d5b5b37ba1",
+  "checkpoint_sha256": "00be55b68c41a588eef62c222b409c8bc79994609a27e2cc1f5b91c0ebb74f7f",
+  "created_at": "2026-12-25T03:29:41.399838+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE02C_E333FEC17F65B4E1",
+        "AE02S_61C8065AA576E7C5",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_0380E777894ACF9A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "917ef83c92415790a58f311d37ffcc6826782efb4220fa021fd71ebfb7618d46",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__eu__cis_ig2__7b3abb36d94e3682",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__us__cis_ig2__72ba6e0d3d843499"
+    ],
+    "payload_sha256": "e77e8944ad2f18475351594774f39c6a068dfce2618431d7c03708fb42d689c8",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "03165dfbbbed623db79f36e9f8f2456a9d56eeb41d5d3795653a5934d4e43248",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "0bd43f90aa983734cf92bca5f9d9b9f35d8d4a3ebe55a000a1a4e0e402dcbabe",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "d1ae1309d5121688f5ed2dde39da255965d15565123b5708f46fb3152398267b",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

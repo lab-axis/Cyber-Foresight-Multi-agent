@@ -1,0 +1,133 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-TECH-1",
+        "evidence_ids": [
+          "AE07S_C1EF15B9628497F0"
+        ],
+        "scope": "GENERAL",
+        "statement": "HTTPS/TLS is treated as a concrete countermeasure against interception-oriented session hijacking and as an important transport-layer control within a broader session-protection strategy, providing a general technical-enablement basis for feasibility.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-TECH-2",
+        "evidence_ids": [
+          "AE07C_9CBF5980D3BA474A"
+        ],
+        "scope": "GENERAL",
+        "statement": "Session tokens can still be stolen through XSS or malicious browser extensions after a secure transport channel exists, and several existing session protections remain ineffective against user-level malware, showing that HTTPS alone cannot cover all session-hijacking paths.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-TECH-3",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied deployment-maturity record documents planning, design, prototype, and phased-deployment context for an SSL VPN solution.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If full session-hijacking mitigation is required, controls must also address non-transport paths such as XSS, malicious browser extensions, and user-level malware; AE07C_9CBF5980D3BA474A establishes that HTTPS alone is insufficient for all paths.",
+      "A deployment-specific technical feasibility conclusion would require evidence of the actual local HTTPS/TLS implementation surface, certificate lifecycle management, network-path constraints, application/session-management controls, and the operational expertise/capacity to maintain them.",
+      "If HTTPS is scoped as one control within a broader session-protection strategy, the general technical-enablement basis applies; if HTTPS is scoped as the sole prevention mechanism, the supplied technical limitation must be treated as a material constraint."
+    ],
+    "constraints": [
+      "HTTPS/TLS should be scoped as a transport-layer control within a broader session-protection strategy, not as a standalone complete session-hijacking prevention measure; AE07C_9CBF5980D3BA474A states that HTTPS alone cannot cover all session-hijacking paths.",
+      "The general feasibility conclusion does not establish deployment-specific compatibility with exact local product, version, architecture, TLS termination, certificate lifecycle, network-path behavior, or application/session-management configuration.",
+      "DE_DE14_5FC183B8D7DD961A is used only as supplementary implementation/lifecycle context for an SSL VPN solution and is not the primary directional basis for PMT_HTTPS feasibility."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+    "evidence_gaps": [
+      "Missing: actual HTTPS/TLS deployment status, coverage, enforcement, or operational performance in the frozen enterprise environments.",
+      "Missing: exact local web/application stack, TLS termination points, certificate lifecycle management, network-path constraints, and application/session-management control inventory.",
+      "Missing: quantification of residual session-hijacking risk after HTTPS/TLS or the relative viability of non-transport hijacking paths in the specific environment.",
+      "Missing: deployment-specific scalability or maintainability evidence for HTTPS/TLS in the frozen multi-department enterprise IT context."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "TF-TECH-1 provides a grounded technical_enablement basis: the supplied action-specific record supports HTTPS/TLS as a concrete countermeasure against interception-oriented session hijacking and as an important transport-layer control within a broader session-protection strategy. TF-TECH-2 provides a grounded technical_limitation: HTTPS/TLS alone does not cover all session-hijacking paths because token theft can persist through XSS, malicious browser extensions, and user-level malware. TF-TECH-3 is supplementary deployment-maturity context for an SSL VPN solution and does not carry direction by itself. On balance, the general technical feasibility of adopting HTTPS/TLS as a transport-layer session-protection control is supported, but the action is only a partial mitigation and not a standalone complete session-hijacking prevention measure. The assessment remains GENERAL because the frozen context does not supply exact local architecture, product/version, TLS termination, certificate lifecycle, network-path, or application/session-management details needed for a DEPLOYMENT_SPECIFIC compatibility conclusion.",
+    "stance": 1
+  },
+  "assessment_sha256": "adfe60d98c6b71c4ab89b0be832bc9eaa63e58da695a857c1725acc439fed539",
+  "checkpoint_sha256": "64b613d99969b20e18703889a6d7cd84d15845d2e8fb093354b1d82609a682ff",
+  "created_at": "2026-12-25T07:55:11.642978+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE07C_9CBF5980D3BA474A",
+        "AE07S_C1EF15B9628497F0",
+        "DE_DE14_5FC183B8D7DD961A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "9ddb84e1ad68d8760e345466dd07139c53399cb8d06b55554b9f5655df3dbf09",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__eu__cis_ig2__fe2cfaabfe15ac22",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__us__cis_ig2__ca17874daf97b0d5"
+    ],
+    "payload_sha256": "d22e0a817aa1466cd49be10158df3f2da1e70c25f54437a8f0c3cfe75ea7bc35",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "861f8378e4d0c581dc1985dfd63b54984fc8f42accb084ab13c3a73c8240202e",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "fe6869f9d83d549ecd4f38517f6ce52690caa55971143340597fe1a41764c4f7",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "d500a931bbd2a4d5dce7a322c841c8b068d37936939318eea0fd4435c753aa58",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_C1",
+        "evidence_ids": [
+          "AE01S_6E6099FA4C2D13D4"
+        ],
+        "scope": "GENERAL",
+        "statement": "Action-specific DDoS experiments provide technical-enablement evidence that LLM-based DDoS detection is technically feasible in benchmark settings: few-shot and fine-tuned LLM variants detected DDoS traffic on CICIDS 2017 and an Urban IoT dataset, and fine-tuned variants reported roughly mid-90-percent accuracy while outperforming the compared MLP.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_C2",
+        "evidence_ids": [
+          "AE01C_A6798E23EEB1E487"
+        ],
+        "scope": "GENERAL",
+        "statement": "The same action-specific DDoS study does not establish turnkey production deployment: performance depended on prompt context or fine-tuning, few-shot results were materially weaker on the harder Urban IoT setting, and the evidence is benchmark-based rather than enterprise operational deployment evidence.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_C3",
+        "evidence_ids": [
+          "DE_DE02_CFF4EAB2C4BEC522",
+          "DE_DE15_7C1849B1FD93975C"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied deployment-maturity guidance describes lifecycle requirements for AI/GAI systems, including monitoring behavior and inputs, update management, information sharing, pre- and post-deployment feedback, and incident disclosure; under the supplied directional contract these records are deployment-maturity context rather than independent technical-enablement or technical-limitation evidence.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_C4",
+        "evidence_ids": [
+          "E_33_ADC8BC66D812799F"
+        ],
+        "scope": "GENERAL",
+        "statement": "The NLP/LLM Crossref publication-activity record reports cutoff-constrained security-related publication counts of 14 in 2021, 18 in 2022, 33 in 2023, and 87 in 2024, with an OLS slope of 23.4 works per year, and explicitly states that the record does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_C5",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen reference-enterprise profile is CIS IG2, described as an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, and the supplied profile record states that some IG2 safeguards depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_C6",
+        "evidence_ids": [
+          "E_02_066AFE8300EDCEBB",
+          "E_08_3453329306E149CB",
+          "E_04_892BBCAA3CE5CC92"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied DDoS threat records report DDoS-related context, including growth in median and percentile DDoS attack bits per second, distributed DNS Water Torture as a resource-exhaustion pattern, a known-exploited-vulnerability record for HTTP/2 Rapid Reset with mitigation guidance, and threat-index recommendations for DDoS mitigation readiness; these records contextualize the threat but do not directly establish an NLP/LLM mitigation-relation or control.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility conclusion would require exact local architecture, data availability, integration points, compute and latency constraints, and operational monitoring and update capabilities.",
+      "To move from benchmark support to production support, evidence of turnkey or enterprise operational deployment, integration, and maintainability would be required.",
+      "Because performance depended on prompt context or fine-tuning, any deployment-specific claim would require evidence that the necessary fine-tuning, prompt context, or model configuration is available and operable in the target environment.",
+      "Operational maintainability would require monitoring behavior and inputs, update management, information sharing, and incident-disclosure processes consistent with the supplied AI/GAI lifecycle guidance."
+    ],
+    "constraints": [
+      "Technical feasibility is assessed generally from action-specific technical_enablement and technical_limitation evidence; deployment-specific compatibility is not conclusively determined because exact local architecture, product, version, staffing, budget, and integration details are not supplied.",
+      "The supporting benchmark evidence is bounded to DDoS detection in CICIDS 2017 and an Urban IoT dataset and does not establish production deployment, integration, or enterprise operational effectiveness.",
+      "The challenge evidence is bounded by the study's documented limitations: dependence on prompt context or fine-tuning, materially weaker few-shot performance in the harder Urban IoT setting, and benchmark-based rather than enterprise operational deployment evidence.",
+      "Operability and maintainability would be conditioned by AI lifecycle requirements such as monitoring, update management, information sharing, and incident disclosure, but those requirements do not by themselves determine feasibility direction.",
+      "The CIS IG2 profile adds enterprise complexity and specialized-expertise context, but it does not establish NLP/LLM effectiveness, implementation burden, or regulatory obligation."
+    ],
+    "decision_object_id": "contextual__decision__main__ddos__nlp_llm__pmt_nlp_llm__f058f44d68a13272__kr__cis_ig2__5ed48aebe577ad79",
+    "evidence_gaps": [
+      "Exact target network architecture, data sources, logging and inference integration points, compute and storage constraints, model-serving latency, and fine-tuning data availability are missing and are required for a deployment-specific technical compatibility conclusion.",
+      "No supplied action-specific evidence establishes production deployment, enterprise operational deployment, integration, scalability, or maintainability of NLP/LLM DDoS controls beyond benchmark detection experiments.",
+      "No supplied record directly links the DDoS threat records to NLP/LLM as an implemented mitigation control rather than a detection technique.",
+      "No jurisdiction-specific technical evidence is supplied in this masked equivalence-class payload, so no region-driven technical feasibility direction is assessed."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific technical evidence is mixed. AE01S_6E6099FA4C2D13D4 supports general technical feasibility by showing benchmark-based LLM DDoS detection capability, including fine-tuned variants detecting DDoS traffic and outperforming a compared MLP baseline. AE01C_A6798E23EEB1E487 challenges technical feasibility by showing that the same DDoS study does not establish turnkey production deployment, depends on prompt context or fine-tuning, performs more weakly in a harder setting for few-shot variants, and is benchmark-based rather than enterprise operational deployment evidence. Deployment-maturity records and the CIS IG2 profile provide operational and enterprise-complexity context but do not by themselves establish a deployment-specific technical direction. Because one grounded technical-enablement direction and one grounded technical-limitation direction both survive, and no supplied record resolves production deployment or exact local architecture, the technical feasibility assessment is mixed rather than clearly supported or materially infeasible.",
+    "stance": 0
+  },
+  "assessment_sha256": "2749203c5ce7a709be1dad647abba80a8d4cda9f1ab958d0ebd13de6e0eccdfd",
+  "checkpoint_sha256": "306e8aacd6bd85a8cecb382f07f98d58d60bf465411cc3fe31e7d4f3eba6893a",
+  "created_at": "2026-12-25T08:00:35.262196+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__ddos__nlp_llm",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE01C_A6798E23EEB1E487",
+        "AE01S_6E6099FA4C2D13D4",
+        "DE_DE02_CFF4EAB2C4BEC522",
+        "DE_DE15_7C1849B1FD93975C"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "36a27e1ffcf11f2d26009cdc29fa4105880c932ffe118758d24e4a4950a10927",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ddos__nlp_llm__pmt_nlp_llm__f058f44d68a13272__kr__cis_ig2__5ed48aebe577ad79",
+      "contextual__decision__main__ddos__nlp_llm__pmt_nlp_llm__f058f44d68a13272__eu__cis_ig2__560f1ead343e1919",
+      "contextual__decision__main__ddos__nlp_llm__pmt_nlp_llm__f058f44d68a13272__us__cis_ig2__fec82e228776b427"
+    ],
+    "payload_sha256": "95da2dcd55814083eac83f601b9407cebe0e6d417784cd860d98daa681ea31ea",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "c6d8d15eff2dc126a44149d193ae6382ee5550c83a414fce38f61c579c5bf97c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "401bc1677848243db55d746a426e60e55a0fad1a8d11390700cf7c441ee14fae",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "9fd1b9042e43481a5c05a654a4edab6d381f5926bd7d14dc92e6cff729283c70",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

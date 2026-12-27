@@ -1,0 +1,164 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_C1",
+        "evidence_ids": [
+          "DE_DE11_1E4AAE06CC3795D7"
+        ],
+        "scope": "GENERAL",
+        "statement": "A directionally eligible governance_enablement record describes access-control governance mechanisms: local access policies in a federated enterprise should reflect enterprise policy, attribute service providers need to document attribute definitions and meanings, and procedures for communicating access denials and errors should be established.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_C2",
+        "evidence_ids": [
+          "DE_DE12_E6F93E4AB8722379"
+        ],
+        "scope": "GENERAL",
+        "statement": "A directionally eligible governance_enablement record describes a zero-trust policy enforcement point that enables, monitors, and terminates subject-resource connections, and describes an industry compliance system that holds policy rules for regulatory regimes, supporting governance and regulatory compatibility for access decisions.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_C3",
+        "evidence_ids": [
+          "DE_DE17_567DDA7CFBC62829"
+        ],
+        "scope": "GENERAL",
+        "statement": "A directionally eligible governance_enablement record defines governance as the definition and enforcement of cybersecurity policies, procedures, and processes to manage enterprise security risk and fulfill the cited federal requirements in an agency zero-trust context.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_C4",
+        "evidence_ids": [
+          "DE_DE13_055FC5E35FA61DD5"
+        ],
+        "scope": "GENERAL",
+        "statement": "A directionally eligible compliance_constraint record imposes session and access-token requirements, including HTTPS-only cookie tagging, minimum hostname and path scoping, session timeout behavior, and prohibition on fallback to insecure transport after authentication.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_C5",
+        "evidence_ids": [
+          "E_31_96F42990F3AEAC86"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "An EU primary-law record states that, for essential and important entities, cybersecurity risk-management measures should address human resources security and include appropriate access control policies.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR_C6",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen standardized reference-enterprise profile is CIS IG2, described as a multi-department enterprise with personnel responsible for managing and protecting IT infrastructure, where some safeguards address increased operational complexity and may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If the frozen enterprise is confirmed to be an essential or important entity under E_31_96F42990F3AEAC86, its access-control policy should be assessed against that EU primary-law context.",
+      "If attribute-based or federated access control is used, the enterprise policy alignment, attribute documentation, and access-failure procedures identified in IR_C1 should be established.",
+      "If zero-trust policy enforcement is used, the policy-enforcement monitoring, termination, and compliance policy integration described in IR_C2 should be present.",
+      "If session or token-based access control is used, the session and token constraints identified in IR_C4 should be met."
+    ],
+    "constraints": [
+      "Session and access-token implementations would need to satisfy the mandatory and recommended session-handling requirements identified in IR_C4 if such mechanisms are used.",
+      "The EU primary-law context in IR_C5 is limited to essential and important entities as described in the cited record; organization-specific applicability is not confirmed for the frozen CIS IG2 reference enterprise.",
+      "The frozen scenario explicitly does not introduce numeric budget, staffing, vendor, product, architecture, or ROI assumptions, so institutional feasibility cannot be grounded in exact resourcing or procurement facts."
+    ],
+    "decision_object_id": "contextual__decision__main__targeted_attack__access_control__pmt_access_control__11b0c5ab575f7567__eu__cis_ig2__9a6841f1c75b18d9",
+    "evidence_gaps": [
+      "No supplied record confirms whether the frozen CIS IG2 reference enterprise is an essential or important entity under E_31_96F42990F3AEAC86.",
+      "No supplied record establishes EU-specific data-sovereignty, cross-border, or regulatory compliance-burden constraints for PMT_ACCESS_CONTROL in the frozen scenario.",
+      "No supplied record confirms organization-specific governance ownership, policy integration, or institutional capacity for implementing access-control measures in the frozen EU scenario."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied records contain GENERAL institutional enablement pathways for access control: enterprise policy alignment, attribute and exception-handling governance, policy-enforcement architecture, and governance definition/enforcement. The supplied records also contain one GENERAL compliance constraint concerning session and token security handling. The EU primary-law record supplies regional context that access control policies are relevant for essential and important entities, but it does not establish that the frozen CIS IG2 reference enterprise is within that EU scope. Because no deployment-specific EU legal applicability or EU-specific compliance burden is confirmed, the grounded GENERAL direction is supportive, while deployment-specific EU feasibility remains conditional.",
+    "stance": 1
+  },
+  "assessment_sha256": "fda49ebe8ed64737cd485677531943d7df77d19bebb99a7ca80a85de5a6794b8",
+  "checkpoint_sha256": "1be1259c5df0b674c792cbde916fd6c5715d2f3de80a1559a31087d31b899338",
+  "created_at": "2026-12-25T09:58:40.189963+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__targeted_attack__access_control",
+    "equivalence_key": [
+      "JURISDICTION_BOUND",
+      "EU",
+      [
+        "DE_DE11_1E4AAE06CC3795D7",
+        "DE_DE12_E6F93E4AB8722379",
+        "DE_DE13_055FC5E35FA61DD5",
+        "DE_DE17_567DDA7CFBC62829",
+        "E_31_52DCE9554453ADEF",
+        "E_31_96F42990F3AEAC86"
+      ],
+      [
+        "E_31_52DCE9554453ADEF",
+        "E_31_96F42990F3AEAC86"
+      ],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "1ba7f6b17e1eef9df55844b903f652f6569f2ab519781cac1aa94ea0be6539a8",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__11b0c5ab575f7567__eu__cis_ig2__9a6841f1c75b18d9"
+    ],
+    "payload_sha256": "a66e02bd7148156c11390616eccab313d2afbb2d8bcabf7840f45b86a99b4b40",
+    "payload_transform_id": null,
+    "prompt_variant": "P3_DECISION_FIRST",
+    "repeat_index": 44,
+    "response_schema_sha256": "aca98e2635a038c811518ddf41a63c0c7cdb570bb22d6e2c9c7ef1de99459a6c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "037517236fe187054d2187f71fbb64e69e12899c152b2f7ff714e0e83899bece",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "ea89ee1d6c3cf4b5a1c1dc25de57115b90ca575b2b052c3d0029347648478aa4",
+    "variant_id": "P3_DECISION_FIRST"
+  }
+}

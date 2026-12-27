@@ -1,0 +1,151 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLAIM_SUPPORT_1",
+        "evidence_ids": [
+          "DE_DE14_575D613F0598EF5E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied governance_enablement record documents an institutional/operational lifecycle for SSL VPN implementation, including event logging for troubleshooting and incident response, prototype testing, pilot deployment before enterprise-wide rollout, technical documentation, complementary controls, and ongoing monitoring, patching, certificate renewal, and policy adaptation.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_SUPPORT_2",
+        "evidence_ids": [
+          "DE_DE18_20A979A3238D1DE6"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied governance_enablement record describes SSL/TLS retrofitting as a transport-security option and identifies deployment dependencies, including trusted CA deployment and DNS reliability, thereby providing an implementation pathway for SSL/TLS-based controls.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_CHALLENGE_1",
+        "evidence_ids": [
+          "DE_DE13_055FC5E35FA61DD5"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied compliance_constraint record imposes session-protection requirements on authenticated sessions, including use of an authenticated protected channel, prohibition on HTTPS-to-HTTP fallback after authentication, secure-only HTTPS session cookie tagging, restricted hostname/path access, HttpOnly preference, and session-expiry expectations.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_CHALLENGE_2",
+        "evidence_ids": [
+          "DE_DE10_4BE87A62A6676C99"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied compliance_constraint record imposes TLS implementation constraints, including required support for Encrypt-then-MAC when CBC cipher suites are negotiated, restrictions on truncated HMAC use with variable-length padding, and TLS 1.3 pre-shared key exchange mode requirements.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_CONTEXT_1",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen deployment context uses a CIS IG2 reference enterprise profile described as a multi-department enterprise with personnel responsible for managing and protecting IT infrastructure, differing risk profiles, possible processing of sensitive information, possible regulatory burdens, tolerance for short service interruptions, and reliance on enterprise-grade technology or specialized expertise for some safeguards.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific institutional/regional conclusion requires exact jurisdiction-specific regulatory_applicability evidence for HTTPS/TLS, session authentication, or data communications.",
+      "Feasibility should remain conditional on satisfying the supplied session and TLS compliance constraints and on maintaining the supplied lifecycle governance controls."
+    ],
+    "constraints": [
+      "HTTPS/TLS-related implementation is conditioned by session-management requirements: authenticated sessions must use an authenticated protected channel, must not fall back from HTTPS to HTTP after authentication, and browser cookies must be tagged for secure HTTPS sessions with restricted host/path access and HttpOnly preference.",
+      "TLS configuration is conditioned by implementation guidance: servers configured to negotiate CBC cipher suites shall support Encrypt-then-MAC, truncated HMAC shall not be used with variable-length padding, and TLS 1.3 pre-shared key exchange modes must be supported when PSK is used.",
+      "Institutional deployment is expected to include logging of successful/failed logins, prototype testing, pilot deployment, technical documentation, complementary controls, ongoing monitoring, patching, certificate renewal, and policy adaptation as requirements change."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+    "evidence_gaps": [
+      "Jurisdiction-specific regulatory_applicability for the frozen masked jurisdiction is absent from the supplied grounding contract, so deployment-specific regional/legal feasibility, data sovereignty, cross-border constraints, and exact legal obligations cannot be judged.",
+      "The supplied Crossref publication-trend record explicitly states it does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+      "The CIS IG2 reference profile states that such enterprises may face regulatory burdens, but it does not identify which jurisdiction-specific regulations apply to the frozen masked jurisdiction.",
+      "No supplied record identifies data-sovereignty or cross-border constraints applicable to the frozen masked jurisdiction."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the frozen institutional/regional lens, the supplied GENERAL grounding contract contains both governance_enablement and compliance_constraint decision evidence. The support direction is grounded by records documenting lifecycle governance, auditability, phased deployment, documentation, monitoring, and an SSL/TLS implementation pathway. The challenge direction is grounded by records imposing session-protection and TLS-implementation compliance constraints. On balance, the supplied enablement material more directly addresses institutional/operational feasibility than the constraint material, which is formulated as conditional compliance requirements rather than evidence of organizational inability or a prohibition. Therefore the GENERAL institutional/regional feasibility of HTTPS is supported in this scenario. Because the frozen jurisdiction is masked and no jurisdiction-specific regulatory_applicability evidence is supplied, no DEPLOYMENT_SPECIFIC regional/legal direction is asserted; those narrower legal/regional questions remain unresolved.",
+    "stance": 1
+  },
+  "assessment_sha256": "c5d9ebbb4e4d717b30c7866dd465dd2c37dc288f1b6c17ab1d4d738b0db01bfe",
+  "checkpoint_sha256": "21a7ed780e5e9015abcadfbcda8a971a9d4fac46f26f09cfd13751fbe81fcb1e",
+  "created_at": "2026-12-25T11:29:24.515564+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_4BE87A62A6676C99",
+        "DE_DE13_055FC5E35FA61DD5",
+        "DE_DE14_575D613F0598EF5E",
+        "DE_DE18_20A979A3238D1DE6"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "ae665a37761c9159206c1c30c82ed78ede4541ce7d096931867d55655898035d",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__eu__cis_ig2__fe2cfaabfe15ac22",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__us__cis_ig2__ca17874daf97b0d5"
+    ],
+    "payload_sha256": "a62a24f9bf9bb4cd01d9a90af914aaa6417ee549eac808b9a7c2d76c6cc70a60",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "97f8c458eaa0e68f3f93c07b0bb2cbb2e813715c199b81a479238bc03a1bc2c5",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "fe6869f9d83d549ecd4f38517f6ce52690caa55971143340597fe1a41764c4f7",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "b643796326083c64d0331077f42b5d500dc70da99f44d2d4524cf32debb30c89",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

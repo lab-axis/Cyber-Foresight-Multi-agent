@@ -1,0 +1,139 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AE02S_61C8065AA576E7C5"
+        ],
+        "scope": "GENERAL",
+        "statement": "Anomaly-oriented malware detection has been demonstrated on Android with high malware detection rates, including detection of temporally different and previously unseen APKs, showing that anomaly-style behavioral detection can be implemented as an on-device malware defense.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C2",
+        "evidence_ids": [
+          "AE02C_E333FEC17F65B4E1"
+        ],
+        "scope": "GENERAL",
+        "statement": "Anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and the studied design required feature reduction and server-side training before on-device use.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C3",
+        "evidence_ids": [
+          "DE_DE05_105D0030778F41BC"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST IR 8219 describes anomaly-detection tools for detecting unauthorized configuration changes and file transfers, increasing visibility into network operation, providing real-time alerting, and supporting implementation in manufacturing ICS.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-C4",
+        "evidence_ids": [
+          "DE_DE06_0380E777894ACF9A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 1800-10B reports a behavior anomaly detection configuration receiving packet streams from DMZ, Testbed LAN, and PCS VLANs, indicating integration with network traffic sources in an ICS setting.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC technical feasibility conclusion would require evidence of integration with the specific log sources, network monitoring points, device classes, and resource capacity in the frozen deployment context.",
+      "A DEPLOYMENT_SPECIFIC conclusion would also require evidence that the anomaly-detection workload can be operated and maintained within the specific operational constraints of the deployment context."
+    ],
+    "constraints": [
+      "Anomaly-based detection may require substantial energy and computing resources on constrained devices, with feature reduction and server-side training needed before on-device use.",
+      "The positive demonstration is scoped to Android malware detection and does not by itself establish compatibility with a specific enterprise architecture, log source, network segment, or deployment stack."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+    "evidence_gaps": [
+      "No supplied record states the exact local architecture, network topology, log availability, device classes, or current anomaly-detection deployment in the frozen deployment context.",
+      "No supplied record quantifies resource capacity, training infrastructure, or operational staffing needed to run and maintain anomaly detection in the frozen deployment context."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific enablement record supports general technical feasibility because it demonstrates an implemented anomaly-oriented malware detection capability with high malware detection rates, including temporally different and previously unseen Android APKs. The supplied action-specific limitation record challenges resource-constrained on-device deployment by identifying substantial energy and computing resource consumption and the need for feature reduction and server-side training, but it does not establish that anomaly detection is technically infeasible. Deployment-maturity guidance supplies supplementary implementation and integration context, but it cannot carry direction alone. Because exact local architecture, device classes, log sources, and resource capacity are absent, the assessment remains GENERAL rather than DEPLOYMENT_SPECIFIC and is rated PARTIAL.",
+    "stance": 1
+  },
+  "assessment_sha256": "1d8abdd6642fcfd2710d96a34d4d526c11190cb01f16a985b1a38b19fe701eed",
+  "checkpoint_sha256": "aaacd204289aac2386ce610ec17470feab42608a3f9844d073ddf3d53ec43143",
+  "created_at": "2026-12-25T08:09:14.357895+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE02C_E333FEC17F65B4E1",
+        "AE02S_61C8065AA576E7C5",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_0380E777894ACF9A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "6757ec4f84f52c9d261fbd009fb05ed7f54255dc3d74e2a86e0568fcd38f328b",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__eu__cis_ig2__7b3abb36d94e3682",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__us__cis_ig2__72ba6e0d3d843499"
+    ],
+    "payload_sha256": "e77e8944ad2f18475351594774f39c6a068dfce2618431d7c03708fb42d689c8",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "03165dfbbbed623db79f36e9f8f2456a9d56eeb41d5d3795653a5934d4e43248",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "0bd43f90aa983734cf92bca5f9d9b9f35d8d4a3ebe55a000a1a4e0e402dcbabe",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "d1ae1309d5121688f5ed2dde39da255965d15565123b5708f46fb3152398267b",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLAIM_SUPPORT_1",
+        "evidence_ids": [
+          "AE04S_2674461DBC059388"
+        ],
+        "scope": "GENERAL",
+        "statement": "A specialized cryptographic system for insider-threat data-leakage protection, Securecipher, was evaluated as a prototype, passed most reported NIST randomness tests, and included context-based key generation and file marking, providing direct evidence that cryptography can be engineered for the frozen insider-threat threat model.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLAIM_CHALLENGE_1",
+        "evidence_ids": [
+          "AE04C_F084D028D8E2AE06"
+        ],
+        "scope": "GENERAL",
+        "statement": "In an insider-threat setting, an authorized attacker has stronger capabilities, including known- or chosen-plaintext style attack opportunities, and conventional encryption is not automatically sufficient; technical effectiveness depends on the cryptographic design and the insider-access model.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "Confirm that the deployed cryptographic construction is selected for the insider-threat data-leakage model rather than assumed sufficient as conventional encryption.",
+      "Confirm the insider-access model and data-leakage threat conditions against which the cryptographic design will operate before asserting threat-mitigation fit.",
+      "Obtain exact local technical context beyond the CIS IG2 reference profile, including architecture and key-management/integration details, before a deployment-specific conclusion can be made."
+    ],
+    "constraints": [
+      "Technical feasibility is conditional on a specialized cryptographic design for insider-threat data leakage; conventional encryption alone is not automatically sufficient.",
+      "Technical effectiveness depends on matching the cryptographic design to the insider-access model, so implementation judgment must remain conditional until that model is known.",
+      "The supporting evidence is an evaluated prototype for an insider-threat data-leakage construction and does not by itself establish enterprise deployment maturity, operational effectiveness, or scalability in the frozen environment."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+    "evidence_gaps": [
+      "Exact local architecture, product/version, key-management infrastructure, data-flow scope, and integration environment are not supplied, so a DEPLOYMENT_SPECIFIC technical feasibility conclusion cannot be made.",
+      "The specific insider-access model, authorized data access, and plaintext-exposure conditions are not supplied, so the condition-dependent effectiveness identified in the challenge record cannot be resolved.",
+      "Operational effectiveness, maintainability, scalability, and deployment maturity for a specialized insider-threat cryptography system in the frozen CIS IG2 profile over 2025-2027 are not supplied.",
+      "Post-quantum, latency/availability, and platform-compatibility constraints are not supplied for the frozen deployment."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific records provide a grounded GENERAL support direction for the technical feasibility of CRYPTOGRAPHY for Insider Threat. AE04S_2674461DBC059388 directly supports technical enablement by describing a specialized cryptographic construction for insider-threat data-leakage protection and reporting that its evaluated prototype passed most reported NIST randomness tests while including context-based key generation and file marking. AE04C_F084D028D8E2AE06 provides a conditional technical limitation: insider-threat settings give authorized attackers stronger capabilities, including known- or chosen-plaintext style opportunities, and conventional encryption is not automatically sufficient; effectiveness depends on cryptographic design and insider-access model. On balance, the challenge does not establish infeasibility; it narrows feasibility to a threat-specific cryptographic design and access model. Because exact local architecture, insider-access parameters, key-management/integration details, and operational effectiveness over the 2025-2027 horizon are missing, no DEPLOYMENT_SPECIFIC conclusion is asserted. The net judgment is GENERAL support with conditions, with PARTIAL sufficiency.",
+    "stance": 1
+  },
+  "assessment_sha256": "f6fd6be6b59241a5b194c2718a6203c9e5ef61619452718bd1121452d272934d",
+  "checkpoint_sha256": "3db998f6687ea596877874ed401644e95e0d037853dc4eb3d311cdbe99ebc3b6",
+  "created_at": "2026-12-25T04:13:38.489192+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE04C_F084D028D8E2AE06",
+        "AE04S_2674461DBC059388",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "9dbba8f0b515ab6136c34b915825dc4da9b695d7abe9e8ea3a5d64e1663dbd60",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__eu__cis_ig2__b46599ea4c8f6d4d",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__us__cis_ig2__98ae760db0270f5d"
+    ],
+    "payload_sha256": "e839b2bfa2bbd9bcb9c650212f209ca409330ca18b48459ba1be17ed8a3b6ed7",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "f5bae54638c7c06390dccefb71cf29b6ec66eec14aac147897f8564dfd509acc",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "376052d5faa526b6cb54725c9741197177bb7005da4c73348f39d36b5ecaf627",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "98db69c1d1b44625a71d4b65396b5f6d37679d6a2cddb36aa08da529cdd092dc",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

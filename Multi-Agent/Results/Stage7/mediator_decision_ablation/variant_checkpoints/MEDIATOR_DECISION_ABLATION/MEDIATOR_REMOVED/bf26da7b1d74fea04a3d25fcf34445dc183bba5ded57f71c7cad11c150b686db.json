@@ -1,0 +1,146 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_GEN_SUP_001",
+        "evidence_ids": [
+          "AE03S_C5AF41A880A404C2"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied action-specific technical-enablement record states that CipherTrace directly uses cryptographic-primitive analysis against ransomware, identifies cipher classes, extracts cryptographic keys or state from execution traces across evaluated ransomware specimens, and shows that cryptographic analysis can materially support ransomware neutralization and reverse engineering.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_CHA_001",
+        "evidence_ids": [
+          "AE03C_E5522A35F4981027"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied action-specific technical-limitation record states that ransomware can deliberately alter the observable entropy pattern of its cryptographic operations to evade detectors that treat high entropy as the key signal, and that cryptography-related detection is not universally robust and that some existing approaches impose nontrivial computational cost.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_NEU_001",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied decision-guidance records describe TLS/SSL as providing application-level confidentiality, integrity, and authentication through encryption, with algorithm negotiation, key exchange, and certificate-based authentication options; they also describe IPSec transport/tunnel modes, ISAKMP key negotiation, encryption based on data sensitivity, and NIST configuration references.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_GEN_NEU_002",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied CPG record treats properly configured and up-to-date SSL/TLS as a deployable encryption practice when technically feasible, recommends planning to identify and update outdated or weak encryption to sufficiently strong algorithms, notes consideration of post-quantum implications, and states that OT encryption is used when feasible to minimize latency and availability impact.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC support conclusion would require supplied evidence that cryptographic controls integrate with the frozen CIS IG2 reference-enterprise IT environment, including key-management, algorithm suitability, performance, and OT latency/availability constraints.",
+      "If entropy-based cryptographic detection is used, the feasibility conclusion must be conditional on supplied evidence that detection remains robust against entropy-altering ransomware variants and that computational cost is operationally acceptable.",
+      "The GENERAL support should remain limited to the cited cryptographic-analysis/neutralization capability unless supplied evidence shows the same capability is implementable and maintainable as a standing organizational ransomware safeguard."
+    ],
+    "constraints": [
+      "Cryptographic countermeasures should not be assumed to be universally detectable or robust; supplied evidence states that ransomware can alter observable entropy patterns to evade entropy-based detectors.",
+      "Operability is constrained by nontrivial computational cost in some supplied cryptography-related detection approaches.",
+      "Encryption deployment is explicitly conditioned by technical feasibility, weak/outdated algorithm remediation, and OT latency/availability considerations in the supplied guidance.",
+      "Deployment-specific feasibility is constrained by missing exact architecture, integration, key-management, performance, and scalability evidence for the frozen CIS IG2 reference-enterprise context."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+    "evidence_gaps": [
+      "No supplied record provides the exact enterprise architecture, current cryptographic inventory, key-management design, product/version, integration points, or performance baseline needed for a DEPLOYMENT_SPECIFIC technical feasibility conclusion.",
+      "No supplied record demonstrates maintainability, scalability, or operational adoption of cryptographic anti-ransomware controls across the full 2025-2027 forecast horizon.",
+      "No supplied record resolves whether the cited cryptographic-analysis enablement is deployable as a standing organizational mitigation rather than primarily as a reverse-engineering or neutralization capability.",
+      "No supplied record links the publication-activity record E_33_CDE0F421E4D797ED to deployment maturity, operational effectiveness, or causal mitigation effectiveness against ransomware; that record explicitly disclaims those inferences."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "Under the supplied directional_grounding_contract, the GENERAL SUPPORTS_FEASIBILITY direction is grounded by technical_enablement record AE03S_C5AF41A880A404C2, which directly states that cryptographic-primitive analysis can materially support ransomware neutralization and reverse engineering across evaluated ransomware specimens. The GENERAL CHALLENGES_FEASIBILITY direction is grounded by technical_limitation record AE03C_E5522A35F4981027, which directly states that ransomware can alter observable entropy patterns to evade entropy-based detectors and that cryptography-related detection is not universally robust, with some approaches imposing nontrivial computational cost. Deployment-maturity records DE_DE18_EAA59A9B7CEAD276, DE_DE18_CDC975345637E009, and E_23_534489D29C38B327 are neutral implementation context only and cannot create or reverse direction. On balance, the direct action-specific enablement is a stronger feasibility signal than the narrower detection limitation, supporting a +1 GENERAL stance. Sufficiency is PARTIAL because exact architecture, integration, key-management, performance, scalability, and operational adoption evidence needed for a DEPLOYMENT_SPECIFIC conclusion are missing.",
+    "stance": 1
+  },
+  "assessment_sha256": "a7a8d74f0a8ef33bf507b39e25dfac2fa2120171fcc7ae5bd9179bf566cd6338",
+  "checkpoint_sha256": "8574f50a2376a063a546a9c99e886806ff12ef9214fe3bf7c62407bf59b61cdb",
+  "created_at": "2026-12-25T08:25:49.207697+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE03C_E5522A35F4981027",
+        "AE03S_C5AF41A880A404C2",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "bf26da7b1d74fea04a3d25fcf34445dc183bba5ded57f71c7cad11c150b686db",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__eu__cis_ig2__a6509fcb19df1610",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__us__cis_ig2__502a27c7eef5198e"
+    ],
+    "payload_sha256": "6a989db382af61a8b648f64ab6c054232c207ca33c89a86143bc6bffc1624c64",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "90e44c5022b58d5deafe69c799889679bb546f899367d7e03ea79534b067ad2c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e84360d50a70c15bc328bd33eec63071fbd106eebab394bf5c141cd4cb3eab05",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "59fb4429dfab25e16910b7a2cd58addffbd3b833d7d2058ee7081a47015ff9ba",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

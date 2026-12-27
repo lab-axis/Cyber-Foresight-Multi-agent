@@ -1,0 +1,123 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLM_1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied records provide GENERAL governance enablement for CRYPTOGRAPHY by describing key-management accountability and traceability mechanisms and by providing a recommended encryption implementation pathway for properly configured and up-to-date SSL/TLS, including planning for outdated or weak encryption and post-quantum implications.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLM_2",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied algorithm-transition record establishes a GENERAL compliance constraint by designating two-key TDEA encryption as disallowed, three-key TDEA encryption as deprecated through 2023 and disallowed after 2023 unless specifically allowed, Skipjack encryption as disallowed, and AES-128, AES-192, and AES-256 as acceptable, which can constrain cryptographic algorithm selection and implementation choices.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific institutional/regional feasibility conclusion should be deferred until exact jurisdiction-specific regulatory applicability evidence is supplied for the frozen scenario.",
+      "Before treating DE_DE09_6719137897848A9E as a binding implementation burden, confirm that its algorithm-status requirements apply to the frozen jurisdiction and the organization's existing cryptographic mechanisms.",
+      "Before concluding full institutional feasibility, confirm that key-management accountability and traceability controls, together with the recommended encryption planning pathway, can be adopted within the organization's governance and audit processes."
+    ],
+    "constraints": [
+      "Cryptographic key management should preserve accountability and traceability for authorized key generation, access, destruction, and use, including audit-log review, as described in DE_DE08_031120C53EF050F3.",
+      "Encryption deployment should use properly configured and up-to-date SSL/TLS when technically feasible and should include planning for outdated or weak encryption and post-quantum implications, as described in E_23_534489D29C38B327.",
+      "Algorithm selection should account for the supplied approval statuses, including disallowed or restricted legacy encryption algorithms and acceptable AES variants, where those statuses are applicable, as described in DE_DE09_6719137897848A9E."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+    "evidence_gaps": [
+      "No supplied record establishes regulatory_applicability for the frozen masked jurisdiction, which is required for a DEPLOYMENT_SPECIFIC institutional/regional direction under the directional grounding contract.",
+      "No supplied record establishes the frozen enterprise's current cryptographic algorithm inventory, key-management practices, or whether disallowed or deprecated algorithms are in use.",
+      "No supplied record establishes jurisdiction-specific compliance obligations, data-sovereignty constraints, cross-border constraints, or exact implementation burden for the frozen masked jurisdiction."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Inventory of the directionally eligible institutional/regional records: DE_DE08_031120C53EF050F3 can support governance_enablement by describing key-management accountability, traceability, and audit-log review; it cannot establish masked-jurisdiction regulatory applicability, exact implementation burden, cost, staffing, or ransomware-specific mitigation effectiveness. E_23_534489D29C38B327 can support governance_enablement by describing a recommended encryption implementation pathway involving properly configured and up-to-date SSL/TLS when technically feasible and planning for outdated or weak encryption and post-quantum implications; it cannot establish legal obligation, jurisdiction-specific applicability, deployment maturity, or realized effectiveness. DE_DE09_6719137897848A9E can support compliance_constraint by stating cryptographic algorithm approval statuses, including disallowed, legacy-use, deprecated, and acceptable categories; it cannot establish that the frozen enterprise currently uses affected algorithms, that transition is required, or that compliance is materially infeasible. The frozen region is masked and the contract provides no regulatory_applicability evidence for a deployment-specific direction, so only a GENERAL institutional/regional direction can be grounded. The support records directly provide governance and auditability pathways for CRYPTOGRAPHY. The challenge record establishes bounded compliance constraints on algorithm selection, but without current-use evidence, jurisdiction-specific applicability, or evidence of material infeasibility, it does not outweigh the grounded enablement. Therefore GENERAL institutional feasibility is supported, while deployment-specific regional feasibility remains unresolved.",
+    "stance": 1
+  },
+  "assessment_sha256": "396318fac6a8b7dd25743440d5e469c2ace26dc66d0d15408927ebe0b977de45",
+  "checkpoint_sha256": "18954af3e704c0054b8037ac72a05a4fc6cc112dd11ad1d69060e0d7dae9ac67",
+  "created_at": "2026-12-25T03:53:49.901602+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "154a19d96af6f8e7e4cc4e5b133684e5c1127ea2d07bf63dbd1a0145f622e157",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__us__cis_ig2__11885d6e5dd87a51"
+    ],
+    "payload_sha256": "aee60b42212bd31a6f867fa30073d79b211d428ab7ebe0d17543736734714ca5",
+    "payload_transform_id": null,
+    "prompt_variant": "P2_EVIDENCE_FIRST",
+    "repeat_index": 42,
+    "response_schema_sha256": "cb8f97f1a80e2a0fb9296704a764151bf550e9b3d2aa11ffeeee7a7930f8e1a3",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "151f857657edd5948670a7ace43bb20946a0f4a36d44f071b6daca65f2f7b492",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "7b05cf014194e9c3e7467c43c277039ee5e159d84bd984372fd2f48e801ed79c",
+    "variant_id": "P2_EVIDENCE_FIRST"
+  }
+}

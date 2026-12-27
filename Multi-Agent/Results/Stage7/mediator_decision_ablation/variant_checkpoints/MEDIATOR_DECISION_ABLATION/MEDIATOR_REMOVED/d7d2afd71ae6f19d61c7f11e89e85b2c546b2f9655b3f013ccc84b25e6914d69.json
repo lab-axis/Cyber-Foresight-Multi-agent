@@ -1,0 +1,147 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "claim-1",
+        "evidence_ids": [
+          "AE04S_2674461DBC059388"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied action-specific finding reports that Securecipher is explicitly designed to use cryptographic protection against insider-threat data leakage, and that its evaluated prototype passed most reported NIST randomness tests while including context-based key generation and file marking, indicating that cryptography can be engineered for this threat model.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "claim-2",
+        "evidence_ids": [
+          "AE04C_F084D028D8E2AE06"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied action-specific finding reports that insider-threat settings give authorized attackers stronger capabilities, including known- or chosen-plaintext style attacks, so conventional encryption is not automatically sufficient and effectiveness depends on specialized cryptographic design and the insider-access model.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "claim-3",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen reference-enterprise profile is CIS IG2, described as a multi-department enterprise IT environment with personnel responsible for managing and protecting infrastructure, differing risk profiles, possible regulatory burdens, tolerance for short service interruptions, and potential dependence on enterprise-grade technology and specialized expertise for some safeguards.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "claim-4",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied deployment-maturity records describe standard cryptographic guidance and practices, including TLS/SSL protocol operation and configuration, IPSec transport and tunnel mode with recommended configuration practices, and CPG recommended action for strong and agile encryption using properly configured SSL/TLS where technically feasible.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC feasibility conclusion requires evidence that the selected specialized cryptographic construction can be integrated with the target applications, data flows, key management or PKI, and identity/access mechanisms without violating availability or latency requirements.",
+      "The insider-access model must be specified so that the cryptographic design can address authorized-accesser attack capabilities, such as known- or chosen-plaintext exposure.",
+      "If only generic TLS/SSL or standard encryption is considered, evidence would be required that the generic configuration addresses the insider-threat model; otherwise the supplied design-dependency limitation applies."
+    ],
+    "constraints": [
+      "Feasibility is conditional on using a cryptographic design that accounts for insider-access capabilities, including known- or chosen-plaintext exposure; generic encryption alone is not sufficient (AE04C_F084D028D8E2AE06).",
+      "A DEPLOYMENT_SPECIFIC compatibility conclusion is not available without exact target architecture, application and data-flow integration, key management or PKI, identity and access controls, and performance or availability constraints.",
+      "The supplied records do not establish cost, staffing, legal applicability, procurement readiness, or production operational effectiveness; those remain outside this technical-feasibility judgment."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+    "evidence_gaps": [
+      "No supplied evidence reports enterprise-scale deployment, adoption, implementation, or operational effectiveness of a specialized insider-threat cryptography construction in a CIS IG2-like multi-department IT environment during the 2025-2027 forecast window.",
+      "No supplied evidence provides the exact target infrastructure details required for deployment-specific compatibility, including existing applications, data stores, network topology, key management or PKI, identity controls, and latency or availability constraints.",
+      "No supplied evidence reports scalability, maintainability, or production impact of the evaluated prototype or comparable specialized cryptography constructions.",
+      "No supplied evidence directly evidences the specific insider-threat exploitation mechanisms targeted by the selected cryptography design beyond insider-threat data leakage protection.",
+      "No jurisdiction-specific technical compatibility evidence is supplied, consistent with the masked jurisdiction; this does not alter the GENERAL technical-feasibility direction."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "On balance, the supplied records support a GENERAL technical-feasibility direction for PMT_CRYPTOGRAPHY as an engineering approach to insider-threat data leakage. AE04S_2674461DBC059388 provides direct technical-enablement evidence: a specialized cryptography construction, Securecipher, is explicitly designed for insider-threat data leakage protection, and its prototype passed most reported NIST randomness tests while including context-based key generation and file marking. This shows that cryptography can be engineered for this threat model. AE04C_F084D028D8E2AE06 provides a direct technical-limitation: insider-threat settings can give authorized attackers stronger capabilities, including known- or chosen-plaintext style attacks, so conventional encryption is not automatically sufficient and effectiveness depends on specialized cryptographic design and the insider-access model. That challenge qualifies generic, design-agnostic adoption but does not establish infeasibility; it makes feasibility conditional on appropriate specialized design. Deployment-maturity records describe standard cryptographic guidance and operability context, but they do not carry direction under the Technical Feasibility contract. A DEPLOYMENT_SPECIFIC compatibility conclusion is not available because exact local architecture, integration, key-management, identity, performance, and availability details are not supplied. Therefore the GENERAL direction remains supported, with partial evidence sufficiency.",
+    "stance": 1
+  },
+  "assessment_sha256": "77d4005201c3f32194698d2202c936deab5e8d33036e048ee25afc108042b0c3",
+  "checkpoint_sha256": "b5f5ba3c382631ad8b4a9a3222d77f0ad98919911c4c977428784d35ffbd1e2b",
+  "created_at": "2026-12-25T08:53:00.004150+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE04C_F084D028D8E2AE06",
+        "AE04S_2674461DBC059388",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "d7d2afd71ae6f19d61c7f11e89e85b2c546b2f9655b3f013ccc84b25e6914d69",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__eu__cis_ig2__b46599ea4c8f6d4d",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__us__cis_ig2__98ae760db0270f5d"
+    ],
+    "payload_sha256": "e839b2bfa2bbd9bcb9c650212f209ca409330ca18b48459ba1be17ed8a3b6ed7",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "f5bae54638c7c06390dccefb71cf29b6ec66eec14aac147897f8564dfd509acc",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "376052d5faa526b6cb54725c9741197177bb7005da4c73348f39d36b5ecaf627",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "98db69c1d1b44625a71d4b65396b5f6d37679d6a2cddb36aa08da529cdd092dc",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

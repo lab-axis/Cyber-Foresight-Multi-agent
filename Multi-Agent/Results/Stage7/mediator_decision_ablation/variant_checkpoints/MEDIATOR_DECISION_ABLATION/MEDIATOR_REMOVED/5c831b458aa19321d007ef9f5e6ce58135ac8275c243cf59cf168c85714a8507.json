@@ -1,0 +1,133 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLAIM_SUPPORT_1",
+        "evidence_ids": [
+          "AE07S_C1EF15B9628497F0"
+        ],
+        "scope": "GENERAL",
+        "statement": "HTTPS/TLS is supported as a technically feasible transport-layer countermeasure for interception-oriented session hijacking when used within a broader session-protection strategy.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLAIM_CHALLENGE_1",
+        "evidence_ids": [
+          "AE07C_9CBF5980D3BA474A"
+        ],
+        "scope": "GENERAL",
+        "statement": "HTTPS as a stand-alone control is technically limited for session-hijacking mitigation because session tokens can still be stolen through XSS, malicious browser extensions, or user-level malware after a secure transport channel exists.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLAIM_CONTEXT_1",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied deployment-maturity record documents an SSL/HTTPS-based remote-access planning and implementation case study, but it only qualifies operability context and does not establish local compatibility or effectiveness for the frozen scenario.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If the intended action is HTTPS alone, a positive technical-feasibility conclusion would require additional evidence addressing non-transport session-token theft paths such as XSS, malicious browser extensions, and user-level malware.",
+      "If the intended action is HTTPS/TLS within a broader session-protection strategy, the support direction becomes more applicable, but deployment-specific feasibility still requires local architecture and operational-maturity evidence.",
+      "A deployment-specific technical feasibility conclusion would require exact local evidence for HTTPS/TLS enforcement, session-management integration, certificate lifecycle, browser/user-level controls, and maintainability."
+    ],
+    "constraints": [
+      "The support direction is conditional on HTTPS/TLS being part of a broader session-protection strategy rather than the sole session-hijacking countermeasure.",
+      "The challenge direction limits the threat-mitigation fit of HTTPS alone for session-token theft paths that occur after transport-layer security is established.",
+      "Deployment-maturity context does not establish that the frozen CIS IG2 reference enterprise has the specific HTTPS/TLS operational capabilities, integration, or maintenance controls needed for a deployment-specific feasibility conclusion."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+    "evidence_gaps": [
+      "No supplied evidence identifies the dominant technical vector(s) of the frozen session-hijacking threat, such as interception of insecure traffic versus user/browser-level session-token theft.",
+      "No supplied evidence reports the frozen environment's web/application architecture, session-token storage or handling, browser/extension control posture, certificate management, or HTTPS/TLS enforcement status.",
+      "No supplied evidence establishes deployment, enforcement, operational effectiveness, or maintainability of HTTPS/TLS in the frozen CIS IG2 reference enterprise over the 2025-2027 horizon.",
+      "No supplied evidence connects HTTPS/TLS adoption to the frozen forecast's threat-state, PMT-state, or gap movement."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific decision evidence contains two direction-carrying technical records. AE07S_C1EF15B9628497F0 supports the general feasibility of HTTPS/TLS as an important transport-layer control against interception-oriented session hijacking, but it does so within a broader session-protection strategy. AE07C_9CBF5980D3BA474A challenges the feasibility of HTTPS as a stand-alone session-hijacking mitigation because session tokens can still be stolen through XSS, malicious browser extensions, or user-level malware after a secure transport channel exists. DE_DE14_5FC183B8D7DD961A is deployment-maturity context only and cannot create direction by itself. The frozen deployment context does not supply the exact application, browser, session-token, certificate, or HTTPS-enforcement architecture needed for a deployment-specific conclusion. Therefore, the grounded general technical-feasibility directions are mixed.",
+    "stance": 0
+  },
+  "assessment_sha256": "4a474360fff3d1ba6f356c55577eaac37c2fb5392a3628cb22f1e4f20d53958f",
+  "checkpoint_sha256": "9c4f51c4d491477c9de004afc68574eb6f2a5d40045ef39bed3f8c95e407d753",
+  "created_at": "2026-12-25T10:08:49.892988+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE07C_9CBF5980D3BA474A",
+        "AE07S_C1EF15B9628497F0",
+        "DE_DE14_5FC183B8D7DD961A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "5c831b458aa19321d007ef9f5e6ce58135ac8275c243cf59cf168c85714a8507",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__eu__cis_ig2__fe2cfaabfe15ac22",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__us__cis_ig2__ca17874daf97b0d5"
+    ],
+    "payload_sha256": "d22e0a817aa1466cd49be10158df3f2da1e70c25f54437a8f0c3cfe75ea7bc35",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "861f8378e4d0c581dc1985dfd63b54984fc8f42accb084ab13c3a73c8240202e",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "fe6869f9d83d549ecd4f38517f6ce52690caa55971143340597fe1a41764c4f7",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "d500a931bbd2a4d5dce7a322c841c8b068d37936939318eea0fd4435c753aa58",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

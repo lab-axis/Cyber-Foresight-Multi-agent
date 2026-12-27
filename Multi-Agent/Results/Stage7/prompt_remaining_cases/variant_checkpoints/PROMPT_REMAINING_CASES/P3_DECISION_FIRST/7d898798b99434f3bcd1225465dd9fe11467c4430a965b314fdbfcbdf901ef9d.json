@@ -1,0 +1,133 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AE05S_CCD7CA4B2AE10DC9"
+        ],
+        "scope": "GENERAL",
+        "statement": "A 2024 case study directly applies IDS components, including Snort and Fail2Ban, to brute-force defense using a honeypot and alerting workflow, indicating an implementable IDS/IPS-style response to repeated authentication attacks.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C2",
+        "evidence_ids": [
+          "AE05C_2D35A464AD6F0FAE"
+        ],
+        "scope": "GENERAL",
+        "statement": "Distributed low-rate brute-force attacks can remain below per-host login thresholds and evade ordinary IDS/IPS security rules, documenting a direct technical limitation of conventional IDS/IPS use against disciplined-IP brute-force patterns.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C3",
+        "evidence_ids": [
+          "DE_DE04_0B017D64401987E4"
+        ],
+        "scope": "GENERAL",
+        "statement": "IDPS planning and integration require understanding the organization’s system and network environment, defining requirements, and considering integration of multiple IDPS products or SIEM-correlated logs; this is supplementary deployment-maturity context rather than an independent feasibility direction.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific positive feasibility conclusion would require evidence that the selected IDS/IPS components can be integrated with and operated in the actual local environment.",
+      "A threat-mitigation fit conclusion for low-rate distributed brute-force patterns would require evidence that detection rules, log analysis, or another technical capability can identify and respond to that pattern.",
+      "A deployment-specific conclusion would require architecture/product evidence sufficient to show compatibility with the frozen CIS IG2 reference-enterprise environment."
+    ],
+    "constraints": [
+      "The positive technical signal is limited to an implementation pathway for IDS/IPS-style brute-force defense and does not establish complete operational effectiveness against all brute-force variants.",
+      "The negative technical signal concerns ordinary IDS/IPS rule evasion by distributed low-rate patterns and does not establish that IDS/IPS deployment is technically impossible.",
+      "Deployment-specific compatibility remains conditional because exact local architecture, product/version, and integration details are not supplied."
+    ],
+    "decision_object_id": "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__kr__cis_ig2__34d0cb5b5b665cd6",
+    "evidence_gaps": [
+      "Exact local network/host architecture, authentication endpoints, logging pipelines, and existing IDPS or SIEM integration are not supplied.",
+      "Exact product/version or deployment architecture for the IDS/IPS action is not supplied.",
+      "Direct evidence of operational effectiveness or tuning outcomes for an IDS/IPS configuration in the frozen reference-enterprise environment is not supplied.",
+      "Direct evidence about the expected share or operational characteristics of low-rate distributed brute-force patterns within the 2025-2027 forecast horizon is not supplied."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific evidence contains one grounded technical enablement and one grounded technical limitation. AE05S_CCD7CA4B2AE10DC9 supports the implementability of IDS/IPS-style monitoring and blocking for repeated authentication attacks, while AE05C_2D35A464AD6F0FAE challenges threat-mitigation fit by documenting that distributed low-rate brute-force patterns can evade ordinary IDS/IPS rules. DE_DE04_0B017D64401987E4 provides deployment-maturity context only and does not independently establish a direction. Because the technical-feasibility question covers both implementation capability and threat-mitigation fit, the grounded evidence is mixed rather than decisive in either direction.",
+    "stance": 0
+  },
+  "assessment_sha256": "61ffc98229566ab93bad84599ddbfbd0cfa7e3b1c9495350800a7136a62528ac",
+  "checkpoint_sha256": "d84c6daac1b122f7a2eb7fcf7ae96da69b2c22f14fbd5a44ab7ae02e6517cd81",
+  "created_at": "2026-12-25T04:50:32.231148+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__brute_force__ids_ips",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE05C_2D35A464AD6F0FAE",
+        "AE05S_CCD7CA4B2AE10DC9",
+        "DE_DE04_0B017D64401987E4"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "7d898798b99434f3bcd1225465dd9fe11467c4430a965b314fdbfcbdf901ef9d",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__kr__cis_ig2__34d0cb5b5b665cd6",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__eu__cis_ig2__273ea84f8eb197e7",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__us__cis_ig2__d54d96d1e25889bf"
+    ],
+    "payload_sha256": "03a169290d888d8f1da47ccaad3e0add134219b9b7062fd286349a9481a68f62",
+    "payload_transform_id": null,
+    "prompt_variant": "P3_DECISION_FIRST",
+    "repeat_index": 42,
+    "response_schema_sha256": "d9c914cbc2c8f663162963312a739d874597c7e41f5a3637d99ea9c1eb434e87",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "bd5f1107fdb9230aa8eb019ff19a22e5bb051f27d6678207abd1a106f5502841",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "dc480f1ed371abde82427e6305953fb864f6ead55f4777b251272a3724de9649",
+    "variant_id": "P3_DECISION_FIRST"
+  }
+}

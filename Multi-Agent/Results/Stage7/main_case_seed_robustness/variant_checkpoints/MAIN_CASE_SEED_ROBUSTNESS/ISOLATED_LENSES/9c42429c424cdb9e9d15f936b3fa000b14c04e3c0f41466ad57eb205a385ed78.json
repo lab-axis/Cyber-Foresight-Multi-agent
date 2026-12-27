@@ -1,0 +1,158 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "FIN_CLAIM_1",
+        "evidence_ids": [
+          "DE_DE10_A086B3193CD6440B"
+        ],
+        "scope": "GENERAL",
+        "statement": "Official TLS guidance supplies a documented technical specification for HTTPS/TLS implementation, including client authentication, certificate-based authentication, path validation, and OCSP-based revocation-status validation, which can serve as a structured adoption pathway.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FIN_CLAIM_2",
+        "evidence_ids": [
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "Official communications-encryption guidance notes that transport-mode encrypted transport has less packet overhead than tunnel-mode because it does not add an additional tunnel header, which is a resource-saving consideration for encrypted transport more generally rather than an HTTPS-specific cost claim.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "FIN_CLAIM_3",
+        "evidence_ids": [
+          "DE_DE14_EDCA207577B4607A"
+        ],
+        "scope": "GENERAL",
+        "statement": "Official SSL VPN guidance documents operational and resource burdens for SSL/TLS-based remote access, including performance effects from session establishment, possible packet fragmentation, performance testing, MTU tuning, and possible remedies such as upgrading or replacing hardware, using an SSL accelerator, or limiting simultaneous users and encrypted application traffic.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "FIN_CLAIM_4",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "A deployment-maturity case study describes a medium-sized organization with remote users and an existing IPsec remote-access solution that has required significant IT labor resources to install and support client software; this is contextual prior-implementation effort, not a standalone financial direction.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "FIN_CLAIM_5",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes a multi-department enterprise IT organization with differing risk profiles, possible regulatory burdens, tolerance for short service interruptions, and safeguards that address increased operational complexity and may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific financial conclusion would require actual budget or cost estimates for TLS/HTTPS implementation and any required hardware, acceleration, or complementary controls.",
+      "It would require the current enterprise architecture and existing TLS/HTTPS deployment state to determine whether the action is net-new or incremental.",
+      "It would require performance baselines and network parameters relevant to SSL/TLS session establishment, fragmentation, MTU behavior, and encrypted traffic volume.",
+      "It would require staffing or IT-capacity estimates for testing, configuration, monitoring, patching, and certificate renewal.",
+      "It would require a defined scope of complementary session-authentication or session-integrity controls if the deployment goal is broader than transport-layer protection alone."
+    ],
+    "constraints": [
+      "The directional feasibility judgment is limited to the eligible adoption-benefit and adoption-burden records; deployment-maturity and profile records are used only as neutral context and cannot create direction by themselves.",
+      "The support records, DE_DE10_A086B3193CD6440B and DE_DE18_CDC975345637E009, document standardization and overhead considerations but do not quantify net financial benefit, budget fit, ROI, TCO, payback, or staffing relief.",
+      "The burden record, DE_DE14_EDCA207577B4607A, documents possible performance and resource remedies but does not quantify whether those remedies are affordable in the frozen scenario.",
+      "The CIS IG2 profile record, CTX_CIS_IG2_9F94838146D9C3A4, is used only for standardized reference-enterprise facts and does not by itself establish cost, staffing, implementation burden, or regulatory obligation.",
+      "No exact budget, price, ROI, TCO, payback period, staffing count, procurement ceiling, vendor, product version, or jurisdiction-specific obligation is inferred."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__0223194cb343c3d2__kr__cis_ig2__6987fb305f2971e4",
+    "evidence_gaps": [
+      "No supplied record provides exact financial quantities for adopting HTTPS, including budget fit, price, TCO, ROI, payback period, or procurement ceiling.",
+      "No supplied record quantifies the operational performance impact of HTTPS/TLS in the frozen multi-department CIS IG2 environment, including session-establishment latency, fragmentation, MTU effects, or throughput under load.",
+      "No supplied record establishes current HTTPS/TLS deployment maturity, certificate-management maturity, PKI state, proxy or load-balancer configuration, or application integration scope.",
+      "No supplied record quantifies staffing effort, training, or maintenance cost for configuration, testing, monitoring, patching, and certificate renewal.",
+      "No supplied record quantifies the additional cost or scope of complementary session-protection controls that may be required because HTTPS alone may not cover all session-hijacking paths.",
+      "No jurisdiction-specific financial or regulatory evidence is supplied, so a region-driven deployment-specific financial conclusion is not supported."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "financial_adoption",
+    "rationale": "The directional support evidence is general rather than net-financial-benefit evidence. DE_DE10_A086B3193CD6440B provides a documented technical specification for TLS implementation, and DE_DE18_CDC975345637E009 notes a lower-overhead encrypted-transport consideration for some transport designs, but neither quantifies budget fit, cost savings, ROI, TCO, payback, or staffing relief. The directional burden evidence is more directly resource-relevant: DE_DE14_EDCA207577B4607A documents performance and operational burdens associated with SSL/TLS-based remote access, including session-establishment performance, fragmentation risk, performance testing, MTU tuning, possible hardware upgrade or replacement, SSL accelerator use, or limiting simultaneous users and encrypted application traffic. The deployment-maturity record, DE_DE14_5FC183B8D7DD961A, adds contextual evidence that an analogous remote-access solution has required significant IT labor resources, but it cannot by itself create direction. The frozen CIS IG2 profile, CTX_CIS_IG2_9F94838146D9C3A4, supplies deployment-context facts about multi-department complexity, possible regulatory burdens, and dependence on enterprise-grade technology or specialized expertise, but it does not establish cost or burden by itself. On balance, the supplied records more directly document resource and performance burdens than they document net financial or adoption benefits, so the frozen HTTPS action is materially challenged under the financial/adoption lens. This is a GENERAL feasibility challenge, not a finding of infeasibility, because exact affordability and deployment-specific context are absent.",
+    "stance": -1
+  },
+  "assessment_sha256": "6aa8b96a205a0000497a5b7e5f7ac2ce3e89e04c0e6d6dfe9e0f09b4c1dc20ad",
+  "checkpoint_sha256": "2e5a2e52b77d69ee1d404ce4bf3775dcb0bcc4612e62d3db547ffd41eecb3b43",
+  "created_at": "2026-12-25T10:05:38.093838+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_A086B3193CD6440B",
+        "DE_DE14_5FC183B8D7DD961A",
+        "DE_DE14_EDCA207577B4607A",
+        "DE_DE18_CDC975345637E009"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "9c42429c424cdb9e9d15f936b3fa000b14c04e3c0f41466ad57eb205a385ed78",
+    "lens_type": "financial_adoption",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__0223194cb343c3d2__kr__cis_ig2__6987fb305f2971e4",
+      "contextual__decision__main__session_hijacking__https__pmt_https__0223194cb343c3d2__eu__cis_ig2__be2406ea37144a6c",
+      "contextual__decision__main__session_hijacking__https__pmt_https__0223194cb343c3d2__us__cis_ig2__54b2b8bdb7ec8051"
+    ],
+    "payload_sha256": "262b35e37b90bb31f7356c537907b37ecf1def9669d73cbec3ba4a5b8313d8a7",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "b0545cdd0e2cfc6469d2177f29a48152385ab8fb7d990acedf74355a2dd0c682",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "05db0a50d3c2fdb1ecedf0e876205c276bbd3455278ad1b77e0bf5ac183683d5",
+    "system_prompt_sha256": "f5ba9ad8c08248569237e79cb28a0aec0e7c1b9321fa56a266f27f6957f4f9db",
+    "user_prompt_sha256": "c85164cfe46078c0f5cd9c01ecef4fa7ed45985a09e0f3c9ba2e02d0bcae1d82",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

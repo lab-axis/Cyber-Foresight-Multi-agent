@@ -1,0 +1,144 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLAIM_1",
+        "evidence_ids": [
+          "E_23_534489D29C38B327",
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied governance-enablement records provide an institutional pathway for the action: CISA CPG lists ‘Strong and Agile Encryption’ with the outcome that effective encryption is deployed to maintain confidentiality of sensitive data and integrity of IT and OT traffic, recommends properly configured and up-to-date SSL/TLS to protect data in transit when technically feasible, and advises identifying and updating outdated or weak encryption; NIST SP 800-57 describes accountability/traceability for entities that generate, access, destroy, or otherwise use cryptographic keys and for auditing logs for security violations.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_2",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied compliance-constraint record imposes a bounded algorithm-selection and legacy-transition constraint: NIST SP 800-131A Rev. 2 states that two-key TDEA encryption is disallowed, three-key TDEA encryption is deprecated through 2023-12-31 and disallowed after that date unless specifically allowed, SKIPJACK encryption is disallowed and SKIPJACK decryption is legacy use, and AES-128, AES-192, and AES-256 encryption/decryption are acceptable.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_3",
+        "evidence_ids": [
+          "E_31_A0893427DD4F5B04",
+          "E_31_C1CFA326F0420DCA",
+          "E_31_6BBE82F2BAC198B3"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "Supplied EU primary-law records establish jurisdictional context for the frozen EU scenario but do not by themselves create a directional feasibility judgment: GDPR Article 32 lists pseudonymisation and encryption of personal data among measures that may be appropriate for controllers and processors; NIS2 national-strategy provisions reference encryption in public-procurement cybersecurity policy; and a NIS2 recital describes essential entities as subject to comprehensive ex ante and ex post supervision and important entities as subject to a light ex post only supervisory regime.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If GDPR applies to relevant personal-data processing, the action should be evaluated under Article 32 security of processing, including encryption as appropriate, ongoing confidentiality/integrity/availability/resilience, timely restoration, and regular testing of technical and organizational measures. [E_31_A0893427DD4F5B04]",
+      "If NIS2 applies, determine whether the enterprise is essential or important because that classification determines supervision and documentation obligations. [E_31_6BBE82F2BAC198B3]",
+      "If current cryptographic algorithms are disallowed or deprecated under the supplied NIST transition guidance, migration to acceptable algorithms must be planned. [DE_DE09_6719137897848A9E]",
+      "To support auditability, implement traceability for key generation, access, use, and destruction and retain logs suitable for audit. [DE_DE08_031120C53EF050F3]",
+      "If using the CPG pathway, properly configure and keep SSL/TLS up to date where technically feasible and identify and update outdated or weak encryption. [E_23_534489D29C38B327]"
+    ],
+    "constraints": [
+      "Algorithm choices must respect the supplied NIST transition statuses, including disallowed or deprecated encryption algorithms and the identified acceptable AES options. [DE_DE09_6719137897848A9E]",
+      "Key-management implementation should support traceability of key generation, access, use, and destruction, and auditability of logs for security violations. [DE_DE08_031120C53EF050F3]",
+      "The EU legal context frames encryption as an ‘as appropriate’ GDPR security measure and as a reference point in NIS2 public-procurement cybersecurity policy; it does not by itself establish that the frozen reference enterprise is legally subject to those obligations. [E_31_A0893427DD4F5B04, E_31_C1CFA326F0420DCA]",
+      "If NIS2 scope applies, entity classification changes the supervisory burden: essential entities face comprehensive ex ante and ex post supervision, while important entities face light ex post only supervision and are not required to systematically document compliance. [E_31_6BBE82F2BAC198B3]"
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__eu__cis_ig2__3ba36a931c4d6a67",
+    "evidence_gaps": [
+      "No supplied record establishes whether the frozen reference enterprise processes personal data in the EU or is otherwise a GDPR controller or processor for the data covered by the action; the GDPR record supplies the legal text but not organizational facts. [E_31_A0893427DD4F5B04]",
+      "No supplied record establishes whether the enterprise is an essential or important entity under NIS2 or within member-state strategy or procurement scope; the NIS2 records supply the regime but not the enterprise classification. [E_31_6BBE82F2BAC198B3, E_31_C1CFA326F0420DCA]",
+      "No supplied record identifies the current cryptographic algorithm inventory or legacy use of algorithms with disallowed or deprecated statuses. [DE_DE09_6719137897848A9E]",
+      "No exact staffing count, expertise availability, budget, procurement ceiling, or implementation schedule is supplied; the CIS IG2 context record notes multi-department enterprise IT, regulatory burdens, and possible dependence on enterprise-grade technology and specialized expertise, but not exact capacity. [CTX_CIS_IG2_9F94838146D9C3A4]"
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the institutional/regional lens, the supplied records support the frozen CRYPTOGRAPHY action on balance. The GENERAL institutional direction is grounded in governance-enablement evidence: a CISA CPG record provides a recommended encryption implementation pathway, including strong/agile encryption outcomes and SSL/TLS or weak-encryption update guidance, and an NIST key-management record provides accountability/traceability mechanisms for cryptographic key generation, access, use, and destruction. A separate compliance-constraint record grounds a bounded challenge: NIST algorithm-transition guidance disallows or deprecates certain cryptographic algorithms and identifies acceptable AES options, creating an algorithm-selection and legacy-transition constraint. This constraint does not establish inability to deploy cryptography, and the same record identifies acceptable algorithm options. EU primary-law records provide jurisdictional context for the frozen EU scenario: GDPR Article 32 frames encryption of personal data as an “as appropriate” technical measure, NIS2 strategy provisions reference encryption in public-procurement cybersecurity policy, and a NIS2 recital describes differentiated supervisory regimes for essential and important entities. These EU records establish regulatory applicability context but do not by themselves create a directional feasibility judgment, and exact organizational applicability under GDPR or NIS2 is not supplied. Therefore, the grounded GENERAL support direction survives, deployment-specific legal conclusions remain conditional, and evidence sufficiency is PARTIAL.",
+    "stance": 1
+  },
+  "assessment_sha256": "a93698dffc039160cbbce10d206ea9b72587b188d87424ecd53adcb4606631e4",
+  "checkpoint_sha256": "4053f8f3303b60171d9b684af76d51ec22328acca077539a7f0db0588ceabc0b",
+  "created_at": "2026-12-25T12:00:14.690229+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_BOUND",
+      "EU",
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327",
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "f42ed6045d558e501abea8de65a0042c85d0f139bee0ec222ec0d49627dc4cf6",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__eu__cis_ig2__3ba36a931c4d6a67"
+    ],
+    "payload_sha256": "9b0e86132b220de85ed4028d6ec5732d7d96cc5f578ea608eeff000ac646b072",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 46,
+    "response_schema_sha256": "b929252cbe4c01170a6cb8666704d1a48dbbaf2fe909a1a3767fc9b017699461",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 46,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "151f857657edd5948670a7ace43bb20946a0f4a36d44f071b6daca65f2f7b492",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "585d90805083fd49fdca4ce132f40eb0c12b1678404b35145de73f514a4fc466",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

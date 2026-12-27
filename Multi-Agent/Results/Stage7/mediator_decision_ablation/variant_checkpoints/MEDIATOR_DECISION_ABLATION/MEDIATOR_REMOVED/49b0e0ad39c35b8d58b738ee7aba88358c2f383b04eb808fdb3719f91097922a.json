@@ -1,0 +1,139 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_SUPPORT_1",
+        "evidence_ids": [
+          "AE03S_C5AF41A880A404C2"
+        ],
+        "scope": "GENERAL",
+        "statement": "A ransomware-specific cryptographic-analysis capability is technically supported because CipherTrace directly uses cryptographic-primitive analysis against ransomware, identifies cipher classes, and extracts cryptographic keys or state from execution traces across evaluated ransomware specimens, materially supporting ransomware neutralization and reverse engineering.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CHALLENGE_1",
+        "evidence_ids": [
+          "AE03C_E5522A35F4981027"
+        ],
+        "scope": "GENERAL",
+        "statement": "Cryptography-related ransomware detection is technically challenged because ransomware can deliberately alter observable entropy patterns of cryptographic operations to evade detectors that rely on high entropy, and the record states that cryptography-related detection is not universally robust and that some existing approaches impose nontrivial computational cost.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CONTEXT_1",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied implementation-guidance records describe encryption-related technical practices, including TLS/SSL operation, IPSec transport and tunnel modes with key-negotiation configuration, and a CPG strong-encryption outcome, but these records function here as supplementary deployment-maturity context rather than independent directional feasibility evidence.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific conclusion would require evidence of the target architecture and integration points, including where cryptographic analysis or detection would run and how results would feed response workflows.",
+      "A deployment-specific conclusion would require evidence sufficient to bound the computational cost and resource constraints noted in the limitation record.",
+      "A deployment-specific conclusion would require evidence that the selected cryptographic techniques are compatible with the existing environment and can be maintained against evolving ransomware behavior.",
+      "If the action is intended as prevention rather than analysis or detection, additional evidence of threat-mitigation fit for the specific ransomware stage(s) targeted would be required."
+    ],
+    "constraints": [
+      "The support direction is grounded in a specific ransomware analysis and neutralization capability, not in evidence that all cryptographic controls can be deployed, integrated, or operated across the reference enterprise.",
+      "The challenge direction is grounded in limitations of cryptography-related entropy-based detection and computational cost, not in evidence that cryptography itself is universally infeasible as a ransomware mitigation.",
+      "Deployment-maturity records are used only as supplementary implementation context and do not by themselves establish a directional technical-feasibility conclusion."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+    "evidence_gaps": [
+      "No supplied evidence identifies the specific systems, data stores, network segments, endpoints, or cryptographic module stack to which CRYPTOGRAPHY would be applied in the frozen multi-department enterprise profile.",
+      "No supplied evidence measures integration, interoperability, or operational workflow requirements for the demonstrated cryptographic-analysis capability or for entropy-based detection controls.",
+      "No supplied evidence quantifies scalability, maintainability, or resource impact beyond the qualitative statement that some existing approaches impose nontrivial computational cost.",
+      "No supplied evidence links the demonstrated neutralization or reverse-engineering capability to sustained ransomware mitigation effectiveness across the 2025-2027 forecast window.",
+      "No supplied evidence addresses existing key-management, certificate, or encryption-lifecycle operational processes in the reference enterprise."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The frozen action is CRYPTOGRAPHY for the Ransomware threat over the 2025-2027 window. The action-specific decision evidence supplies one grounded technical enablement and one grounded technical limitation. AE03S_C5AF41A880A404C2 supports technical feasibility in a narrow but direct sense: a ransomware-specific cryptographic-analysis capability can identify cipher classes and extract cryptographic keys or state from execution traces across evaluated ransomware specimens, materially supporting ransomware neutralization and reverse engineering. AE03C_E5522A35F4981027 challenges feasibility in another narrow but direct sense: ransomware can alter observable entropy patterns to evade entropy-based detectors, and cryptography-related detection is not universally robust, with some existing approaches imposing nontrivial computational cost. These are not symmetrical claims about the same control. The support claim establishes a demonstrated analytical/neutralization pathway, not enterprise-scale implementation, integration, or sustained operational effectiveness. The challenge claim establishes limitations for cryptography-related detection and computational cost, not infeasibility of all cryptographic controls. The deployment-maturity records provide supplementary implementation context only and do not independently establish direction. Because the grounded support and challenge are materially different in scope and neither clearly dominates a general technical-feasibility verdict, the balanced assessment is mixed rather than clearly supportive or clearly challenging. Sufficiency is PARTIAL because the supplied records support a general mixed technical-feasibility reading, but deployment-specific architecture, integration, operability, scalability, and maintainability evidence is missing.",
+    "stance": 0
+  },
+  "assessment_sha256": "4394145255682815e020eae9c5843345d773a1e009defd777f8331cc901dac53",
+  "checkpoint_sha256": "b17d138aa917213b95f9c6ebb8d80e984b195aea121c6c9f374b02dafeee3bb1",
+  "created_at": "2026-12-25T10:41:10.120393+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE03C_E5522A35F4981027",
+        "AE03S_C5AF41A880A404C2",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "49b0e0ad39c35b8d58b738ee7aba88358c2f383b04eb808fdb3719f91097922a",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__eu__cis_ig2__a6509fcb19df1610",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__us__cis_ig2__502a27c7eef5198e"
+    ],
+    "payload_sha256": "6a989db382af61a8b648f64ab6c054232c207ca33c89a86143bc6bffc1624c64",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "90e44c5022b58d5deafe69c799889679bb546f899367d7e03ea79534b067ad2c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e84360d50a70c15bc328bd33eec63071fbd106eebab394bf5c141cd4cb3eab05",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "59fb4429dfab25e16910b7a2cd58addffbd3b833d7d2058ee7081a47015ff9ba",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

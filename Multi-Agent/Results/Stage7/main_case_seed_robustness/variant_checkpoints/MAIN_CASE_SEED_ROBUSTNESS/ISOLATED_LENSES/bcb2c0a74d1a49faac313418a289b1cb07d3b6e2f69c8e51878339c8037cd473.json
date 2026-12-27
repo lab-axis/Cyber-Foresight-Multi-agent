@@ -1,0 +1,183 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-1",
+        "evidence_ids": [
+          "DE_DE05_105D0030778F41BC"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST IR 8219 record presents behavioral anomaly detection as an organizational capability for detecting cyber incidents, expanding visibility and monitoring, reducing opportunities for disruptive cyber incidents, supporting oversight of IT, personnel, and data, and enabling faster incident response, fewer incidents, and shorter downtimes; it also describes the NIST Cybersecurity Framework as voluntary and not imposing additional regulatory requirements.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-2",
+        "evidence_ids": [
+          "DE_DE04_0B77B88875745973"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST SP 800-94 record provides governance and operational controls relevant to IDPS-like detection systems, including separate accounts for each IDPS user and administrator, restricted network access to IDPS components, protection of IDPS management communications, periodic backups of configuration settings, ongoing monitoring for security issues, and testing and deployment of updates.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-3",
+        "evidence_ids": [
+          "DE_DE06_14CCCEB6F82351D5"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST SP 1800-10B record lists oversight-relevant capabilities for deployed monitoring and detection environments, including the ability to send requested audit logs to an external audit process, support a monitoring process to check for disclosure of organizational information, monitor changes to configuration settings, and provide documentation for securely deploying monitoring devices and tools.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-4",
+        "evidence_ids": [
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied CISA/ICS-CERT record characterizes anomaly-based detection as able to deal with unknown threats but also as subject to false negatives, sensitive to changes in network devices, subjective, prone to misinterpretations, unpredictable in behavior, and requiring complete trust in the system.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-5",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, states that such enterprises may face regulatory burdens, and notes that some IG2 safeguards depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-6",
+        "evidence_ids": [
+          "E_15_D3680C31BEE2C0F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST AI 100-2 record documents that poisoning of unsupervised learning models has been shown for clustering used in malware classification and network traffic anomaly detection.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-7",
+        "evidence_ids": [
+          "AE02C_E333FEC17F65B4E1"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied AProctor record reports that anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and that the proposed design required feature reduction and server-side training before on-device use.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-8",
+        "evidence_ids": [
+          "E_03_F1CA4CD00581F628"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied Mandiant M-Trends record reports that China-nexus attackers have gained access to edge devices via exploitation of vulnerabilities, deployed custom malware ecosystems, that such malware may remain undetected for long periods due to limited monitoring and detection capability, and that off-the-shelf security products typically do not support edge devices.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "To establish DEPLOYMENT_SPECIFIC institutional/regional feasibility, the scenario would need jurisdiction-specific regulatory_applicability evidence for the frozen region and a matching direction-carrying governance_enablement or compliance_constraint record.",
+      "Institutional implementation would need to apply governance and oversight controls for detection systems, such as separate accounts, restricted access, protected management communications, configuration backups, audit-log forwarding, monitoring, and change monitoring.",
+      "If anomaly detection uses unsupervised clustering or model-based network traffic anomaly detection, model-poisoning risk would need to be addressed through governance or validation processes.",
+      "If constrained or edge devices are in scope, resource-consumption limitations and limited monitoring/forensic support would need to be evaluated before institutional adoption is treated as deployment-ready.",
+      "Any compliance or regulatory reporting use of anomaly-detection outputs would need a mapping to applicable obligations; no such mapping is supplied."
+    ],
+    "constraints": [
+      "Anomaly-based detection is characterized as capable of dealing with unknown threats but also as subject to false negatives, sensitivity, subjectivity, unpredictability, and complete trust requirements.",
+      "The standardized CIS IG2 profile indicates multi-department complexity, differing risk profiles, possible regulatory burdens, and reliance on enterprise-grade technology and specialized expertise for some safeguards.",
+      "Poisoning of unsupervised clustering has been documented for malware classification and network traffic anomaly detection, which is a technical risk relevant to model-based detection governance.",
+      "Anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, requiring feature reduction and server-side training before on-device use.",
+      "Edge devices may present monitoring, detection, and forensic barriers: custom malware may remain undetected, defenders may have little or no means for monitoring and detection of malware activity, and off-the-shelf security products typically will not support edge devices."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is supplied for the frozen masked region, so a DEPLOYMENT_SPECIFIC regional/legal feasibility direction cannot be grounded.",
+      "No supplied evidence identifies applicable data sovereignty rules, cross-border data-flow restrictions, sector-specific compliance obligations, or regulatory reporting duties for anomaly detection in the frozen scenario.",
+      "No organization-specific deployment information is supplied for exact architecture, data flows, edge-device scope, model-based versus non-model-based anomaly detection, governance ownership, audit processes, or incident-response integration.",
+      "No directionally eligible compliance_constraint record is supplied that directly establishes an institutional or regulatory barrier to anomaly detection under this lens."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "On balance, the supplied records provide grounded GENERAL institutional support for ANOMALY DETECTION. The directionally eligible decision-guidance records describe governance pathways, oversight, auditability, and voluntary-framework compatibility relevant to deploying anomaly detection in an enterprise-like institutional setting. The frozen region is masked and no jurisdiction-specific regulatory applicability evidence is supplied, so no DEPLOYMENT_SPECIFIC regional/legal direction can be grounded. No directionally eligible compliance_constraint record is supplied that can ground a substantive institutional/regional challenge. The GENERAL direction therefore remains supported, while deployment-specific jurisdictional, data-sovereignty, sector-compliance, and architecture details remain gaps.",
+    "stance": 1
+  },
+  "assessment_sha256": "e8780be35ce6a3cc2c74954f355a9dd8726aef126049cc407953a0c8caa0be79",
+  "checkpoint_sha256": "6e8122fa3c0e1db996e884e4c84c0d1764e56d83b05b6612ada24e3bb4faa0ba",
+  "created_at": "2026-12-25T10:24:17.118861+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE04_0B77B88875745973",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_14CCCEB6F82351D5",
+        "DE_DE16_CEA1C38E613068F8"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "bcb2c0a74d1a49faac313418a289b1cb07d3b6e2f69c8e51878339c8037cd473",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__eu__cis_ig2__7b3abb36d94e3682",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__us__cis_ig2__72ba6e0d3d843499"
+    ],
+    "payload_sha256": "2c9392660f945f132847e785f91999d9d776baffae5bb17fe7eca2bab3d63a30",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "6e113f72d4a320cf7270e9006ee14a01df6feaac2c80b56d06bcb1457062c250",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "0bd43f90aa983734cf92bca5f9d9b9f35d8d4a3ebe55a000a1a4e0e402dcbabe",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "8e9ffa6b1a1a13a9f59e0eb5d34adb0f848c3d95466886571c0388ec95e06798",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

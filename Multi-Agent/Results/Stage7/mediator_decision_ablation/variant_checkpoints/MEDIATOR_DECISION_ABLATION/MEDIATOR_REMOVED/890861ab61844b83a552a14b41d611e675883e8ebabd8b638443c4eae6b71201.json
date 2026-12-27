@@ -1,0 +1,144 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-G-1",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied CPG record provides a GENERAL governance pathway for strong and agile encryption: use properly configured and up-to-date SSL/TLS to protect data in transit where technically feasible, plan to identify outdated or weak encryption, update to sufficiently strong algorithms, consider post-quantum implications, and achieve effective encryption for confidentiality of sensitive data and integrity of IT and OT traffic.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-G-2",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST key-management record supports accountability/auditability for cryptographic controls by describing identification of entities authorized to generate, access, destroy, or use keys; recording who or what performs those actions; auditing logs for security violations; and requiring traceability for access to plaintext cryptographic keys.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-G-3",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied NIST algorithm-transition record imposes a GENERAL compliance constraint on cryptographic implementations by assigning disallowed, deprecated, or legacy-use status to certain algorithms, including disallowing two-key TDEA encryption, disallowing three-key TDEA encryption after 2023 unless specifically allowed, disallowing Skipjack encryption, and listing AES-128, AES-192, and AES-256 as acceptable.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-G-4",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen reference-enterprise profile is CIS IG2, described as an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, possible sensitive client or enterprise information, possible regulatory burdens, tolerance for short service interruptions, and some safeguards that depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC institutional/regional legal conclusion requires exact supplied regulatory_applicability evidence for the frozen masked jurisdiction; absent that, only GENERAL institutional feasibility can be judged.",
+      "If the current environment uses two-key TDEA, three-key TDEA, or Skipjack encryption, the implementation must account for the disallowed, deprecated, or legacy-use statuses and the transition restrictions in DE_DE09_6719137897848A9E.",
+      "To preserve the grounded governance enablement, key-management operations should implement identification, recording, audit logging, and traceability mechanisms for key access consistent with DE_DE08_031120C53EF050F3.",
+      "To align with the grounded CPG enablement pathway, the deployment should identify outdated or weak encryption, update to sufficiently strong algorithms, and consider post-quantum implications per E_23_534489D29C38B327."
+    ],
+    "constraints": [
+      "Cryptographic implementation must account for algorithm-transition statuses that disallow or restrict legacy algorithms, including two-key TDEA encryption, three-key TDEA encryption after 2023 unless specifically allowed, and Skipjack encryption (DE_DE09_6719137897848A9E).",
+      "Key-management operations must support accountability/traceability for key access and use, including identification, recording, and audit-log review (DE_DE08_031120C53EF050F3).",
+      "Encryption deployment should follow the supplied CPG recommended action by identifying outdated or weak encryption, updating to sufficiently strong algorithms, and considering post-quantum implications (E_23_534489D29C38B327).",
+      "The CIS IG2 reference profile may involve increased operational complexity, possible regulatory burdens, and safeguards that depend on enterprise-grade technology or specialized expertise, but this profile alone does not establish a feasibility direction (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is supplied for the frozen masked region, so DEPLOYMENT_SPECIFIC legal/regional direction cannot be grounded.",
+      "No supplied record establishes whether the reference enterprise's current cryptographic environment contains disallowed or deprecated algorithms referenced by DE_DE09_6719137897848A9E.",
+      "No supplied record quantifies compliance burden, staffing, budget, exact implementation timeline, or vendor/product constraints.",
+      "No supplied record establishes data-sovereignty or cross-border constraints in the frozen masked region.",
+      "No supplied record establishes that the CPG or NIST records are binding legal obligations in the frozen masked region; they are supplied as guidance/standards, not jurisdiction-specific legal applicability."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the frozen masked-jurisdiction scenario, the supplied decision evidence supports a GENERAL institutional feasibility direction for PMT_CRYPTOGRAPHY. The CPG record (E_23_534489D29C38B327) supplies a governance pathway for deploying, refreshing, and governing encryption, including use of properly configured/up-to-date TLS/SSL where feasible, identification of outdated or weak encryption, update to sufficiently strong algorithms, and consideration of post-quantum implications. The NIST key-management record (DE_DE08_031120C53EF050F3) supplies accountability/auditability mechanisms for key generation, access, destruction, use, recording, and log audit. A grounded GENERAL compliance constraint also exists: the NIST algorithm-transition record (DE_DE09_6719137897848A9E) assigns disallowed, deprecated, or legacy-use status to certain algorithms, creating a compatibility/compliance burden if such algorithms are present. This constraint is not shown to make the action infeasible, while the enablement evidence provides concrete governance pathways. Because no jurisdiction-specific regulatory_applicability evidence is supplied for the frozen masked region, DEPLOYMENT_SPECIFIC regional/legal feasibility remains unresolved and is treated as a gap rather than changing the otherwise grounded GENERAL direction.",
+    "stance": 1
+  },
+  "assessment_sha256": "f608cd618a377095e546a4efce518f37a9e348b63f114566421f6376d62f1309",
+  "checkpoint_sha256": "4a1c9d2e2aeb10e3380f73e2c9b2e9df074aa2cb963519dea50bb6d6edca8125",
+  "created_at": "2026-12-25T06:03:26.618922+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "890861ab61844b83a552a14b41d611e675883e8ebabd8b638443c4eae6b71201",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__us__cis_ig2__502a27c7eef5198e"
+    ],
+    "payload_sha256": "e58c47d3155577c27482f20af4967bc81f40cb0cac70ff4e385ad5f11973bc77",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "cb8f97f1a80e2a0fb9296704a764151bf550e9b3d2aa11ffeeee7a7930f8e1a3",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e84360d50a70c15bc328bd33eec63071fbd106eebab394bf5c141cd4cb3eab05",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "e1a0de1fac689365626c77a4b639147b620e3f84e02a1b8b79c9fa4886b2fac9",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

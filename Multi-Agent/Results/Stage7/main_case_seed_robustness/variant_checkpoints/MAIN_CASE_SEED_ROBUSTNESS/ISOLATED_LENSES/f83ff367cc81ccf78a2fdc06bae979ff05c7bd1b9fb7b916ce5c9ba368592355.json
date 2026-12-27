@@ -1,0 +1,151 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-S1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST key-management guidance provides an institutional governance pathway for CRYPTOGRAPHY by requiring identification, recording, and auditing of entities that generate, access, destroy, or use keys, and by requiring traceability of plaintext, ciphertext, and key-share access.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-S2",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA CPG recommended action for strong and agile encryption provides an implementation and governance pathway for CRYPTOGRAPHY, including use of properly configured TLS where feasible, identification of outdated or weak encryption, and consideration of post-quantum implications.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-S3",
+        "evidence_ids": [
+          "E_31_A0893427DD4F5B04",
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "For the frozen EU deployment, where the organization processes personal data as a controller or processor, GDPR Article 32 provides regional legal compatibility for cryptography by naming pseudonymisation and encryption among appropriate technical and organisational measures; key-management accountability/traceability guidance supplies a supporting governance mechanism.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-C1",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST algorithm-transition guidance creates a compliance constraint for CRYPTOGRAPHY by disallowing or deprecating certain legacy symmetric algorithms and restricting legacy use, requiring governance and lifecycle controls to select and maintain acceptable cryptographic algorithms and key lengths.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "If personal data processing is in scope, document and implement encryption or pseudonymisation as part of a GDPR Article 32 risk-based security assessment and regularly test/assess its effectiveness (E_31_A0893427DD4F5B04).",
+      "Implement key-management accountability/traceability for key generation, access, use, and destruction to support cryptographic governance (DE_DE08_031120C53EF050F3).",
+      "Apply algorithm-transition controls to avoid disallowed or deprecated cryptographic algorithms where NIST SP 800-131A Rev. 2 criteria are used (DE_DE09_6719137897848A9E).",
+      "Assess CIS IG2 enterprise-grade technology and specialized-expertise needs before treating implementation complexity as resolved (CTX_CIS_IG2_9F94838146D9C3A4).",
+      "Assess EU NIS2 and national-implementation applicability, including procurement policies and supervision of essential/important entities, before treating those texts as binding for this deployment (E_31_6BBE82F2BAC198B3, E_31_C1CFA326F0420DCA)."
+    ],
+    "constraints": [
+      "The CIS IG2 reference profile describes a multi-department enterprise with differing risk profiles that may face regulatory burdens and for which some safeguards depend on enterprise-grade technology and specialized expertise (CTX_CIS_IG2_9F94838146D9C3A4).",
+      "Where GDPR Article 32 applies, encryption/pseudonymisation is part of a risk-based package that also includes ongoing confidentiality, integrity, availability, resilience, restoration, and regular testing/assessment of technical and organisational measures (E_31_A0893427DD4F5B04).",
+      "Algorithm-transition guidance requires attention to disallowed, deprecated, and legacy-use cryptographic algorithms, adding a lifecycle-management burden to any CRYPTOGRAPHY action (DE_DE09_6719137897848A9E)."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__eu__cis_ig2__f3fd6cd9bf90d944",
+    "evidence_gaps": [
+      "No supplied record establishes whether the EU CIS IG2 reference enterprise processes personal data as a controller or processor, or whether GDPR Article 32 applies to the specific processing that would use CRYPTOGRAPHY.",
+      "No supplied EU record establishes NIS2, sectoral, data-sovereignty, cross-border transfer, or national-implementation obligations for this exact deployment; E_31_6BBE82F2BAC198B3 and E_31_C1CFA326F0420DCA describe EU legal texts but not applicability to this exact deployment.",
+      "No supplied record provides budget, staffing, procurement, enterprise-grade technology procurement, or implementation-cost information; the frozen budget_context states no numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed.",
+      "No supplied record establishes the existing cryptographic architecture, legacy cipher inventory, key-management maturity, or post-quantum readiness of the deployment.",
+      "No supplied record provides measured effectiveness of CRYPTOGRAPHY for the frozen Insider Threat scenario; this gap does not determine institutional direction but limits operational conclusions."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the frozen EU CIS IG2 scenario, the supplied records provide more institutional enablement than institutional challenge for CRYPTOGRAPHY. Governance enablement is grounded in key-management accountability/traceability guidance (DE_DE08_031120C53EF050F3), CISA CPG recommended strong-encryption actions (E_23_534489D29C38B327), and, conditionally where personal data is processed, GDPR Article 32’s inclusion of pseudonymisation and encryption among appropriate technical and organisational measures (E_31_A0893427DD4F5B04). The principal grounded challenge is a compliance constraint from cryptographic algorithm-transition guidance, which requires avoidance of disallowed or deprecated algorithms and lifecycle management (DE_DE09_6719137897848A9E). That constraint is a governance burden but is not, by itself, evidence that the action is institutionally infeasible. Sufficiency is PARTIAL because GDPR applicability to this exact reference enterprise, NIS2/sectoral applicability, data-sovereignty constraints, budget, staffing, architecture, and measured effectiveness are not supplied.",
+    "stance": 1
+  },
+  "assessment_sha256": "6e4addff4efcc24881b691fb6b96b1d6a515e2e31efd6a77853f68ffae6694b2",
+  "checkpoint_sha256": "44a3e87c906fc5afc0f762bc9dae391c7b16a6c279b8c90308f62e12f40bab2f",
+  "created_at": "2026-12-25T08:50:38.380446+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_BOUND",
+      "EU",
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327",
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "f83ff367cc81ccf78a2fdc06bae979ff05c7bd1b9fb7b916ce5c9ba368592355",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__eu__cis_ig2__f3fd6cd9bf90d944"
+    ],
+    "payload_sha256": "216f9b33e4e478ec74c85ee2b794e0e3e1e7e5cea07b2d9f2ac033692cea9e5c",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "f9463e986e5d99f6da5058dbb5bc32e968a234e124d1582abc072705088ec4b2",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "a1e4b672b4da8eea416b11dd6f1907ead73e9ef4147b402c062439c83cd7190b",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "0e83e53c03126e8c41904926fa6fc591261424e5b287ba88746a82e1dfe27d14",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

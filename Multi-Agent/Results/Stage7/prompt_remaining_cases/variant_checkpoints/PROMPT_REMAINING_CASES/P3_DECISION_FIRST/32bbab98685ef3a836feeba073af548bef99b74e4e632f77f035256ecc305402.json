@@ -1,0 +1,139 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-S1",
+        "evidence_ids": [
+          "AE04S_2674461DBC059388"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied curated action finding supports general technical feasibility of CRYPTOGRAPHY for insider-threat data leakage because it reports an evaluated prototype explicitly designed for that threat model, with context-based key generation, file marking, and passage of most reported NIST randomness tests.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-C1",
+        "evidence_ids": [
+          "AE04C_F084D028D8E2AE06"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied curated action finding challenges the assumption that conventional encryption alone is technically sufficient for insider threats, because authorized insiders may have known- or chosen-plaintext style opportunities and effectiveness depends on cryptographic design and insider-access model.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-N1",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied deployment-maturity records describe TLS/SSL and IPSec encryption mechanisms and CPG strong-encryption practice for IT and remote OT traffic, but they do not establish measured insider-threat mitigation effectiveness or local deployment compatibility.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC feasibility conclusion requires exact infrastructure architecture and local product/version details; absent those, keep the assessment GENERAL.",
+      "If the implementation is limited to conventional encryption without a specialized construction, the supplied records do not support technical sufficiency for the insider-threat model.",
+      "Threat-mitigation fit requires mapping the insider data-leakage pathway to the cryptographic design, including context-based key generation, file marking, and key access controls.",
+      "Maintainability requires evidence of algorithm strength, replacement of weak/outdated encryption, and consideration of post-quantum implications for the target horizon."
+    ],
+    "constraints": [
+      "Technical feasibility is conditional on a cryptographic design matched to the insider-access model; conventional encryption should not be assumed sufficient [AE04C_F084D028D8E2AE06].",
+      "The support should not be read as measured operational effectiveness because the supplied directional records describe a prototype and design dependencies rather than deployed mitigation outcomes [AE04S_2674461DBC059388, AE04C_F084D028D8E2AE06].",
+      "Operability and maintainability are conditional on key exchange, certificate-based authentication, replay protection, and algorithm-strength updates as described in the supplied encryption guidance [DE_DE18_EAA59A9B7CEAD276, DE_DE18_CDC975345637E009, E_23_534489D29C38B327].",
+      "Threat-specific operability is conditional on context-based key generation and file marking as described in the prototype record [AE04S_2674461DBC059388]."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+    "evidence_gaps": [
+      "Exact local architecture, data stores, access paths, key-management, PKI/certificate, and data-marking integration details are absent.",
+      "The specific insider-access model and known/chosen-plaintext exposure for the deployment are absent.",
+      "Post-prototype operational-effectiveness, scalability, and maintainability evidence for the 2025-2027 window is absent.",
+      "Deployment-specific product/version or algorithm-support details are absent."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The frozen action is CRYPTOGRAPHY for THREAT_INSIDER_THREAT within 2025-2027. Under the Technical Feasibility lens, the supplied records contain one direct technical-enablement record and one direct technical-limitation record. AE04S_2674461DBC059388 reports that an evaluated prototype was explicitly designed for insider-threat data leakage using cryptographic protection, included context-based key generation and file marking, and passed most reported NIST randomness tests. This supports general technical feasibility: cryptography can be engineered for this threat model. AE04C_F084D028D8E2AE06 reports that insider threats provide stronger attacker capabilities, including known- or chosen-plaintext style attacks, and that conventional encryption should not be treated as automatically sufficient because effectiveness depends on cryptographic design and insider-access model. This challenges naive or off-the-shelf cryptography deployments, but it does not establish that cryptography is technically infeasible; it establishes a design condition. Deployment-maturity records describe TLS/SSL, IPSec, and CPG strong-encryption practices, but under the directional grounding contract they are supplementary context and do not by themselves create direction. On balance, the direct enablement evidence supports general technical feasibility now, while the limitation makes threat-mitigation fit conditional on specialized design. Sufficiency is PARTIAL because exact deployment architecture, operational effectiveness, scalability, maintainability, and deployment-specific product/version details are not supplied.",
+    "stance": 1
+  },
+  "assessment_sha256": "fbdc81e4a3c52fb6e4fcdb17f6925340cbcb09fa60d122ea123502c6c4177808",
+  "checkpoint_sha256": "5690f453abb286e3f4b8770c5969525077f9a1ff102410b4f876fefd59e1c54e",
+  "created_at": "2026-12-25T06:52:45.098452+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE04C_F084D028D8E2AE06",
+        "AE04S_2674461DBC059388",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "32bbab98685ef3a836feeba073af548bef99b74e4e632f77f035256ecc305402",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__eu__cis_ig2__f3fd6cd9bf90d944",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__us__cis_ig2__d374108f130df77c"
+    ],
+    "payload_sha256": "389e8f636881810d77bd72701b6282716cf509753ebb04831e7eedc228c5ecfd",
+    "payload_transform_id": null,
+    "prompt_variant": "P3_DECISION_FIRST",
+    "repeat_index": 43,
+    "response_schema_sha256": "f5bae54638c7c06390dccefb71cf29b6ec66eec14aac147897f8564dfd509acc",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "a1e4b672b4da8eea416b11dd6f1907ead73e9ef4147b402c062439c83cd7190b",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "e048b35e87fabd49fb7a13fbd407cf8de655dc704bb25acdef315d0de4170dd1",
+    "variant_id": "P3_DECISION_FIRST"
+  }
+}

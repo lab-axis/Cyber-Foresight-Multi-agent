@@ -1,0 +1,145 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLM_GOV_ENABLE_LIFECYCLE",
+        "evidence_ids": [
+          "DE_DE14_575D613F0598EF5E"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SSL VPN guidance supplies institutional lifecycle practices for secure transport deployment, including event logging for successful and failed logins, prototype testing, pilot deployment before enterprise-wide rollout, phased migration, technical documentation, complementary controls, and ongoing monitoring/upgrading/certificate renewal.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLM_GOV_ENABLE_RETROFIT",
+        "evidence_ids": [
+          "DE_DE18_20A979A3238D1DE6"
+        ],
+        "scope": "GENERAL",
+        "statement": "DHS control-systems encryption guidance provides a pathway for retrofitting SSL/TLS onto existing protocols and identifies prerequisites such as deployment of a trusted CA for the web of trust and recommended DNS security measures.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLM_COMPLIANCE_SESSION_HTTPS",
+        "evidence_ids": [
+          "DE_DE13_055FC5E35FA61DD5"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST digital identity guidance imposes session-security constraints on HTTPS-related deployments: session cookies SHALL be accessible only on secure HTTPS sessions, and authenticated sessions SHALL NOT fall back to insecure transport such as from HTTPS to HTTP following authentication.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLM_COMPLIANCE_TLS_CONFIG",
+        "evidence_ids": [
+          "DE_DE10_4BE87A62A6676C99"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST TLS implementation guidance imposes configuration constraints on TLS/HTTPS deployments, including support requirements for the Encrypt-then-MAC extension where CBC cipher suites are negotiated, prohibition of truncated HMAC tags in conjunction with variable-length padding, and mandatory PSK Exchange Modes support for TLS 1.3 servers using the Pre-Shared Key extension.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC regional/legal feasibility judgment requires supplied regulatory_applicability evidence for the frozen jurisdiction.",
+      "If the deployment’s authenticated sessions are subject to the supplied session-authenticity guidance, implementation should enforce HTTPS-only session cookies and avoid fallback from HTTPS to HTTP after authentication.",
+      "If the deployment’s TLS implementation includes CBC cipher suites or TLS 1.3 Pre-Shared Key features, it should satisfy the supplied extension-support and padding-restriction constraints.",
+      "Enterprise-wide deployment should be preceded by prototype/pilot testing and phased migration with documentation, complementary controls, and ongoing monitoring as described in the supplied lifecycle guidance."
+    ],
+    "constraints": [
+      "HTTPS-related session handling must satisfy secure-session constraints where the supplied NIST session-authenticity guidance applies, including HTTPS-only session cookies and no fallback to insecure HTTP after authentication.",
+      "TLS/HTTPS deployment must satisfy supplied TLS implementation constraints where the relevant TLS versions, cipher suites, or PSK features are in scope.",
+      "Institutional rollout should incorporate supplied lifecycle governance practices such as logging, prototype/pilot testing, phased migration, documentation, complementary controls, and ongoing monitoring and certificate renewal.",
+      "No jurisdiction-specific legal or regulatory conclusion can be drawn from the supplied masked-jurisdiction records."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+    "evidence_gaps": [
+      "No regulatory_applicability evidence for the frozen masked jurisdiction is supplied, which is required for a DEPLOYMENT_SPECIFIC institutional/regional direction.",
+      "No supplied evidence establishes whether the frozen reference enterprise already enforces HTTPS/TLS, has the governance capacity, accountability/auditability mechanisms, or data-sovereignty controls relevant to this action.",
+      "No supplied evidence establishes jurisdiction-specific data sovereignty, cross-border, sector, privacy, or other legal obligations applicable to HTTPS/session controls.",
+      "No supplied evidence distinguishes the institutional burden of HTTPS deployment from general SSL/TLS guidance or confirms the applicability of the supplied NIST or DHS guidance to the frozen scenario."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied action-specific decision evidence contains both grounded institutional enablement and grounded institutional constraint material. Governance_enablement records provide institutional implementation pathways for SSL/TLS-related secure transport deployment: lifecycle practices for testing, pilot deployment, phased migration, documentation, monitoring, and certificate renewal, and a retrofitting guidance pathway that identifies trust and DNS-related prerequisites. Compliance_constraint records impose direct session and TLS configuration constraints, including HTTPS-only session cookies, no insecure fallback after authentication, and specific TLS extension/padding implementation requirements. The support material is deployment-governance guidance, while the challenge material is direct configuration constraint language tied to session security and TLS implementation. No supplied record provides regulatory_applicability for the frozen masked jurisdiction, so a deployment-specific regional/legal direction cannot be grounded. The GENERAL institutional evidence is therefore mixed rather than clearly supporting or materially challenging feasibility.",
+    "stance": 0
+  },
+  "assessment_sha256": "04358d728ab80da26fabc4c5a7fb2832609396f7e232237493281f412cd11ac1",
+  "checkpoint_sha256": "fef637927fbaf5bcb453a003a155d1f5bc179cfd9b9123b1646719cd4a9ea0a2",
+  "created_at": "2026-12-25T10:09:11.365313+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE10_4BE87A62A6676C99",
+        "DE_DE13_055FC5E35FA61DD5",
+        "DE_DE14_575D613F0598EF5E",
+        "DE_DE18_20A979A3238D1DE6"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "e2da5f93b5b2ecae141d769a4f7f03d586be38f35553f74cb23d248d370806be",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__eu__cis_ig2__fe2cfaabfe15ac22",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__us__cis_ig2__ca17874daf97b0d5"
+    ],
+    "payload_sha256": "a62a24f9bf9bb4cd01d9a90af914aaa6417ee549eac808b9a7c2d76c6cc70a60",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "97f8c458eaa0e68f3f93c07b0bb2cbb2e813715c199b81a479238bc03a1bc2c5",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "fe6869f9d83d549ecd4f38517f6ce52690caa55971143340597fe1a41764c4f7",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "b643796326083c64d0331077f42b5d500dc70da99f44d2d4524cf32debb30c89",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

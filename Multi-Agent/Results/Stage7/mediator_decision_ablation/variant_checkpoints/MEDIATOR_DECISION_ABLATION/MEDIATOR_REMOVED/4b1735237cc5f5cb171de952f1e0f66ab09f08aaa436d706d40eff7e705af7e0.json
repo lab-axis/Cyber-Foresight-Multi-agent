@@ -1,0 +1,152 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLM_001",
+        "evidence_ids": [
+          "AE07S_C1EF15B9628497F0"
+        ],
+        "scope": "GENERAL",
+        "statement": "The 2024 session-hijacking countermeasure evidence supports HTTPS/TLS as an important transport-layer control within a broader session-protection strategy for interception-oriented hijacking.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_002",
+        "evidence_ids": [
+          "AE07C_9CBF5980D3BA474A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The OIPM evidence challenges HTTPS as a standalone control for all session-hijacking paths because session tokens can still be stolen through XSS or malicious browser extensions after a secure transport channel exists and several existing session protections remain ineffective against user-level malware.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_003",
+        "evidence_ids": [
+          "DE_DE14_5FC183B8D7DD961A"
+        ],
+        "scope": "GENERAL",
+        "statement": "The NIST SSL VPN record provides a case study for planning and implementing an SSL VPN solution, supplying supplementary deployment-maturity context relevant to the frozen HTTPS mitigation.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CLM_004",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen reference-enterprise profile is CIS IG2, described as multi-department enterprise IT with personnel responsible for managing and protecting infrastructure, where some safeguards depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CLM_005",
+        "evidence_ids": [
+          "E_33_13A684B424C1D15B"
+        ],
+        "scope": "GENERAL",
+        "statement": "The Crossref PMT publication trend is bibliographic activity only and does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "If the intended protection goal extends beyond interception-oriented session hijacking, HTTPS/TLS must be combined with additional controls for the residual token-theft paths identified in the limitation evidence.",
+      "A deployment-specific feasibility conclusion requires exact information on the sessions/transport endpoints to be protected, existing protocol or encryption constraints, and whether HTTPS/TLS can be enforced without incompatible fallback or configuration conflicts.",
+      "For the CIS IG2 reference profile, confirm that the enterprise-grade technology and specialized expertise needed for some safeguards are available for installation, configuration, and ongoing maintenance."
+    ],
+    "constraints": [
+      "HTTPS/TLS is relevant to interception-oriented session-hijacking protection but is bounded by residual token-theft paths via XSS or malicious browser extensions and user-level malware.",
+      "The action is positioned as an important transport-layer control within a broader session-protection strategy, not as a standalone all-path session-hijacking control.",
+      "The CIS IG2 reference profile indicates that some safeguards may depend on enterprise-grade technology and specialized expertise to install and configure.",
+      "The supplied Crossref publication trend does not establish deployment maturity, operational effectiveness, or causal mitigation effectiveness."
+    ],
+    "decision_object_id": "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+    "evidence_gaps": [
+      "Exact target architecture for the sessions, applications, APIs, remote-access endpoints, or transport endpoints to be protected is not supplied, so deployment-specific HTTPS/TLS compatibility cannot be confirmed.",
+      "Actual deployment, enforcement, and operational maintenance of HTTPS/TLS in the target environment are not established by the supplied publication-trend evidence, which is bibliographic only.",
+      "Evidence on whether complementary controls for the residual XSS/browser-extension/user-level-malware token-theft paths are present or feasible in the target environment is absent.",
+      "Evidence-supported scalability, maintainability, or operational performance constraints specific to the target environment are absent."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The action-specific enablement evidence supports HTTPS/TLS as a transport-layer countermeasure for interception-oriented session hijacking. The action-specific limitation evidence shows that HTTPS alone does not cover all session-hijacking paths, so the support is qualified to a partial, transport-level role rather than a standalone all-path control. The limitation concerns residual coverage after a secure transport channel exists, while exact target architecture and operational deployment evidence are absent. Therefore, a GENERAL support direction survives for technical feasibility, but sufficiency remains PARTIAL for any deployment-specific conclusion.",
+    "stance": 1
+  },
+  "assessment_sha256": "9e8cd79bd3479177436730c378e94b0cb6e061ae10d06b38e66b7dfeb644ab28",
+  "checkpoint_sha256": "033e86170cbb4287e7cebd33ff083da15a0072d0126a63b8e9ed3a576de97381",
+  "created_at": "2026-12-25T05:29:52.873790+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__session_hijacking__https",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE07C_9CBF5980D3BA474A",
+        "AE07S_C1EF15B9628497F0",
+        "DE_DE14_5FC183B8D7DD961A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "4b1735237cc5f5cb171de952f1e0f66ab09f08aaa436d706d40eff7e705af7e0",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__kr__cis_ig2__0d5f16e277d1b634",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__eu__cis_ig2__fe2cfaabfe15ac22",
+      "contextual__decision__main__session_hijacking__https__pmt_https__687c5c9567287d67__us__cis_ig2__ca17874daf97b0d5"
+    ],
+    "payload_sha256": "d22e0a817aa1466cd49be10158df3f2da1e70c25f54437a8f0c3cfe75ea7bc35",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "861f8378e4d0c581dc1985dfd63b54984fc8f42accb084ab13c3a73c8240202e",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "fe6869f9d83d549ecd4f38517f6ce52690caa55971143340597fe1a41764c4f7",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "d500a931bbd2a4d5dce7a322c841c8b068d37936939318eea0fd4435c753aa58",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

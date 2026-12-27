@@ -1,0 +1,139 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_GEN_SUPPORT_1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-57 Part 1 Rev. 5 provides institutional governance enablement for CRYPTOGRAPHY by specifying accountability/traceability for entities authorized to generate, access, destroy, or otherwise use cryptographic keys, recording who or what performs those actions, auditing key-access logs for security violations, and tracing key access over the key lifecycle.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_GEN_SUPPORT_2",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA CPG provides an institutional implementation pathway for CRYPTOGRAPHY by recommending strong and agile encryption, use of properly configured and up-to-date SSL/TLS to protect data in transit when technically feasible, identification and updating of outdated or weak encryption, consideration of post-quantum cryptography implications, and a scope covering all IT traffic and remote OT assets that communicate with external entities.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_GEN_CHALLENGE_1",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-131A REV. 2 imposes a compliance constraint on CRYPTOGRAPHY by specifying cryptographic algorithm approval status: two-key TDEA encryption is disallowed, three-key TDEA encryption is deprecated through 2023 and disallowed after 2023 unless specifically allowed by other NIST guidance, SKIPJACK encryption is disallowed, and AES-128, AES-192, and AES-256 encryption and decryption are acceptable.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CTX_1",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen CIS IG2 reference profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments, possible regulatory burdens, and IG2 safeguards that address increased operational complexity and can depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC institutional/regional feasibility direction would require jurisdiction-specific regulatory applicability evidence in addition to eligible governance_enablement or compliance_constraint evidence.",
+      "A stronger positive GENERAL institutional feasibility judgment would require evidence that the organization can exercise the referenced key-management accountability/traceability and encryption implementation pathways without unquantified resource or expertise barriers.",
+      "A stronger negative GENERAL institutional feasibility judgment would require evidence that the NIST algorithm-transition constraint creates a blocking institutional barrier to adopting or maintaining the CRYPTOGRAPHY action, rather than only constraining algorithm selection."
+    ],
+    "constraints": [
+      "Institutional support is grounded in key-management accountability/traceability guidance (DE_DE08_031120C53EF050F3) and CPG encryption implementation guidance (E_23_534489D29C38B327); this support does not establish exact resource capacity, staffing, budget, vendor, product version, architecture, implementation timeline, or ransomware-specific effectiveness.",
+      "Algorithm-selection feasibility is constrained by NIST SP 800-131A REV. 2 status requirements for cryptographic algorithms, including disallowed or deprecated encryption algorithms and acceptable AES variants (DE_DE09_6719137897848A9E)."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+    "evidence_gaps": [
+      "Jurisdiction-specific regulatory applicability, data-sovereignty, cross-border, or compliance-obligation evidence for the masked jurisdiction is missing; therefore a DEPLOYMENT_SPECIFIC regional/legal feasibility judgment is not supported.",
+      "Deployment-specific evidence is missing for current algorithm inventory, key-management capability, audit capability, expertise, budget, staffing, procurement, exact implementation timeline, and exact control effectiveness in the frozen CIS IG2 reference enterprise.",
+      "No supplied eligible evidence links the governance_enablement or compliance_constraint records to ransomware-specific institutional adoption outcomes, governance pathway adoption, or organizational implementation of CRYPTOGRAPHY."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "For the GENERAL institutional question, the supplied directional evidence is mixed. NIST key-management guidance provides governance enablement for CRYPTOGRAPHY through accountability and traceability of key generation, access, use, and destruction (DE_DE08_031120C53EF050F3), and CISA CPG provides an institutional implementation pathway for encryption through properly configured TLS/SSL, identification and replacement of weak or outdated encryption, and defined scope for IT traffic and remote OT assets (E_23_534489D29C38B327). These support institutional feasibility but do not establish exact resource capacity, staffing, budget, vendor, product version, architecture, implementation timeline, or ransomware-specific effectiveness. NIST SP 800-131A REV. 2 provides a compliance constraint on CRYPTOGRAPHY by specifying algorithm approval status, including disallowed or deprecated encryption algorithms and acceptable AES variants, which creates institutional algorithm-selection and transition constraints (DE_DE09_6719137897848A9E). This constraint does not establish infeasibility, but it materially conditions feasibility. The frozen scenario masks the jurisdiction and supplies no directionally eligible jurisdiction-specific regulatory applicability evidence for this lens, so a DEPLOYMENT_SPECIFIC regional/legal feasibility judgment is not supported. The surviving GENERAL direction is therefore mixed rather than conclusively supportive or challenging, with PARTIAL sufficiency because narrower deployment-specific context is missing.",
+    "stance": 0
+  },
+  "assessment_sha256": "b9b8d1ae3a34c7823ba19ee2a94be4ac724d087e188f0c38141a44dc12e177cc",
+  "checkpoint_sha256": "1cf60b83cec4220c0388de4b8d727a09c7171c39d81934659e5df1303357b5ff",
+  "created_at": "2026-12-25T03:39:05.960670+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "689123a8a3af966eaa80b2ce3df9560060c6c7d9b80b205d295419e897d161cd",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__us__cis_ig2__11885d6e5dd87a51"
+    ],
+    "payload_sha256": "aee60b42212bd31a6f867fa30073d79b211d428ab7ebe0d17543736734714ca5",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "cb8f97f1a80e2a0fb9296704a764151bf550e9b3d2aa11ffeeee7a7930f8e1a3",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "151f857657edd5948670a7ace43bb20946a0f4a36d44f071b6daca65f2f7b492",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "475644d19029a78af1ae11ccca28d713d869ece9124389385cd55028340f1c9c",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

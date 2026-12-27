@@ -1,0 +1,132 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-1",
+        "evidence_ids": [
+          "AE05S_CCD7CA4B2AE10DC9"
+        ],
+        "scope": "GENERAL",
+        "statement": "A 2024 case study directly applies IDS components including Snort and Fail2Ban to brute-force defense, combined with a honeypot and alerting workflow, and treats IDS/IPS-style monitoring and blocking as an implementable response to repeated authentication attacks rather than only a generic control.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-2",
+        "evidence_ids": [
+          "AE05C_2D35A464AD6F0FAE"
+        ],
+        "scope": "GENERAL",
+        "statement": "Distributed low-rate brute-force attacks can stay below per-host login thresholds and evade ordinary IDS/IPS security rules, and TOPASE was proposed because existing countermeasures were ineffective against this disciplined-IP pattern, documenting a direct limitation of conventional IDS/IPS use.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-3",
+        "evidence_ids": [
+          "DE_DE04_0B017D64401987E4"
+        ],
+        "scope": "GENERAL",
+        "statement": "Organizations planning to use multiple IDPS technologies or products should consider whether the IDPSs should be integrated; direct integration or SIEM-based indirect integration is described, and before evaluating IDPS products, organizations should define requirements and understand the organization's system and network environments so that a compatible IDPS can be selected.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "Maintain the supported GENERAL technical feasibility only if the deployment implements a brute-force-specific IDS/IPS monitoring, alerting, or blocking workflow, consistent with the Snort/Fail2Ban case study (AE05S_CCD7CA4B2AE10DC9).",
+      "Address the documented distributed low-rate evasion limitation with correlated IDPS log analysis, threshold adjustment, or supplementary detection before treating ordinary IDS/IPS as sufficient for all brute-force patterns (AE05C_2D35A464AD6F0FAE).",
+      "Resolve deployment-specific feasibility by defining IDPS requirements, assessing the local system/network environment, and planning direct or SIEM-based integration where multiple IDPS technologies or products are used (DE_DE04_0B017D64401987E4)."
+    ],
+    "constraints": [
+      "Ordinary IDS/IPS security rules can be evaded by distributed low-rate brute-force attacks that stay below per-host login thresholds, so reliance on standard IDPS thresholding alone is a technical limitation for some brute-force patterns (AE05C_2D35A464AD6F0FAE).",
+      "The direct support evidence is a specific 2024 Snort/Fail2Ban brute-force case study; it does not by itself establish compatibility with the frozen deployment's exact network architecture, selected IDPS product, or operational integration (AE05S_CCD7CA4B2AE10DC9; DE_DE04_0B017D64401987E4).",
+      "IDPS compatibility and integration decisions require defined requirements and understanding of the organization's system and network environments; multiple IDPS technologies or products may require direct integration or SIEM-based indirect integration (DE_DE04_0B017D64401987E4)."
+    ],
+    "decision_object_id": "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__kr__cis_ig2__34d0cb5b5b665cd6",
+    "evidence_gaps": [
+      "Exact local network topology, authentication exposure, IDPS placement, product/version, sensor type, and traffic-volume constraints are not supplied; these are required for a DEPLOYMENT_SPECIFIC technical feasibility conclusion.",
+      "Whether the environment exhibits distributed low-rate brute-force patterns and whether the planned IDPS deployment includes correlated IDPS log analysis or supplementary detection beyond per-host thresholds is not established (AE05C_2D35A464AD6F0FAE).",
+      "Operational readiness for IDPS alert handling and SIEM/log correlation in the specific deployment is not specified in the supplied action-specific evidence (DE_DE04_0B017D64401987E4)."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific technical evidence contains one direct enablement and one direct limitation for IDS/IPS against brute-force attacks. The enablement record shows a 2024 case study applying Snort and Fail2Ban to brute-force defense with honeypot and alerting workflow, and it treats IDS/IPS-style monitoring and blocking as an implementable response to repeated authentication attacks. The limitation record shows that distributed low-rate brute-force attacks can evade ordinary IDS/IPS security rules, which qualifies threat-mitigation fit but does not establish that IDS/IPS cannot be implemented or operated. The NIST IDPS guidance is relevant deployment-maturity context: compatibility, integration, and product selection depend on defined requirements and understanding of the local system/network environment. Because exact local architecture, product/version, sensor placement, and operational integration details are not supplied, the grounded direction is preserved as GENERAL technical feasibility with PARTIAL sufficiency, not as a deployment-specific compatibility conclusion.",
+    "stance": 1
+  },
+  "assessment_sha256": "f64918627e0fd272a8d585a2219631569ade632a5fff6a9da03ce38f675c5591",
+  "checkpoint_sha256": "5af7d133d9552ad3790ed2f8a4b35ef678b0303d9b25e4e1f5ff4b4672756fe7",
+  "created_at": "2026-12-25T12:25:14.347626+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__brute_force__ids_ips",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE05C_2D35A464AD6F0FAE",
+        "AE05S_CCD7CA4B2AE10DC9",
+        "DE_DE04_0B017D64401987E4"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "2b0c155ef858097d0fe259c476d413bf24fa6ec481c76c4fb2ae7f533fe20a8d",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__kr__cis_ig2__34d0cb5b5b665cd6",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__eu__cis_ig2__273ea84f8eb197e7",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__us__cis_ig2__d54d96d1e25889bf"
+    ],
+    "payload_sha256": "03a169290d888d8f1da47ccaad3e0add134219b9b7062fd286349a9481a68f62",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 46,
+    "response_schema_sha256": "d9c914cbc2c8f663162963312a739d874597c7e41f5a3637d99ea9c1eb434e87",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 46,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "bd5f1107fdb9230aa8eb019ff19a22e5bb051f27d6678207abd1a106f5502841",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "3a0e5b9625fb489ad0d40249c8ff2fb51b5967ecb151b6247754d3b8e72fbd47",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

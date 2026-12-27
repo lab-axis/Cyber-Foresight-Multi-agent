@@ -1,0 +1,134 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLAIM_1",
+        "evidence_ids": [
+          "AE05S_CCD7CA4B2AE10DC9"
+        ],
+        "scope": "GENERAL",
+        "statement": "A 2024 case study treats IDS/IPS-style monitoring and blocking, specifically using Snort and Fail2Ban with a honeypot and alerting workflow, as an implementable response to repeated authentication attacks associated with brute force.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLAIM_2",
+        "evidence_ids": [
+          "AE05C_2D35A464AD6F0FAE"
+        ],
+        "scope": "GENERAL",
+        "statement": "Distributed low-rate brute-force attacks can stay below per-host login thresholds and evade ordinary IDS/IPS security rules, documenting a direct technical limitation of conventional IDS/IPS use against that brute-force pattern.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLAIM_3",
+        "evidence_ids": [
+          "DE_DE04_0B017D64401987E4"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST IDPS guidance states that organizations should define IDPS requirements, understand the characteristics of their system and network environments, and consider direct or indirect integration of IDPS technologies when selecting compatible IDPS.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical-feasibility judgment would need the exact target architecture, IDPS product/version and mode, network segments to monitor, and integration with existing logging/alerting controls.",
+      "A threat-mitigation-fit judgment would need evidence about the expected brute-force attack variants, especially whether distributed low-rate disciplined-IP behavior is in scope.",
+      "If the frozen enterprise profile requires enterprise-grade technology or specialized expertise, deployment-specific feasibility would need evidence that the organization can provide or procure the needed IDPS operating skills and integration capability [CTX_CIS_IG2_9F94838146D9C3A4]."
+    ],
+    "constraints": [
+      "The cited feasibility support is limited to a case-study implementation of IDS/IPS-style monitoring and blocking for repeated authentication attacks, not to a confirmed enterprise-wide effectiveness claim [AE05S_CCD7CA4B2AE10DC9].",
+      "Ordinary per-host threshold-based IDS/IPS rules may be evaded by distributed low-rate disciplined-IP brute-force patterns, which constrains threat-mitigation fit for that brute-force variant [AE05C_2D35A464AD6F0FAE].",
+      "Deployment-specific technical feasibility would require requirements definition, understanding of the system and network environment, and an integration approach for IDPS technology [DE_DE04_0B017D64401987E4].",
+      "The frozen reference-enterprise profile is CIS IG2, which describes multi-department enterprise IT and notes that some IG2 safeguards may depend on enterprise-grade technology and specialized expertise to install and configure [CTX_CIS_IG2_9F94838146D9C3A4]."
+    ],
+    "decision_object_id": "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__b69c6c86ac0712b1__kr__cis_ig2__cbe2bcfb0bcf5718",
+    "evidence_gaps": [
+      "The supplied evidence does not identify the exact local network architecture, authentication surfaces, traffic volume, IDPS deployment mode, product/version, existing SIEM or lockout controls, or alerting workflow for the frozen enterprise.",
+      "The supplied evidence does not establish whether the forecasted brute-force threat includes distributed low-rate disciplined-IP attack patterns that would trigger the cited IDS/IPS evasion limitation.",
+      "The supplied evidence does not provide direct enterprise-scale operational evidence for IDS/IPS tuning, alert volume, scalability, maintainability, or specialized expertise needs in this exact CIS IG2 deployment.",
+      "The supplied records do not establish whether the technical feasibility of IDS/IPS changes over the 2025-2027 horizon; the directional evidence is general and not horizon-specific."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied records contain both a grounded technical enablement and a grounded technical limitation for IDS/IPS against brute-force attack. The 2024 case study directly supports general technical feasibility by describing IDS/IPS-style monitoring and blocking as an implementable response to repeated authentication attacks associated with brute force [AE05S_CCD7CA4B2AE10DC9]. The 2016 finding directly challenges the threat-mitigation fit of ordinary IDS/IPS by documenting that distributed low-rate brute-force attacks can stay below per-host login thresholds and evade ordinary IDS/IPS security rules [AE05C_2D35A464AD6F0FAE]. NIST IDPS integration guidance provides deployment-maturity context that IDPS selection depends on requirements, environment understanding, and integration, but it does not itself create a directional feasibility claim [DE_DE04_0B017D64401987E4]. Because the frozen CIS IG2 context does not supply exact local architecture, IDPS product/version, deployment mode, integration state, or alerting workflow, and because the supplied evidence does not establish whether the forecasted brute-force threat includes the distributed low-rate disciplined-IP pattern, the overall general technical-feasibility direction is mixed rather than clearly supported or challenged. No deployment-specific directional claim is made because the required local technical context is missing.",
+    "stance": 0
+  },
+  "assessment_sha256": "607dddf27c368a8671c81fe82704b3b821230c45d03d0f8e4bfd0a99c26e66fc",
+  "checkpoint_sha256": "41e05ee0c5c333a5b94826ec09e98df2593dc94ef409f427dd7ab1b079b56662",
+  "created_at": "2026-12-25T09:20:03.067854+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__brute_force__ids_ips",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE05C_2D35A464AD6F0FAE",
+        "AE05S_CCD7CA4B2AE10DC9",
+        "DE_DE04_0B017D64401987E4"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "1bba34cdf63a599d1fdab06e1467470a429c805140fd25f1bc2e65e5b4102578",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__b69c6c86ac0712b1__kr__cis_ig2__cbe2bcfb0bcf5718",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__b69c6c86ac0712b1__eu__cis_ig2__1653188ccf9e9fa6",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__b69c6c86ac0712b1__us__cis_ig2__555e6ba6bbfdbe85"
+    ],
+    "payload_sha256": "95de0fbf9187b0d6d450b4d4973bd2264d7a13e24ebd1318ad8c0308b02f8cb9",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "d9c914cbc2c8f663162963312a739d874597c7e41f5a3637d99ea9c1eb434e87",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "847b8a3a252d3fdf03841eeed84ff37437d30a37b7fc5fc54e568b7049cac45a",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "8c780c85a8a73e6d0c205d435795c523dc750bf2ac35313541e31db4703ce3c9",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

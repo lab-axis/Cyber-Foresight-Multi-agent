@@ -1,0 +1,132 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-SUP-1",
+        "evidence_ids": [
+          "AE05S_CCD7CA4B2AE10DC9"
+        ],
+        "scope": "GENERAL",
+        "statement": "A 2024 case study directly applies IDS components, including Snort and Fail2Ban, to brute-force defense with a honeypot and alerting workflow, showing IDS/IPS-style monitoring and blocking is an implementable response to repeated authentication attacks.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CHL-1",
+        "evidence_ids": [
+          "AE05C_2D35A464AD6F0FAE"
+        ],
+        "scope": "GENERAL",
+        "statement": "TOPASE reports that distributed low-rate brute-force attacks can stay below per-host login thresholds and evade ordinary IDS/IPS security rules, and that existing countermeasures were ineffective against this disciplined-IP pattern, documenting a direct technical limitation of conventional IDS/IPS use.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-NEU-1",
+        "evidence_ids": [
+          "DE_DE04_0B017D64401987E4"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST IDPS guidance states that organizations should understand the characteristics of their system and network environments, define goals and objectives, and consider direct or indirect IDPS integration before selecting a compatible IDPS.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility conclusion would require evidence identifying the target authentication systems, network segment, traffic volume, existing logging/SIEM integration, and whether IDS or IPS mode is intended.",
+      "If the anticipated brute-force pattern includes distributed low-rate disciplined-IP behavior, additional detection or prevention mechanisms beyond ordinary per-host IDS/IPS rules would need to be evaluated (AE05C_2D35A464AD6F0FAE).",
+      "Operational feasibility would require evidence of IDPS tuning, signature management, alert triage, and integration practices appropriate to the frozen enterprise context."
+    ],
+    "constraints": [
+      "The support for technical feasibility is qualified by the documented evasion limitation for distributed low-rate brute-force patterns (AE05C_2D35A464AD6F0FAE).",
+      "Deployment-specific compatibility would depend on selecting an IDPS aligned with the organization's existing system and network environment and monitoring goals (DE_DE04_0B017D64401987E4).",
+      "The supplied records do not establish exact product/version, architecture, deployment mode, traffic volume, or integration compatibility, so no deployment-specific feasibility conclusion is made."
+    ],
+    "decision_object_id": "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__kr__cis_ig2__34d0cb5b5b665cd6",
+    "evidence_gaps": [
+      "Exact local network architecture, authentication endpoints, existing SIEM/log infrastructure, IDPS product/version, and deployment mode are not supplied.",
+      "The frozen forecast does not specify whether the brute-force attack pattern is single-source high-rate, credential stuffing, password spraying, or distributed low-rate, so the operational relevance of the evasion limitation remains conditional.",
+      "No exact staffing, skill, or operational tuning evidence is supplied for the frozen deployment context."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific records present a mixed technical-feasibility picture for IDS/IPS against Brute Force Attack. One action-specific record directly supports feasibility by showing IDS components applied to brute-force defense as an implementable response. Another action-specific record directly challenges feasibility by documenting a technical limitation in which distributed low-rate brute-force patterns can evade ordinary IDS/IPS rules. The NIST IDPS deployment-maturity record supplies neutral integration and environment-fit context but cannot by itself establish a directional feasibility conclusion. Exact local architecture, product/version, deployment mode, and threat-variant detail are absent, so only a general technical-feasibility assessment is fully grounded.",
+    "stance": 0
+  },
+  "assessment_sha256": "872f66a59e207da90205a2ac70335ab08872967db490aeb6c5fa2579cc510ebd",
+  "checkpoint_sha256": "33ea061c483e93d11e494a677f76e6dfc9fdada13a5067e69a3ff975d85d73cd",
+  "created_at": "2026-12-25T09:24:13.651439+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__brute_force__ids_ips",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE05C_2D35A464AD6F0FAE",
+        "AE05S_CCD7CA4B2AE10DC9",
+        "DE_DE04_0B017D64401987E4"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "71006bf08481d2ab3d63d1b28275483e5748eb07ff48c901890fefa4fbf550c3",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__kr__cis_ig2__34d0cb5b5b665cd6",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__eu__cis_ig2__273ea84f8eb197e7",
+      "contextual__decision__main__brute_force__ids_ips__pmt_ids_ips__689ac980fb89e61c__us__cis_ig2__d54d96d1e25889bf"
+    ],
+    "payload_sha256": "03a169290d888d8f1da47ccaad3e0add134219b9b7062fd286349a9481a68f62",
+    "payload_transform_id": null,
+    "prompt_variant": "P2_EVIDENCE_FIRST",
+    "repeat_index": 44,
+    "response_schema_sha256": "d9c914cbc2c8f663162963312a739d874597c7e41f5a3637d99ea9c1eb434e87",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "bd5f1107fdb9230aa8eb019ff19a22e5bb051f27d6678207abd1a106f5502841",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "891e177560807e8a0757f9571c7a2551334d9f5c87f1891599b7e2b3dcf951b3",
+    "variant_id": "P2_EVIDENCE_FIRST"
+  }
+}

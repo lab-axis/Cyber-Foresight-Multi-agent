@@ -1,0 +1,132 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-C1",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "The key-management guidance supports feasible institutional governance of cryptography by requiring traceability and auditability for key generation, access, use, and destruction, including audit of logs for security violations.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-C2",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The CPG record supports feasible institutional deployment of cryptography through a recommended strong-encryption action: properly configured and up-to-date SSL/TLS used where technically feasible, with outdated or weak encryption identified and updated where feasible.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-C3",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The algorithm-transition record challenges unqualified cryptography adoption by documenting disallowed or time-limited algorithm statuses, including two-key TDEA encryption disallowed, three-key TDEA encryption disallowed after 2023 unless specifically allowed, and SKIPJACK encryption disallowed, while listing AES-128, AES-192, and AES-256 as acceptable.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "Key management controls must provide traceability and auditability for entities that generate, access, use, or destroy cryptographic keys.",
+      "Algorithm choices must account for the supplied transition/approval constraints and avoid disallowed algorithms where the guidance applies.",
+      "Deployment planning must assess technical feasibility of TLS/SSL and other cryptographic safeguards, including replacement of outdated or weak encryption where feasible."
+    ],
+    "constraints": [
+      "Institutional feasibility depends on establishing key lifecycle traceability and auditability for cryptographic key generation, access, use, and destruction.",
+      "Algorithm selection is constrained by the supplied transition/approval statuses; disallowed or deprecated algorithm use is not a neutral option, while AES variants are listed as acceptable.",
+      "Encryption deployment is conditioned on technical feasibility, including proper TLS/SSL configuration and updating weak or outdated encryption where feasible."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is supplied for the masked region, so DEPLOYMENT_SPECIFIC regional/legal feasibility cannot be grounded.",
+      "No supplied evidence establishes the organization's current cryptographic algorithm inventory, legacy-system exposure, or exact compliance transition burden.",
+      "No supplied evidence establishes exact resource capacity, staffing, or specialized expertise available for cryptography implementation under the frozen CIS IG2 profile.",
+      "No supplied evidence establishes measured operational effectiveness or actual adoption of cryptography as an insider-threat mitigation."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "On balance, the supplied records support GENERAL institutional feasibility for CRYPTOGRAPHY. The key-management record provides an institutional accountability and auditability pathway for cryptographic key lifecycle actions, and the CPG record provides a general recommended pathway for deploying and maintaining strong encryption where technically feasible. The algorithm-transition record introduces a real compliance constraint, but it does not establish that the frozen organization uses disallowed algorithms or that the required transition is infeasible; it also identifies acceptable AES options. No jurisdiction-specific regulatory_applicability evidence is supplied for the masked region, so DEPLOYMENT_SPECIFIC regional/legal feasibility remains indeterminate and is retained as an evidence gap and conditional requirement rather than used to reverse the GENERAL direction.",
+    "stance": 1
+  },
+  "assessment_sha256": "1655ae192350f4eb6828fc89e77a266a3c8843ba28f1c5961cf246945514a528",
+  "checkpoint_sha256": "15ad283c9d7c14484f0e3647bed31aeae047765965f4b3c66bb4ded9713f2d44",
+  "created_at": "2026-12-25T06:26:44.754970+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "a1af3c459e755a8aa1fcc28433f73d952c19ba80670c6d431899727692443686",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__kr__cis_ig2__56c867d66a02c80f",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__61773f0bff5bf42f__us__cis_ig2__d374108f130df77c"
+    ],
+    "payload_sha256": "0b27822363c46d73a4bd891b6bcebcd6ceb72b68f6add37d989df111851c9f45",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "7ccb2cc5408cbecdbba5fe14804c6d911eadb3e00ae9d54a96c59cc1cf12bcc0",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "a1e4b672b4da8eea416b11dd6f1907ead73e9ef4147b402c062439c83cd7190b",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "9cab1c48d1e382f37614084c8376c40ef18132a56319ec4ebef9339467ddab10",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

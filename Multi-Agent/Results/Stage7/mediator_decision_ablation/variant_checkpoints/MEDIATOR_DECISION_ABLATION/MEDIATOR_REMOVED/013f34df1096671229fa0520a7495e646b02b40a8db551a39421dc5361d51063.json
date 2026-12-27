@@ -1,0 +1,141 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLAIM_001",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Institutional feasibility is supported by governance enablement for cryptographic controls: key-management guidance requires identification of authorized entities for key generation, access, destruction, and use, records of those actions, and auditability, while CISA CPG includes a recommended action for effective encryption, properly configured SSL/TLS, replacement of weak or outdated encryption, and consideration of post-quantum implications.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_002",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "Institutional feasibility is challenged by algorithm-transition compliance constraints: two-key TDEA encryption is disallowed, three-key TDEA encryption is deprecated through 2023 and disallowed after 2023 unless allowed by other NIST guidance, SKIPJACK encryption is disallowed, and AES-128/192/256 are acceptable, requiring algorithm selection, migration, and legacy-use governance.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_003",
+        "evidence_ids": [
+          "E_31_A0893427DD4F5B04",
+          "E_31_6BBE82F2BAC198B3",
+          "E_31_C1CFA326F0420DCA"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "For the frozen EU scenario, supplied EU primary-law records establish jurisdictional references to encryption and pseudonymisation: GDPR Article 32 includes pseudonymisation and encryption of personal data among appropriate technical and organisational security measures; NIS2 recitals reference state-of-the-art security and privacy-preserving measures such as pseudonymisation or encryption; and NIS2 national-strategy text references cybersecurity requirements in public procurement including encryption. These records establish scope but do not by themselves provide a positive or negative feasibility direction.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A definitive DEPLOYMENT_SPECIFIC EU feasibility judgment would require evidence that the reference enterprise is within the applicable EU legal scope and that the specific cryptography use case triggers the corresponding EU security obligations.",
+      "To support institutional feasibility, the selected cryptographic algorithms and key-management controls must align with the supplied algorithm-transition statuses and key accountability/traceability expectations.",
+      "A material deployment-specific challenge would require evidence that the enterprise’s cryptographic inventory or governance controls do not meet the supplied algorithm-transition or key-accountability expectations."
+    ],
+    "constraints": [
+      "Cryptographic algorithm deployment is constrained by transition statuses: two-key TDEA encryption is disallowed, three-key TDEA encryption is deprecated through 2023 and disallowed after 2023, SKIPJACK encryption is disallowed, and AES-128/192/256 are acceptable.",
+      "Key management must support accountability and traceability for authorized key generation, access, destruction, and use, including identification of accessing entities and auditability of key actions.",
+      "EU primary-law records supplied for the frozen scenario reference encryption and pseudonymisation in security, supervisory, and procurement contexts, but they do not by themselves establish an institutional direction for the frozen action."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__eu__cis_ig2__a6509fcb19df1610",
+    "evidence_gaps": [
+      "Exact EU legal applicability to the frozen reference enterprise is not supplied: the evidence does not establish whether it is a GDPR controller/processor, a NIS2 essential or important entity, or subject to sector-specific EU obligations.",
+      "No supplied EU-specific record establishes concrete EU requirements for cryptographic algorithms, key custody, data sovereignty, cross-border transfer, certification, or supervisory review for the frozen CRYPTOGRAPHY action.",
+      "The frozen context does not specify whether the enterprise uses disallowed or deprecated encryption algorithms or already has key-management audit and traceability controls, so the materiality of the challenge direction is conditional.",
+      "No supplied evidence addresses compliance burden, implementation cost, staffing, or procurement constraints specific to EU deployment of the cryptographic action."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the institutional/regional lens, the supplied records provide mixed direction for PMT_CRYPTOGRAPHY. There is grounded institutional enablement: NIST key-management guidance supports accountability and traceability for key lifecycle actions, and CISA CPG provides a recommended encryption implementation pathway. There is also grounded institutional constraint: NIST algorithm-transition guidance disallows or restricts certain legacy encryption algorithms, creating a compliance and migration constraint if such algorithms are in use. For the frozen EU scenario, supplied EU primary-law records establish jurisdictional references to encryption and pseudonymisation in security, supervisory, and procurement contexts, but regulatory applicability alone does not create a positive or negative feasibility direction. Because exact EU legal applicability to the reference enterprise and EU-specific cryptographic compliance obligations are not supplied, the overall institutional/regional feasibility remains mixed rather than decisively supported or challenged.",
+    "stance": 0
+  },
+  "assessment_sha256": "82f2bbe1208f403e6614b09c077526cf982445245f3237ca3b18bee518ca6d45",
+  "checkpoint_sha256": "a60f71082e82bcac930b5bf2054a4847f25ca6b8fea3d9c5c8de617433df6656",
+  "created_at": "2026-12-25T06:07:32.058933+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_BOUND",
+      "EU",
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327",
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "E_31_6BBE82F2BAC198B3",
+        "E_31_A0893427DD4F5B04",
+        "E_31_C1CFA326F0420DCA"
+      ],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "013f34df1096671229fa0520a7495e646b02b40a8db551a39421dc5361d51063",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__eu__cis_ig2__a6509fcb19df1610"
+    ],
+    "payload_sha256": "f33e279192e3f5606f0718779b110d4f444ff5196d6db554acba30cbd6437068",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "819457d4578a028fda0921483ff271207372f7f42304162500b70a092ba2e99e",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e84360d50a70c15bc328bd33eec63071fbd106eebab394bf5c141cd4cb3eab05",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "8e8a6c416f56e96b56ee782d1b3a16799a1eb861bedf340d468129ccd3db4098",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLM_001",
+        "evidence_ids": [
+          "AE03S_C5AF41A880A404C2"
+        ],
+        "scope": "GENERAL",
+        "statement": "Cryptographic-primitive analysis can materially support ransomware neutralization and reverse engineering across evaluated ransomware specimens.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_002",
+        "evidence_ids": [
+          "AE03C_E5522A35F4981027"
+        ],
+        "scope": "GENERAL",
+        "statement": "Ransomware can evade some cryptography-related entropy-based detection by altering observable entropy patterns, and some existing approaches impose nontrivial computational cost.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_003",
+        "evidence_ids": [
+          "E_23_534489D29C38B327",
+          "DE_DE18_CDC975345637E009",
+          "DE_DE18_EAA59A9B7CEAD276"
+        ],
+        "scope": "GENERAL",
+        "statement": "Official guidance frames encryption, TLS, and IPSec deployment as subject to technical-feasibility, performance, configuration, and key-management considerations.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical feasibility conclusion requires evidence on integration with the exact IT/OT architecture, performance overhead, key management, and operational procedures in the frozen enterprise context.",
+      "If cryptography-related detection is central to the mitigation, additional testing against entropy-manipulating ransomware behavior and computational-cost assessment would be required to reduce operational uncertainty.",
+      "Deployment should account for encryption feasibility conditions, outdated or weak algorithm replacement, and post-quantum considerations noted in E_23_534489D29C38B327."
+    ],
+    "constraints": [
+      "Cryptography-related detection is not universally robust, and ransomware can alter entropy patterns to evade detectors that rely on high entropy (AE03C_E5522A35F4981027).",
+      "Some existing cryptography-related approaches impose nontrivial computational cost (AE03C_E5522A35F4981027).",
+      "Encryption and TLS use is conditioned on technical feasibility, and OT communications may be constrained by latency and availability considerations (E_23_534489D29C38B327).",
+      "IPSec and TLS deployment involves configuration, key negotiation, identity proofing, protocol phases, and overhead considerations (DE_DE18_CDC975345637E009, DE_DE18_EAA59A9B7CEAD276)."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+    "evidence_gaps": [
+      "No supplied evidence specifies exact target architecture, product versions, integration points, or compatibility for CipherTrace-style cryptographic analysis in the frozen CIS IG2 enterprise IT context.",
+      "No supplied evidence measures scalability, maintainability, staffing, or operational sustainment of cryptographic controls within the 2025-2027 forecast horizon.",
+      "No supplied evidence directly validates the forecast threat-minus-PMT gap direction or values as a technical feasibility metric.",
+      "No jurisdiction-specific technical evidence is supplied for the masked region, so no region-specific technical feasibility conclusion is made."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The supplied action-specific records contain one grounded technical enablement and one grounded technical limitation for PMT_CRYPTOGRAPHY against THREAT_RANSOMWARE. AE03S_C5AF41A880A404C2 shows that CipherTrace uses cryptographic-primitive analysis to identify cipher classes and extract keys or state from evaluated ransomware specimens, which can materially support ransomware neutralization and reverse engineering. AE03C_E5522A35F4981027 shows that ransomware can alter observable entropy patterns to evade detectors that rely on high entropy, and that cryptography-related detection is not universally robust while some existing approaches impose nontrivial computational cost. Deployment-maturity records E_23_534489D29C38B327, DE_DE18_CDC975345637E009, and DE_DE18_EAA59A9B7CEAD276 supply operational constraints such as technical feasibility, latency, availability, configuration, and key-management considerations, but they cannot create direction by themselves. The support is limited to a specific cryptographic analysis capability and evaluated specimens, while the challenge is limited to entropy-based detection and some approaches; neither record by itself establishes broad feasibility or material infeasibility. No supplied evidence resolves exact implementation integration, scalability, maintainability, or deployment-specific compatibility in the frozen CIS IG2 enterprise IT context, so the GENERAL technical feasibility signal is mixed and indeterminate rather than directionally supported or challenged.",
+    "stance": 0
+  },
+  "assessment_sha256": "35456d779b4fefc65e1955955209c537d166bb8671524eeff9cf5635813f0ed9",
+  "checkpoint_sha256": "fbbaa9f4dc8b3068f63b48c3bf27e40c796e15da2ba7e9e128f9479098b649bd",
+  "created_at": "2026-12-25T03:47:02.361995+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE03C_E5522A35F4981027",
+        "AE03S_C5AF41A880A404C2",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "6a3ac617326176fae38364aea8c76f3e5d1d5972d69cb0892d26217fda0d9588",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__kr__cis_ig2__d11ce3e35438289c",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__eu__cis_ig2__a6509fcb19df1610",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__626689a38987c531__us__cis_ig2__502a27c7eef5198e"
+    ],
+    "payload_sha256": "6a989db382af61a8b648f64ab6c054232c207ca33c89a86143bc6bffc1624c64",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 42,
+    "response_schema_sha256": "90e44c5022b58d5deafe69c799889679bb546f899367d7e03ea79534b067ad2c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 42,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "e84360d50a70c15bc328bd33eec63071fbd106eebab394bf5c141cd4cb3eab05",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "59fb4429dfab25e16910b7a2cd58addffbd3b833d7d2058ee7081a47015ff9ba",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

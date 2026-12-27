@@ -1,0 +1,154 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_GEN_SUPPORT_001",
+        "evidence_ids": [
+          "AE06S_407DDF87C86BB41B"
+        ],
+        "scope": "GENERAL",
+        "statement": "An ATT&CK-informed zero-trust risk model for APTs can be integrated with centralized access-control decisions and is reported to improve the ability to respond to sophisticated multi-stage threats, supporting general technical feasibility of adaptive access control for targeted attacks.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_CHALLENGE_001",
+        "evidence_ids": [
+          "AE06C_8C41709C0D8EE834"
+        ],
+        "scope": "GENERAL",
+        "statement": "Conventional perimeter and static access-control assumptions are reported to be insufficient for evolving APT behavior, and effective access control depends on continuously updated threat/risk context rather than the control category alone; this challenges the feasibility of treating access control as a standalone, static threat mitigation for targeted attacks.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_GEN_MATURITY_001",
+        "evidence_ids": [
+          "DE_DE12_6509E7A6D8467E38"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST ZTA candidate-solution guidance identifies technical deployment factors such as client-side component requirements, resource location, logging, protocol/application support, subject behavior changes, and initial deployment and monitoring, but this is supplementary technical context rather than a directional finding.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_GEN_MATURITY_002",
+        "evidence_ids": [
+          "DE_DE17_429D17A4E11A72C3"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA ZTMM describes zero trust as an incremental process that may take years to implement and notes that initial implementation of required capabilities and services will often lead to additional costs, which is supplementary deployment-maturity context rather than a directional finding.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_DEPLOY_CONTEXT_001",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The frozen CIS IG2 reference profile describes a multi-department enterprise IT environment with personnel responsible for managing and protecting infrastructure, and notes that some safeguards may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "Confirm whether the access-control action can be implemented as an adaptive, risk-informed control with the continuously updated threat/risk context described in AE06C_8C41709C0D8EE834 and the ATT&CK-informed access-control integration described in AE06S_407DDF87C86BB41B.",
+      "Obtain or assess the current technical environment for the deployment-selection factors listed in DE_DE12_6509E7A6D8467E38, including client components, resource location, logging, protocol/application support, and subject behavior.",
+      "Assess current access-control or zero-trust maturity and transition requirements against the 2025-2027 window, given the incremental implementation and possible multi-year timeline in DE_DE17_429D17A4E11A72C3.",
+      "If the CIS IG2 reference profile applies, verify whether the required safeguards have access to enterprise-grade technology and specialized expertise where such dependencies exist (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "constraints": [
+      "Effective access-control threat-mitigation fit for targeted attacks is conditional on continuously updated threat/risk context; the access-control category alone does not establish sufficiency (AE06C_8C41709C0D8EE834).",
+      "Deployment suitability depends on technical selection factors including client-side component requirements, resource location, logging, protocol/application support, and subject behavior changes (DE_DE12_6509E7A6D8467E38).",
+      "Zero-trust-oriented access-control implementation is described as incremental and may take years, with initial implementation of required capabilities and services often leading to additional costs; this qualifies timing and operational burden but does not by itself set a feasibility direction (DE_DE17_429D17A4E11A72C3).",
+      "The frozen CIS IG2 reference profile describes a multi-department enterprise IT environment in which some safeguards may depend on enterprise-grade technology and specialized expertise (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "decision_object_id": "contextual__decision__main__targeted_attack__access_control__pmt_access_control__48ac95c02d21c136__kr__cis_ig2__562cb0b81fca079c",
+    "evidence_gaps": [
+      "The payload does not report the current architecture, identity/authorization infrastructure, logging/monitoring capability, protocol/application support, or resource-location details needed to apply the deployment-selection factors in DE_DE12_6509E7A6D8467E38.",
+      "The payload does not report whether the deployment can provide continuously updated threat/risk context required for effective access control in AE06C_8C41709C0D8EE834.",
+      "The payload does not directly report 2025-2027 deployment, adoption, or operational effectiveness of access control in this frozen scenario, so the forecast horizon cannot be converted into a deployment-specific effectiveness claim.",
+      "The payload does not report current access-control or zero-trust maturity and transition-timeline information needed to assess whether the incremental implementation process described in DE_DE17_429D17A4E11A72C3 can fit the 2025-2027 window."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "On balance, the GENERAL technical feasibility direction is supported. The action-specific support record reports that an ATT&CK-informed zero-trust risk model for APTs was integrated with centralized access-control decisions and improved the ability to respond to sophisticated multi-stage threats. That is direct technical enablement for adaptive access control as a targeted-attack defense. The action-specific challenge record is also direct but conditional: it states that conventional perimeter and static access-control assumptions are insufficient for evolving APT behavior and that effective access control depends on continuously updated threat/risk context. This challenges a bare or static access-control action, but it does not identify a blocking capability absence, incompatible architecture, or proof that adaptive access control cannot be implemented. The deployment-maturity records supply supplementary context that implementation depends on workflow, resource location, logging, protocol/application support, subject behavior, and an incremental transition that may take years, but they cannot create a feasibility direction by themselves. The frozen CIS IG2 profile supplies only reference-enterprise context. Because exact current architecture, identity/authorization integration, logging/monitoring capability, protocol/application support, and the ability to maintain continuous risk context are not reported, a DEPLOYMENT_SPECIFIC compatibility conclusion cannot be made. The GENERAL direction is therefore preserved, with sufficiency PARTIAL.",
+    "stance": 1
+  },
+  "assessment_sha256": "7cc4d8895bd0a3f06224c3611d7ed704a071d0d7373bfeac29d88a3c632410ee",
+  "checkpoint_sha256": "201253dad0c49298a2e69a04a7f3899a2a38d756c347d0f8ca1d7543de043d93",
+  "created_at": "2026-12-25T07:27:54.695746+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__targeted_attack__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE06C_8C41709C0D8EE834",
+        "AE06S_407DDF87C86BB41B",
+        "DE_DE12_6509E7A6D8467E38",
+        "DE_DE17_429D17A4E11A72C3"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "be16951226911cdcafce9a6b245a5ae9a989abe0efb13932a31a11fc478e3d44",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__48ac95c02d21c136__kr__cis_ig2__562cb0b81fca079c",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__48ac95c02d21c136__eu__cis_ig2__80f5e3183773cb2d",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__48ac95c02d21c136__us__cis_ig2__c4bf359d5516c5d8"
+    ],
+    "payload_sha256": "e8c0362b03334dde1865b5be88d10ac0a2737883620579d920fd70554671db6b",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "5a46c5f5a8f8d4547fc6f879c11e124f4f5ef241d741a0ab9bec7ceba7d8ca10",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "dce140d78c17ea153b5f222ed79183a5775ca9ea1cf2271f3fb1eaa56540cae4",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "ffdaa84e0bd4b83325b8c8a26e185410332c6a78517a70918adadb81b420c478",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

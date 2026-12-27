@@ -1,0 +1,158 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR-001",
+        "evidence_ids": [
+          "DE_DE04_0B77B88875745973",
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_14CCCEB6F82351D5",
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "Eligible governance_enablement records support GENERAL institutional feasibility by describing governance pathways and auditability enablers for IDPS/anomaly-detection-related controls, including separate user/admin accounts, restricted network access, protected management communications, update testing, configuration backup, use of multiple detection technologies, audit-log export to an external audit process, monitoring, configuration-change monitoring, manufacturer/documentation support, and resource oversight.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR-002",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen reference-enterprise profile describes a multi-department enterprise with personnel responsible for managing and protecting IT infrastructure; it may process sensitive client or enterprise information, may face regulatory burdens, and some safeguards may depend on enterprise-grade technology and specialized expertise.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-003",
+        "evidence_ids": [
+          "DE_DE16_CEA1C38E613068F8"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied IDPS/ICS guidance describes anomaly-based detection as capable of dealing with unknown threats but sensitive to network changes, subjective, prone to misinterpretation, unpredictable, and requiring complete trust in the system; it also states that IDS is not a silver bullet and often takes more than one method or device to provide complete information.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-004",
+        "evidence_ids": [
+          "DE_DE04_C6F46FCDE66BFAC7"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied IDPS guidance identifies implementation, tuning, operation, and maintenance skill requirements, including system administration, network administration, information security, incident response policies, network protocols, applications, operating systems, and possible programming or report-writing skills, with training and vendor training as methods for building skills.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "IR-005",
+        "evidence_ids": [
+          "E_03_F1CA4CD00581F628"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied Mandiant report describes a trend involving edge devices and custom malware ecosystems, notes that custom malware may remain undetected for long periods, states that network defenders may have little to no means for monitoring and detection of malware activity on edge devices, and says off-the-shelf security products typically will not support edge devices.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "Assessing DEPLOYMENT_SPECIFIC regional/legal feasibility requires supplied jurisdiction-specific regulatory_applicability evidence for the frozen jurisdiction.",
+      "Assessing compliance burden requires supplied evidence of applicable obligations, audit or reporting mandates, data localization or sovereignty requirements, or cross-border transfer restrictions.",
+      "Resolving edge-device implementation barriers requires deployment context or supplied evidence showing whether edge devices are covered and whether monitoring or detection products support them (E_03_F1CA4CD00581F628).",
+      "Confirming institutional capacity requires supplied evidence that the organization has or can obtain the needed skills, enterprise-grade technology, administrative controls, and audit processes (DE_DE04_C6F46FCDE66BFAC7; CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "constraints": [
+      "Institutional operation of IDPS/anomaly-detection-related components is described as requiring separate user and administrator accounts, restricted network access, protected management communications, testing before update deployment, configuration backups, and ongoing security management (DE_DE04_0B77B88875745973).",
+      "Anomaly-based detection should not be treated as a standalone institutional control; the supplied guidance identifies false-negative potential, sensitivity to network changes, subjectivity, unpredictability, and the need for complete trust in the system (DE_DE16_CEA1C38E613068F8).",
+      "The reference-enterprise profile and IDPS guidance together imply an institutional capacity requirement: enterprise-grade technology and specialized expertise, plus implementation, tuning, operation, maintenance, and training capabilities (CTX_CIS_IG2_9F94838146D9C3A4; DE_DE04_C6F46FCDE66BFAC7).",
+      "The supplied NISTIR record explicitly states that it does not endorse any products and does not guarantee compliance with any regulatory initiatives, so it cannot be used to establish regulatory compliance for the frozen action (DE_DE05_105D0030778F41BC).",
+      "If edge devices are within the frozen deployment scope, the supplied Mandiant record identifies visibility gaps, long undetected persistence, limited monitoring and detection means, and limited off-the-shelf product support as implementation-relevant barriers (E_03_F1CA4CD00581F628)."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is supplied, so DEPLOYMENT_SPECIFIC legal applicability, data sovereignty, cross-border constraints, and compliance obligations cannot be assessed.",
+      "No eligible compliance_constraint decision-evidence record is supplied under the institutional/regional directional grounding contract, so a grounded institutional/regional legal challenge is unavailable.",
+      "The frozen deployment context does not specify whether edge devices, host-based logs, network traffic, manufacturing/ICS segments, or other infrastructure segments are covered, so deployment-specific implementation scope remains unresolved.",
+      "No supplied evidence establishes whether the frozen organization has the required skills, enterprise-grade technology, audit-log integration, or administrative processes needed to operate anomaly-detection governance controls."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "The supplied directional grounding contract for the institutional/regional lens provides GENERAL support only through governance_enablement decision-evidence records. Those eligible records support GENERAL institutional feasibility for ANOMALY DETECTION by documenting governance and auditability enablement pathways for IDPS/anomaly-detection-related controls, including administrative separation, access restriction, protected management communications, update testing, configuration backup, multi-technology detection, audit-log export, monitoring, configuration-change detection, documentation, and oversight. One eligible record also describes a voluntary framework as not imposing additional regulatory requirements, while explicitly not guaranteeing compliance or endorsing products. No eligible compliance_constraint decision-evidence record is supplied for this lens, and no jurisdiction-specific regulatory_applicability evidence is present, so a DEPLOYMENT_SPECIFIC regional/legal direction cannot be grounded. The absence of jurisdiction-specific legal applicability is treated as a missing-context gap, not as a directional challenge. Operational caveats, capacity requirements, and edge-device visibility limitations are recorded as constraints or conditional requirements rather than as a grounded institutional challenge. On balance, the supplied records support GENERAL institutional/regional feasibility under this lens, while regional/legal deployment-specific feasibility remains only partially assessable.",
+    "stance": 1
+  },
+  "assessment_sha256": "5d38a943f129072526f575286ed993ee0cfcf852e32f86feff3dd3d1c83f0bc1",
+  "checkpoint_sha256": "69e3e5cb436c6edcaf06bb497455db82568f1e757692f0999f692a694aaaa3b6",
+  "created_at": "2026-12-25T08:10:55.509467+00:00",
+  "identity": {
+    "axis": "MAIN_CASE_SEED_ROBUSTNESS",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE04_0B77B88875745973",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_14CCCEB6F82351D5",
+        "DE_DE16_CEA1C38E613068F8"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "79efbf71adc0749c44be3d97cd72d4b4a2e24865594276946e3015a29bc48274",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__kr__cis_ig2__d9b61d83d8bd5f5c",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__eu__cis_ig2__7b3abb36d94e3682",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__e70e784a0dca6a28__us__cis_ig2__72ba6e0d3d843499"
+    ],
+    "payload_sha256": "2c9392660f945f132847e785f91999d9d776baffae5bb17fe7eca2bab3d63a30",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 44,
+    "response_schema_sha256": "6e113f72d4a320cf7270e9006ee14a01df6feaac2c80b56d06bcb1457062c250",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "0bd43f90aa983734cf92bca5f9d9b9f35d8d4a3ebe55a000a1a4e0e402dcbabe",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "8e9ffa6b1a1a13a9f59e0eb5d34adb0f848c3d95466886571c0388ec95e06798",
+    "variant_id": "ISOLATED_LENSES"
+  }
+}

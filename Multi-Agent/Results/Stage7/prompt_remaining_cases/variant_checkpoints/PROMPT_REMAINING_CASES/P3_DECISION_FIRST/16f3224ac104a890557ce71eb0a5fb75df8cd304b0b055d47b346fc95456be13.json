@@ -1,0 +1,132 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_GENERAL_SUPPORT_1",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "The CPG record supports GENERAL institutional feasibility by recommending strong and agile encryption deployment, including properly configured and up-to-date SSL/TLS where technically feasible, identifying and updating outdated or weak encryption, and considering post-quantum implications.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_GENERAL_SUPPORT_2",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "The NIST key-management record supports GENERAL institutional feasibility by describing accountability/traceability controls for cryptographic keys, including identification of authorized key users, recording key actions, and auditing logs for security violations.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_GENERAL_CHALLENGE_1",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "The NIST SP 800-131A Rev. 2 record creates a GENERAL compliance constraint for cryptography deployments in the 2025–2027 window by defining disallowed and time-limited algorithm statuses, including disallowance of two-key TDEA encryption and SKIPJACK encryption, and disallowance of three-key TDEA encryption after December 31, 2023 unless specifically allowed.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC institutional/regional feasibility conclusion would require jurisdiction-specific regulatory applicability evidence eligible under this lens's directional grounding contract.",
+      "Feasibility under this lens is conditional on aligning algorithm selection with the supplied NIST transition statuses and implementing the supplied key-management accountability/traceability controls.",
+      "If the deployment contains legacy or weak encryption, an institutional migration/update plan consistent with the supplied CPG and NIST transition guidance would be required."
+    ],
+    "constraints": [
+      "Cryptography deployment must be governed by encryption implementation guidance that expects identification and update of outdated or weak encryption where technically feasible. [E_23_534489D29C38B327]",
+      "Cryptographic key governance must support accountability/traceability, including identification of authorized key entities, recording of key actions, and audit of access logs. [DE_DE08_031120C53EF050F3]",
+      "Algorithm selection must account for cryptographic transition statuses that disallow certain legacy algorithms in or after the timing window. [DE_DE09_6719137897848A9E]"
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+    "evidence_gaps": [
+      "No jurisdiction-specific regulatory_applicability evidence is eligible for this lens under the frozen masked-region contract, so DEPLOYMENT_SPECIFIC regional legal/regulatory feasibility cannot be established.",
+      "No deployment-specific evidence establishes whether the frozen reference enterprise currently uses disallowed, legacy, or weak cryptographic algorithms.",
+      "No deployment-specific evidence establishes existing key-management maturity, audit capability, staffing, budget, procurement, vendor, product version, or architecture for cryptography deployment.",
+      "No supplied evidence addresses data-sovereignty or cross-border constraints for the frozen masked region."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "On the GENERAL institutional/regional feasibility question, the eligible records provide a grounded supporting direction: the CPG record supplies an implementation pathway for encryption deployment, and the NIST key-management record supplies governance/accountability controls relevant to cryptographic deployment. The eligible compliance-constraint record introduces a bounded challenge: cryptographic algorithm transition statuses create an alignment obligation in the 2025–2027 window. This challenge does not establish infeasibility, and no eligible jurisdiction-specific regulatory applicability evidence is present to support a DEPLOYMENT_SPECIFIC regional direction. The masked region therefore leaves region-specific legal/regulatory feasibility unresolved, while the GENERAL institutional direction remains support-leaning.",
+    "stance": 1
+  },
+  "assessment_sha256": "31b6f4a8e37b1bd3cd8d00b2bf4158dda53845750e67e6fd4920acec52705ab3",
+  "checkpoint_sha256": "fd2f1ae85e6eb4435aca0e8518f3c5c7017f9fdf850ab1d00b938ad97090b645",
+  "created_at": "2026-12-25T06:19:43.874900+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "16f3224ac104a890557ce71eb0a5fb75df8cd304b0b055d47b346fc95456be13",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__us__cis_ig2__11885d6e5dd87a51"
+    ],
+    "payload_sha256": "aee60b42212bd31a6f867fa30073d79b211d428ab7ebe0d17543736734714ca5",
+    "payload_transform_id": null,
+    "prompt_variant": "P3_DECISION_FIRST",
+    "repeat_index": 43,
+    "response_schema_sha256": "cb8f97f1a80e2a0fb9296704a764151bf550e9b3d2aa11ffeeee7a7930f8e1a3",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "151f857657edd5948670a7ace43bb20946a0f4a36d44f071b6daca65f2f7b492",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "c00821bf36b33cb2f1343a6a2c3c5c92ce648303e755b4ea270f5e2332058ac5",
+    "variant_id": "P3_DECISION_FIRST"
+  }
+}

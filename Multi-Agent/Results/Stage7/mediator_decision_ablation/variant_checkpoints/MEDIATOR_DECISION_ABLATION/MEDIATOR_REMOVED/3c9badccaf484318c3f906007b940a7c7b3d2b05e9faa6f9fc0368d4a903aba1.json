@@ -1,0 +1,144 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-CLM-001",
+        "evidence_ids": [
+          "AE04S_2674461DBC059388"
+        ],
+        "scope": "GENERAL",
+        "statement": "An action-specific curated finding reports that the evaluated cryptographic prototype was explicitly designed to use cryptographic protection against insider-threat data leakage, passed most reported NIST randomness tests, and included context-based key generation and file marking; this provides direct evidence that cryptography can be technically engineered for the frozen insider-threat PMT.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CLM-002",
+        "evidence_ids": [
+          "AE04C_F084D028D8E2AE06"
+        ],
+        "scope": "GENERAL",
+        "statement": "An action-specific curated finding reports that insider-threat settings give authorized attackers stronger capabilities, including known- or chosen-plaintext style attack opportunities, and motivate a specialized construction rather than treating conventional encryption as automatically sufficient; therefore effectiveness depends on the cryptographic design and insider-access model.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CLM-003",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009"
+        ],
+        "scope": "GENERAL",
+        "statement": "Supplied deployment-maturity records describe TLS/SSL and IPSec cryptographic mechanisms and configuration constraints, including client/server phases, certificate-based authentication, key negotiation, and avoidance of manual SA configuration in production systems; these provide implementation-practice context but do not, by themselves, establish feasibility for the frozen insider-threat action.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF-CLM-004",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "A supplied CPG record states that properly configured and up-to-date SSL/TLS is used to protect data in transit when technically feasible, that organizations should plan to identify and update outdated or weak encryption and consider post-quantum implications, and that OT encryption is used when feasible to minimize latency and availability impact; this is supplementary operability context for cryptography deployment.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific feasibility conclusion would require exact local architecture and integration details, key-management/certificate infrastructure, operational support and maintenance model, and evidence that the chosen cryptographic design can be operated in the multi-department enterprise environment.",
+      "To establish threat-mitigation fit, evidence must connect the selected cryptography design to the specific insider-access model and data-leakage mechanism that the frozen insider-threat forecast is assumed to address.",
+      "If conventional cryptography is considered, conditional evidence must show that it is sufficient under the insider-access model or justify a specialized construction."
+    ],
+    "constraints": [
+      "TF-CLM-002 (AE04C_F084D028D8E2AE06): generic or conventional cryptography cannot be assumed sufficient for insider-threat data leakage; specialized design and insider-access-model alignment are required.",
+      "TF-CLM-003 and TF-CLM-004 (DE_DE18_EAA59A9B7CEAD276, DE_DE18_CDC975345637E009, E_23_534489D29C38B327): implementation must consider technically feasible deployment, proper configuration, key management/negotiation, avoidance of insecure production configuration, and OT latency/availability impacts.",
+      "The frozen scenario supplies no numeric budget, staffing count, vendor, product version, exact implementation timeline, or exact local architecture; therefore this is not a procurement or deployment-readiness conclusion."
+    ],
+    "decision_object_id": "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+    "evidence_gaps": [
+      "No action-specific deployment, adoption, integration, operational effectiveness, maintainability, or scalability evidence is supplied for cryptography as an insider-threat mitigation during the 2025-2027 forecast horizon.",
+      "Missing exact local network architecture, data flows, key-management/certificate infrastructure, and integration constraints needed for a deployment-specific technical feasibility conclusion in the frozen CIS IG2 reference enterprise.",
+      "No direct supplied mapping from a selected cryptographic design to a specific insider-threat exploitation mechanism is included, beyond the general insider-threat data-leakage framing in AE04S_2674461DBC059388 and AE04C_F084D028D8E2AE06."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The frozen action is a generic CRYPTOGRAPHY mitigation for the insider-threat forecast pair. The supplied action-specific enablement record reports an evaluated cryptographic prototype explicitly engineered for insider-threat data-leakage protection, including context-based key generation, file marking, and passage of most reported NIST randomness tests. This grounds a GENERAL SUPPORTS_FEASIBILITY direction for cryptography as technically engineerable against the frozen insider-threat PMT. The supplied action-specific limitation record directly qualifies that direction: insider-threat settings increase authorized-attacker capability, including known- or chosen-plaintext style attack opportunities, and conventional encryption is not automatically sufficient. That limitation is a design conditionality rather than an evidence-supported infeasibility, so it does not reverse the grounded support. The TLS/SSL, IPSec, and CPG records are deployment-maturity context: they describe implementation mechanisms and operational constraints, but under the supplied directional grounding contract they cannot create or reverse a feasibility direction by themselves. Because the payload lacks exact local architecture, key-management/certificate infrastructure, integration constraints, operational support, maintenance, scalability, and timeline evidence for the frozen CIS IG2 reference enterprise, the assessment remains GENERAL and evidence sufficiency is PARTIAL.",
+    "stance": 1
+  },
+  "assessment_sha256": "309ee9911974ea8095839d5aa4ffdda8eb86b7431865b037709c158e8ac5b31c",
+  "checkpoint_sha256": "e0a7047d4c4d248ee142e0da8833e2f1a16ade57dc0b86b2aa15399ef2059ef1",
+  "created_at": "2026-12-25T06:35:54.361064+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__insider_threat__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE04C_F084D028D8E2AE06",
+        "AE04S_2674461DBC059388",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "3c9badccaf484318c3f906007b940a7c7b3d2b05e9faa6f9fc0368d4a903aba1",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__kr__cis_ig2__4c7d3e4030992b13",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__eu__cis_ig2__b46599ea4c8f6d4d",
+      "contextual__decision__main__insider_threat__cryptography__pmt_cryptography__d962ed42ea41532d__us__cis_ig2__98ae760db0270f5d"
+    ],
+    "payload_sha256": "e839b2bfa2bbd9bcb9c650212f209ca409330ca18b48459ba1be17ed8a3b6ed7",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 43,
+    "response_schema_sha256": "f5bae54638c7c06390dccefb71cf29b6ec66eec14aac147897f8564dfd509acc",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "376052d5faa526b6cb54725c9741197177bb7005da4c73348f39d36b5ecaf627",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "98db69c1d1b44625a71d4b65396b5f6d37679d6a2cddb36aa08da529cdd092dc",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

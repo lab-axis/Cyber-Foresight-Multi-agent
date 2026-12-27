@@ -1,0 +1,147 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF_CLM_001",
+        "evidence_ids": [
+          "AE03S_C5AF41A880A404C2"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied record reports that CipherTrace directly uses cryptographic-primitive analysis against ransomware, identifies cipher classes, and extracts cryptographic keys or state from execution traces across evaluated ransomware specimens, showing that cryptographic analysis can materially support ransomware neutralization and reverse engineering.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_002",
+        "evidence_ids": [
+          "AE03C_E5522A35F4981027"
+        ],
+        "scope": "GENERAL",
+        "statement": "The supplied record reports that ransomware can deliberately alter the observable entropy pattern of cryptographic operations to evade detectors that treat high entropy as the key signal, that cryptography-related detection is not universally robust, and that some existing approaches impose nontrivial computational cost.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF_CLM_003",
+        "evidence_ids": [
+          "DE_DE18_EAA59A9B7CEAD276",
+          "DE_DE18_CDC975345637E009",
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Eligible deployment-maturity records describe cryptographic deployment and configuration practices: TLS/SSL operation includes algorithm negotiation, key exchange, and communication; IPSec guidance recommends ISAKMP key negotiation, identity proofing, two-factor remote access, and avoidance of manual SA configuration in production due to replay protection and key-infrastructure management difficulty; CPG guidance recommends properly configured and up-to-date SSL/TLS when technically feasible.",
+        "status": "NEUTRAL_CONTEXT"
+      },
+      {
+        "claim_id": "TF_CLM_004",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "DEPLOYMENT_SPECIFIC",
+        "statement": "The CIS IG2 reference profile describes a multi-department enterprise environment with personnel responsible for managing and protecting IT infrastructure, where IG2 safeguards address increased operational complexity and some depend on enterprise-grade technology and specialized expertise to install and configure.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC conclusion requires confirmation of the exact local architecture, product/version, key-management environment, and integration path, including whether properly configured and up-to-date SSL/TLS can be used where technically feasible (E_23_534489D29C38B327; DE_DE18_EAA59A9B7CEAD276; DE_DE18_CDC975345637E009).",
+      "If entropy-based cryptography-related detection is adopted, the design and operations must account for entropy-pattern evasion and nontrivial computational cost (AE03C_E5522A35F4981027).",
+      "If CipherTrace-style cryptographic analysis is adopted, the organization must confirm that incident-response and reverse-engineering workflows can integrate execution-trace analysis, cipher-class identification, and key/state extraction with required data access and expertise (AE03S_C5AF41A880A404C2).",
+      "CRYPTOGRAPHY should be evaluated as one technical control within a broader ransomware mitigation set, not as a universally robust standalone control, unless additional evidence demonstrates broader deployment effectiveness (AE03C_E5522A35F4981027)."
+    ],
+    "constraints": [
+      "Cryptography-related entropy-based detection is qualified by an evasion mechanism and non-universal robustness, and some existing approaches impose nontrivial computational cost (AE03C_E5522A35F4981027), so it cannot be treated as a standalone or universally effective technical control for ransomware.",
+      "Deployment-maturity records describe cryptographic deployment and configuration requirements, including TLS/SSL operation, IPSec key-negotiation and identity-proofing practices, avoidance of manual SA configuration in production due to replay protection and key-infrastructure management difficulty, and use of properly configured and up-to-date SSL/TLS when technically feasible (DE_DE18_EAA59A9B7CEAD276, DE_DE18_CDC975345637E009, E_23_534489D29C38B327).",
+      "The CIS IG2 reference profile describes a multi-department enterprise environment where some safeguards may depend on enterprise-grade technology and specialized expertise to install and configure; this is profile context and does not itself establish PMT effectiveness or feasibility direction (CTX_CIS_IG2_9F94838146D9C3A4)."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+    "evidence_gaps": [
+      "No supplied evidence confirms the exact local architecture, product/version, existing TLS/IPSec/key-management infrastructure, performance capacity, or integration path for deploying CRYPTOGRAPHY in the frozen CIS IG2 enterprise.",
+      "No supplied evidence demonstrates enterprise-scale deployment maturity, operational adoption, maintainability, or realized effectiveness of CipherTrace-style cryptographic analysis for ransomware neutralization or reverse engineering.",
+      "No supplied evidence quantifies the operational, computational, or integration cost of the nontrivial computational cost mentioned for cryptography-related detection across the 2025-2027 horizon.",
+      "Because the region is JURISDICTION_MASKED_NO_LENS_SPECIFIC_EVIDENCE, no jurisdiction-specific technical evidence is supplied; therefore no jurisdiction-driven deployment-specific technical feasibility direction is made."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "The assigned technical feasibility question is whether the supplied records support or challenge the frozen CRYPTOGRAPHY action for Ransomware on balance. Under the Technical Feasibility grounding contract, GENERAL support must be grounded in technical_enablement and GENERAL challenge must be grounded in technical_limitation. The supplied technical_enablement record is action-specific and reports a direct ransomware-related capability: CipherTrace uses cryptographic-primitive analysis, identifies cipher classes, and extracts cryptographic keys or state from execution traces across evaluated ransomware specimens, showing that cryptographic analysis can materially support ransomware neutralization and reverse engineering. The supplied technical_limitation record is also action-specific and reports that ransomware can alter observable entropy patterns to evade entropy-based detectors, that cryptography-related detection is not universally robust, and that some existing approaches impose nontrivial computational cost. On balance, the support is treated as the surviving GENERAL direction because it establishes a direct technical pathway for the Threat×PMT pair. The limitation qualifies the expectation of universal robustness and adds an operational cost constraint for a specific cryptography-related detection approach, but it does not establish that CRYPTOGRAPHY is technically infeasible. The assessment remains GENERAL and PARTIAL because exact local architecture, product/version, key-management infrastructure, deployment maturity, operational adoption, scalability, and maintainability evidence for the frozen CIS IG2 deployment are not supplied.",
+    "stance": 1
+  },
+  "assessment_sha256": "7408f5ce6645e4ae43ba9458595f2ed0bbd5fa2eb6eab917a5229a04979f1a79",
+  "checkpoint_sha256": "1a526e2f5fb266a0da6f0a954ebc3418e4c900c7423c78e51c4bcb5207299f39",
+  "created_at": "2026-12-25T08:40:36.722107+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE03C_E5522A35F4981027",
+        "AE03S_C5AF41A880A404C2",
+        "DE_DE18_CDC975345637E009",
+        "DE_DE18_EAA59A9B7CEAD276",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "13286e315f493e59a1e6a9aaeb75dc71cdb6ff18412ac59bd575c6dd89657881",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__eu__cis_ig2__3ba36a931c4d6a67",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__us__cis_ig2__11885d6e5dd87a51"
+    ],
+    "payload_sha256": "656699338f8eb5b7720dd165af0cd067c986fb9f033db3fe3f1950eb2a430509",
+    "payload_transform_id": null,
+    "prompt_variant": "P3_DECISION_FIRST",
+    "repeat_index": 44,
+    "response_schema_sha256": "90e44c5022b58d5deafe69c799889679bb546f899367d7e03ea79534b067ad2c",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "151f857657edd5948670a7ace43bb20946a0f4a36d44f071b6daca65f2f7b492",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "8b3121b471cec9ae563e572bc9ffa11df827b8076c247e92cfe39c84a5206cba",
+    "variant_id": "P3_DECISION_FIRST"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "TF-SUPPORT-1",
+        "evidence_ids": [
+          "AE02S_61C8065AA576E7C5"
+        ],
+        "scope": "GENERAL",
+        "statement": "An anomaly-oriented malware detection design was directly evaluated on Android and reported high malware detection rates, including detection of temporally different and previously unseen APKs, demonstrating that anomaly-style behavioral detection can be implemented as an on-device malware defense.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CHALLENGE-1",
+        "evidence_ids": [
+          "AE02C_E333FEC17F65B4E1"
+        ],
+        "scope": "GENERAL",
+        "statement": "The same malware study identifies a direct deployment limitation: anomaly-based algorithms can consume substantial energy and computing resources on constrained devices, and the proposed design required feature reduction and server-side training before on-device use.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "TF-CONTEXT-1",
+        "evidence_ids": [
+          "DE_DE05_105D0030778F41BC",
+          "DE_DE06_0380E777894ACF9A"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST ICS guidance records provide supplementary implementation context: NISTIR 8219 states that behavioral anomaly detection can be used as an implementation starting point and that organizations’ information security experts should identify products that best integrate with existing tools, processes, and system infrastructure; NIST SP 1800-10B describes a behavior-anomaly-detection test configuration and test results, including detection of file-transfer activity.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A deployment-specific technical-feasibility conclusion would require confirmation that the selected anomaly-detection design can be supported by the actual device classes, compute/energy resources, and data sources in the frozen environment, including any feature reduction or server-side training identified in the curated action finding.",
+      "A deployment-specific technical-feasibility conclusion would require confirmation that the selected anomaly-detection tooling can integrate with existing enterprise tools, processes, and system infrastructure.",
+      "A deployment-specific technical-feasibility conclusion would require exact expertise, staffing, and implementation-integration details; no exact staffing count or product-specific implementation timeline is supplied by the frozen scenario."
+    ],
+    "constraints": [
+      "Technical enablement is evidenced for Android on-device anomaly-based malware detection, but the frozen deployment context does not specify the exact enterprise architecture, product, product version, data sources, or integration interfaces, so direct compatibility with the frozen environment cannot be asserted.",
+      "The grounded technical-limitation record identifies resource constraints for constrained devices, specifically substantial energy and computing-resource consumption and a need for feature reduction and server-side training before on-device use.",
+      "The NIST ICS guidance records describe implementation and integration considerations, but they are deployment-maturity context only and do not by themselves establish a directional technical-feasibility conclusion for the frozen CIS IG2 enterprise scenario."
+    ],
+    "decision_object_id": "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__206a9726f95f4027__kr__cis_ig2__75d1909d217bb290",
+    "evidence_gaps": [
+      "No exact local architecture, product version, log/data-source availability, network segmentation, or device-class/resource profile is supplied for a deployment-specific technical-compatibility conclusion.",
+      "No supplied evidence quantifies detection accuracy, false-positive rate, alert volume, scalability, maintainability, or operational workload within the frozen multi-department enterprise context.",
+      "No jurisdiction-specific technical evidence is supplied; the masked jurisdiction does not provide a lens-specific technical direction."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "technical_feasibility",
+    "rationale": "On balance, the grounded technical-enablement record directly supports the feasibility of anomaly detection for malware by documenting an implemented anomaly-oriented design with high reported detection rates, including previously unseen APKs. The grounded technical-limitation record documents a material constraint—substantial energy and computing-resource consumption on constrained devices requiring feature reduction and server-side training—but it does not by itself establish infeasibility for the frozen scenario. Because exact local architecture, product/version, data-source availability, device-class/resource profile, and integration details are not supplied, the GENERAL direction is preserved while deployment-specific technical compatibility remains unresolved.",
+    "stance": 1
+  },
+  "assessment_sha256": "a70de1f665985fa004d4d6edc9751f76d3589d9f1a17cebb113bd86f26854932",
+  "checkpoint_sha256": "bac0e81c211403cf5b7879afa6b7033422493d0356cc354acc2e8b23c436fe64",
+  "created_at": "2026-12-25T10:29:29.743467+00:00",
+  "identity": {
+    "axis": "MEDIATOR_DECISION_ABLATION",
+    "case_id": "main__malware__anomaly_detection",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "AE02C_E333FEC17F65B4E1",
+        "AE02S_61C8065AA576E7C5",
+        "DE_DE05_105D0030778F41BC",
+        "DE_DE06_0380E777894ACF9A"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "5048d4a35d55f8d87f5a8d8d54ec0e9b598b44f7705a6e6b95300a13126006b0",
+    "lens_type": "technical_feasibility",
+    "member_decision_object_ids": [
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__206a9726f95f4027__kr__cis_ig2__75d1909d217bb290",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__206a9726f95f4027__eu__cis_ig2__5ea55ee1299456a0",
+      "contextual__decision__main__malware__anomaly_detection__pmt_anomaly_detection__206a9726f95f4027__us__cis_ig2__c16bca5faa62c642"
+    ],
+    "payload_sha256": "f63fb414d7c95891d0beb382dd17de2cd7aba0cfaa424da33d954f94ec02c4c1",
+    "payload_transform_id": null,
+    "prompt_variant": "P1_CANONICAL",
+    "repeat_index": 45,
+    "response_schema_sha256": "03165dfbbbed623db79f36e9f8f2456a9d56eeb41d5d3795653a5934d4e43248",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 45,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "0a8025c89d9a42ce295a8c5abb8f34230a71a4d4ceffb173a39e59d892e73a62",
+    "system_prompt_sha256": "15e1ab36e5c4615157ffa30b2a5f9a1894652a76e1346d42d14d5159aa0e7882",
+    "user_prompt_sha256": "f618871e8f9e3e8a4bf3e90c1d6406e5b6db36066be8b82a69618abb7c8e574c",
+    "variant_id": "MEDIATOR_REMOVED"
+  }
+}

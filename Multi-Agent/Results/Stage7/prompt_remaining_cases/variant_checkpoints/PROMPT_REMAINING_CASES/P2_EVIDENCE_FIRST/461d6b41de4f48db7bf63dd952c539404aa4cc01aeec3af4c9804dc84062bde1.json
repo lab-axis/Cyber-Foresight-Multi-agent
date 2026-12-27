@@ -1,0 +1,155 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLAIM_1",
+        "evidence_ids": [
+          "DE_DE11_1E4AAE06CC3795D7"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-162 describes institutional governance mechanisms for attribute-based access control, including local access policies that reflect enterprise policy based on mapped attributes, consistent enterprise-wide attribute definitions, attribute lifecycle responsibility assigned to the provisioning organization, and procedures for access-failure exception handling.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_2",
+        "evidence_ids": [
+          "DE_DE12_E6F93E4AB8722379"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-207 describes a zero-trust access-control architecture in which policy enforcement points mediate access and in which data sources include an industry compliance system that ensures enterprise compliance with any regulatory regime the enterprise may fall under, including policy rules developed for compliance.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_3",
+        "evidence_ids": [
+          "DE_DE17_567DDA7CFBC62829"
+        ],
+        "scope": "GENERAL",
+        "statement": "CISA Zero Trust Maturity Model Version 2.0 describes governance as the definition and enforcement of cybersecurity policies, procedures, and processes to manage the enterprise, mitigate security risks, and support fulfillment of federal requirements in a zero-trust context.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_4",
+        "evidence_ids": [
+          "DE_DE13_055FC5E35FA61DD5"
+        ],
+        "scope": "GENERAL",
+        "statement": "NIST SP 800-63B imposes specific session and access-token handling requirements, including use of authenticated protected channels, timeouts, no fallback to insecure transport, session-identifier verification, and secure and limited browser cookies, which create a compliance and implementation burden for access-control mechanisms that use sessions or tokens.",
+        "status": "CHALLENGES_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_5",
+        "evidence_ids": [
+          "CTX_CIS_IG2_9F94838146D9C3A4"
+        ],
+        "scope": "GENERAL",
+        "statement": "The frozen CIS IG2 reference-enterprise profile describes an enterprise with personnel responsible for managing and protecting IT infrastructure across multiple departments with differing risk profiles, may face regulatory burdens, and may require enterprise-grade technology and specialized expertise for some IG2 safeguards.",
+        "status": "NEUTRAL_CONTEXT"
+      }
+    ],
+    "conditional_requirements": [
+      "A DEPLOYMENT_SPECIFIC institutional/regional direction requires exact jurisdiction-specific regulatory_applicability evidence once the masked jurisdiction is identified.",
+      "To operationalize the governance enablement described in NIST SP 800-162, the organization would need enterprise access policies, consistent attribute definitions, attribute lifecycle ownership, and access-failure procedures.",
+      "If sessions or access tokens are used, the organization would need to implement the secure-channel, timeout, no-fallback, session-identifier, and cookie controls described in NIST SP 800-63B.",
+      "If a zero-trust policy engine is used, the organization would need to maintain compliance-system policy inputs for the applicable regulatory regime as described in NIST SP 800-207.",
+      "If IG2 safeguards require enterprise-grade technology or specialized expertise, those capabilities would need to be available for the relevant safeguards."
+    ],
+    "constraints": [
+      "General institutional feasibility is conditioned on the availability of governance mechanisms for enterprise access policy, attribute definition, attribute lifecycle management, and access-failure exception handling.",
+      "Where zero-trust-style access policy is used, the described architecture relies on compliance-system inputs for the regulatory regime applicable to the enterprise; the applicable regime is not established in this payload.",
+      "If authentication sessions or access tokens are used as part of access control, the implementation must satisfy the NIST SP 800-63B session and token security requirements, adding compliance and implementation burden.",
+      "The CIS IG2 reference profile may involve regulatory burdens and safeguards that depend on enterprise-grade technology and specialized expertise, so implementation capability remains a contextual condition rather than an established fact for a specific organization."
+    ],
+    "decision_object_id": "contextual__decision__main__targeted_attack__access_control__pmt_access_control__11b0c5ab575f7567__kr__cis_ig2__52eb9ae5d34c4ac1",
+    "evidence_gaps": [
+      "No eligible jurisdiction-specific regulatory_applicability evidence is supplied for the masked jurisdiction, so DEPLOYMENT_SPECIFIC regional/legal feasibility cannot be assessed.",
+      "No supplied record establishes which legal or regulatory regimes apply to the frozen masked jurisdiction.",
+      "No supplied record reports institutional adoption, implementation maturity, or operational effectiveness of access-control governance for the CIS IG2 reference profile.",
+      "No supplied record establishes data-sovereignty or cross-border constraints specific to the frozen scenario.",
+      "No supplied record quantifies the compliance burden, cost, staffing, or procurement requirements for implementing the described governance and session-control requirements."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Evidence and contract inventory: Under the directional_grounding_contract, DE_DE11_1E4AAE06CC3795D7 is eligible only as GENERAL governance_enablement support; it can support institutional ABAC governance mechanisms, but cannot establish jurisdictional applicability, legal obligation, effectiveness, cost, or deployment-specific feasibility. DE_DE12_E6F93E4AB8722379 is eligible only as GENERAL governance_enablement support; it can support zero-trust access-policy governance and compliance-system integration, but cannot establish that any specific regulatory regime applies in the masked jurisdiction. DE_DE17_567DDA7CFBC62829 is eligible only as GENERAL governance_enablement support; it can support governance, policy enforcement, and accountability functions, but cannot establish federal or other jurisdictional applicability to the frozen masked region. DE_DE13_055FC5E35FA61DD5 is eligible only as GENERAL compliance_constraint challenge; it can support a compliance and implementation burden for session/access-token controls, but cannot establish infeasibility, legal prohibition, or a jurisdiction-specific obligation. CTX_CIS_IG2_9F94838146D9C3A4 can describe only the standardized CIS IG2 reference-enterprise profile and cannot by itself establish PMT effectiveness, implementation burden, cost, regulatory applicability, or legal obligation. Other supplied records are not directionally eligible under this lens's contract and are not used to set direction. On balance, the GENERAL institutional direction is supported: the eligible governance_enablement records address the core institutional feasibility questions relevant to access control—policy definition, enforcement, compliance integration, accountability, and exception handling. The eligible compliance_constraint record adds a real burden by requiring strict session and access-token controls, but it is a technical compliance obligation rather than evidence of institutional or regional infeasibility. A DEPLOYMENT_SPECIFIC direction is not made because the contract requires regulatory_applicability for that scope and no eligible jurisdiction-specific regulatory_applicability record is supplied for the masked jurisdiction. Sufficiency is therefore PARTIAL, not INSUFFICIENT_CONTEXT, because a GENERAL institutional direction is grounded while regional legal specificity remains unresolved.",
+    "stance": 1
+  },
+  "assessment_sha256": "2cdd4f2627c2cc0073d384524d4c37164681bed26ee5f822340e5e991dc1007b",
+  "checkpoint_sha256": "ea5424ad4f1ee5cac8cd235152e92c4eed9bea2315d006ebe428d224cd5b6efa",
+  "created_at": "2026-12-25T07:34:37.122408+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__targeted_attack__access_control",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE11_1E4AAE06CC3795D7",
+        "DE_DE12_E6F93E4AB8722379",
+        "DE_DE13_055FC5E35FA61DD5",
+        "DE_DE17_567DDA7CFBC62829"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "461d6b41de4f48db7bf63dd952c539404aa4cc01aeec3af4c9804dc84062bde1",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__11b0c5ab575f7567__kr__cis_ig2__52eb9ae5d34c4ac1",
+      "contextual__decision__main__targeted_attack__access_control__pmt_access_control__11b0c5ab575f7567__us__cis_ig2__d250616bcf3e9606"
+    ],
+    "payload_sha256": "29b0fd903712987100560e410492453e5eb11cf605a1675a52697313ddf337c7",
+    "payload_transform_id": null,
+    "prompt_variant": "P2_EVIDENCE_FIRST",
+    "repeat_index": 43,
+    "response_schema_sha256": "cd71144e405d3cdb1ce1ab64c94d5e734f4d97d763cee3d77298f7928f757ed0",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 43,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "037517236fe187054d2187f71fbb64e69e12899c152b2f7ff714e0e83899bece",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "352b22474f075554bcca3467bf826937eea64c01020b59f3bc2e50fca5a24e5f",
+    "variant_id": "P2_EVIDENCE_FIRST"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "assessment": {
+    "claims": [
+      {
+        "claim_id": "IR_CLAIM_SUPPORT_KEY_GOVERNANCE",
+        "evidence_ids": [
+          "DE_DE08_031120C53EF050F3"
+        ],
+        "scope": "GENERAL",
+        "statement": "Institutional key-management governance can be supported by role-based accountability/traceability, including identifying entities authorized to generate, access, destroy, or otherwise use keys; recording who or what performs these actions; employing access-control mechanisms; and auditing logs for security violations.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_SUPPORT_ENCRYPTION_PATHWAY",
+        "evidence_ids": [
+          "E_23_534489D29C38B327"
+        ],
+        "scope": "GENERAL",
+        "statement": "Institutional encryption deployment is supported by a recommended action to use properly configured and up-to-date SSL/TLS to protect data in transit when technically feasible, to plan identification and update of outdated or weak encryption to sufficiently strong algorithms, and to consider post-quantum implications; the supplied record scopes this to all IT traffic and remote OT assets communicating with external entities.",
+        "status": "SUPPORTS_FEASIBILITY"
+      },
+      {
+        "claim_id": "IR_CLAIM_CHALLENGE_ALGORITHM_TRANSITION",
+        "evidence_ids": [
+          "DE_DE09_6719137897848A9E"
+        ],
+        "scope": "GENERAL",
+        "statement": "Algorithm-selection feasibility is challenged by transition constraints on symmetric modes: two-key TDEA encryption is disallowed; three-key TDEA encryption is deprecated through December 31, 2023 and disallowed after that date for encryption unless specifically allowed by other NIST guidance, while AES-128, AES-192, and AES-256 encryption/decryption are acceptable.",
+        "status": "CHALLENGES_FEASIBILITY"
+      }
+    ],
+    "conditional_requirements": [
+      "If existing systems use disallowed or deprecated TDEA encryption modes, a transition to acceptable algorithms such as AES-128/192/256 must be addressed within the frozen 2025-2027 timing window.",
+      "If key-management roles, access-control mechanisms, and audit logging are not already established, the institution must implement or map them to support accountability/traceability for cryptographic key use.",
+      "If weak or outdated encryption is present in IT traffic or remote OT assets, the institution must plan to update it to sufficiently strong algorithms and consider post-quantum implications.",
+      "If jurisdiction-specific regulatory_applicability evidence is later supplied, deployment-specific institutional/regional feasibility must be re-evaluated separately from the GENERAL direction."
+    ],
+    "constraints": [
+      "Cryptographic key use must be institutionally traceable: plaintext key access must be traceable to the accessing entity, access to ciphertext keys and key shares should also be traceable, and traceability requires identification, access-control mechanisms, recording, and audit logging.",
+      "Encryption deployment is conditioned by technical feasibility; for OT communications, encryption is used when feasible to minimize latency and availability impact, usually for remote or externally communicating OT assets.",
+      "Cryptographic algorithm choices must account for supplied transition constraints, including disallowed two-key TDEA encryption, the 2023 transition boundary for three-key TDEA encryption, and the acceptability of AES-128/192/256."
+    ],
+    "decision_object_id": "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+    "evidence_gaps": [
+      "No supplied record provides directionally eligible regulatory_applicability for the masked jurisdiction, so deployment-specific regional/legal feasibility cannot be determined.",
+      "No supplied record identifies the organization's existing cryptographic algorithm inventory or whether disallowed/deprecated TDEA modes are in use, so the practical magnitude of the algorithm-transition constraint cannot be assessed.",
+      "No supplied record addresses data sovereignty, cross-border constraints, sector-specific obligations, or jurisdiction-specific compliance burden for the masked region."
+    ],
+    "evidence_sufficiency": "PARTIAL",
+    "lens_type": "institutional_regional",
+    "rationale": "Under the GENERAL institutional scope, the supplied records contain a grounded support direction for the institutional feasibility of CRYPTOGRAPHY. DE_DE08_031120C53EF050F3 supplies an accountability/auditability pathway for cryptographic key management by describing role-based identification of entities authorized to generate, access, destroy, or use keys; recording actions; employing access-control mechanisms; and auditing logs. E_23_534489D29C38B327 supplies an institutional recommended-action pathway for encryption, including properly configured and up-to-date SSL/TLS where technically feasible, planning to identify and update outdated or weak encryption, and considering post-quantum implications. The supplied records also contain a grounded challenge direction: DE_DE09_6719137897848A9E supplies algorithm-transition constraints that can challenge feasibility where disallowed or deprecated algorithm modes are in use, including disallowed two-key TDEA encryption and the 2023 transition boundary for three-key TDEA encryption, while identifying AES-128, AES-192, and AES-256 as acceptable. The challenge is narrower than the support because it conditions specific legacy algorithm use rather than institutional cryptography as a whole, and the support records provide governance/accountability and a recommended implementation pathway. Because the region is masked and no directionally eligible regulatory_applicability record is supplied, the conclusion remains GENERAL; deployment-specific regional/legal feasibility is unresolved.",
+    "stance": 1
+  },
+  "assessment_sha256": "6e798e45f6a541bc2ed7d94619c45e94ad7297ef761cb4a8ede432fb69eec741",
+  "checkpoint_sha256": "aab21b8b78cc4578cbaf08dfa3d6cdbb965ac89e3411103913e7e58f9b006508",
+  "created_at": "2026-12-25T08:40:05.262609+00:00",
+  "identity": {
+    "axis": "PROMPT_REMAINING_CASES",
+    "case_id": "main__ransomware__cryptography",
+    "equivalence_key": [
+      "JURISDICTION_NEUTRAL",
+      null,
+      [
+        "DE_DE08_031120C53EF050F3",
+        "DE_DE09_6719137897848A9E",
+        "E_23_534489D29C38B327"
+      ],
+      [],
+      [
+        "CIS_IG2_REFERENCE_ENTERPRISE",
+        "Multi-department enterprise IT with personnel responsible for managing and protecting infrastructure; the environment may require enterprise-grade technology and specialized expertise for some safeguards.",
+        "No numeric budget, price, ROI, TCO, staffing count, or procurement ceiling is assumed. Resource capacity is represented only by the frozen CIS IG2 reference profile; exact financial quantities remain unknown.",
+        "CIS_IG2"
+      ]
+    ],
+    "input_fingerprint": "fc87b724c45f46f96c26c297bade8e871b0bf3d74b0787780647fb16bb069402",
+    "lens_type": "institutional_regional",
+    "member_decision_object_ids": [
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__kr__cis_ig2__6d6a788b3614d762",
+      "contextual__decision__main__ransomware__cryptography__pmt_cryptography__63c7d9639e8abcdc__us__cis_ig2__11885d6e5dd87a51"
+    ],
+    "payload_sha256": "aee60b42212bd31a6f867fa30073d79b211d428ab7ebe0d17543736734714ca5",
+    "payload_transform_id": null,
+    "prompt_variant": "P3_DECISION_FIRST",
+    "repeat_index": 44,
+    "response_schema_sha256": "cb8f97f1a80e2a0fb9296704a764151bf550e9b3d2aa11ffeeee7a7930f8e1a3",
+    "runner_version": "stage7-condition-runner-v1",
+    "runtime": {
+      "batch_size": 2048,
+      "client_request_concurrency": 2,
+      "draft_kv_type": "q8_0",
+      "draft_v_type": "q8_0",
+      "expected_context_size": 65536,
+      "expected_gpu_layers": "all",
+      "expected_llama_build": "b10919",
+      "expected_llama_commit": "d3146f2b5",
+      "expected_model_filename": "Qwen3.8-27B-Q6_K_L.gguf",
+      "expected_model_sha256": "e8750bb81ba49f90eb68df99776b250dbc14666043098952de6422cbecd77a21",
+      "expected_model_size_bytes": 24958908128,
+      "expected_parallel_slots": 2,
+      "flash_attention": true,
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "model": "Qwen3.8-27B-Q6_K_L",
+      "model_source_repo": "bartowski/Qwen3.8-27B-GGUF",
+      "model_source_revision": "e4cc3ff3b37f5aabf253d8583b0b0247e8b25b70",
+      "mtp_draft_n_max": 4,
+      "mtp_draft_p_min": 0.05,
+      "mtp_enabled": true,
+      "presence_penalty": 0.0,
+      "quantization": "Q6_K_L",
+      "reasoning_budget": -1,
+      "reasoning_effort": "xhigh",
+      "repeat_penalty": 1.0,
+      "seed": 44,
+      "server_total_context_size": 131072,
+      "structured_validation_retries": 1,
+      "target_kv_type": "q8_0",
+      "target_v_type": "q8_0",
+      "temperature": 1.0,
+      "top_k": 20,
+      "top_p": 0.95,
+      "ubatch_size": 512,
+      "variant_runner_version": "stage7-condition-runner-v1"
+    },
+    "runtime_variant": "MAIN",
+    "source_stage3_context_artifact_sha256": "151f857657edd5948670a7ace43bb20946a0f4a36d44f071b6daca65f2f7b492",
+    "system_prompt_sha256": "1493c0b718c2e91b9eed5d1db0426c486223b1f2bafc7ee87aa1f71628c086ab",
+    "user_prompt_sha256": "c00821bf36b33cb2f1343a6a2c3c5c92ce648303e755b4ea270f5e2332058ac5",
+    "variant_id": "P3_DECISION_FIRST"
+  }
+}
