@@ -1,8 +1,8 @@
-"""Stage 1 Attack critic with and without an empirical record of the forecast variable.
+"""Stage 1 Attack critic with and without an external empirical record of the same modality as the forecast.
 
-Both conditions receive the same case. WITH_RECORD adds one record that reports how the forecast variable changed over
-time: incidents (NoI) or publications (NoP). Records are used whichever way they point. Only the critic runs. Technologies
-with a corrected publication count use the corrected record in both conditions.
+Both conditions receive the same case. WITH_RECORD adds one external record that reports how counts of the same
+modality changed over time: incidents (NoI) or publications (NoP). Records are used whichever way they point. Only the
+critic runs. Technologies with a corrected publication count use the corrected record in both conditions.
 
 Run from Multi-Agent:
   py -3 -m Stage7.empirical_trend_evidence --check

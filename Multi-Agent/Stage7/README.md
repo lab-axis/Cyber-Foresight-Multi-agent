@@ -95,7 +95,7 @@ Six modules repeat Stage 1, 2 or 4 under one changed condition. Each run is stor
 | `Stage7.mediator_decision_ablation` | Decision objects with and without the Mediator output, seeds 42-46 | 35 |
 | `Stage7.prompt_remaining_cases` | Two prompt paraphrases on the four cases outside the representative subset, seeds 42-44 | 24 |
 | `Stage7.publication_trend_correction` | Stage 1 to 4 with the original and with the corrected publication counts of four technologies, seeds 42-46 | 120 |
-| `Stage7.empirical_trend_evidence` | Attack critic with and without an empirical record of the forecast variable, eight threats, seeds 42-44 | 48 |
+| `Stage7.empirical_trend_evidence` | Attack critic with and without an external empirical record of the same modality as the forecast, eight threats, seeds 42-44 | 48 |
 | `Stage7.extension_cases` | Eight further threat-mitigation relations with isolated lenses and with one joint agent, seeds 42-44 | 56 |
 
 ```powershell
